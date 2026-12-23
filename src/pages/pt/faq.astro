@@ -1,0 +1,758 @@
+---
+// CPF/CNPJ Generator and Validator FAQ Page - Portuguese
+import Layout from '../../layouts/Layout.astro';
+import Disclaimer from '../../components/Disclaimer.astro';
+import AdContainer from '../../components/AdContainer.astro';
+import { getTranslation } from '../../i18n/index.ts';
+import '../../styles/globals.css';
+
+const t = getTranslation('pt');
+const locale = 'pt';
+
+const title = 'Perguntas Frequentes - Gerador de CPF Válido Online | GeradorCPF.com';
+const description = 'FAQ completo sobre gerador de CPF válido, gerador de CPF online, validação CPF, gerador CNPJ, estado de origem UF e questões legais. Tire todas as dúvidas sobre CPF/CNPJ.';
+
+// Structured data for FAQ page
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "O que é um gerador de CPF válido e como funciona?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Um gerador de CPF válido é uma ferramenta que cria números de CPF que seguem o algoritmo oficial da Receita Federal (Módulo 11). Gera 9 dígitos aleatórios e calcula 2 dígitos verificadores matematicamente corretos."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Para que serve um gerador de CPF online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Serve para desenvolvimento de software, testes de sistemas, educação, demonstrações e privacidade (evitar uso de dados reais em dev). Não deve ser usado para fins oficiais ou fraudes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "É crime usar um gerador de CPF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não é crime gerar CPFs para testes de software. O crime é usar CPFs gerados para fraudes, falsidade ideológica, estelionato ou cadastros reais. Use apenas em ambientes de desenvolvimento."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como saber o estado de origem de um CPF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "O 9º dígito indica o estado: 0=RS, 1=DF/GO/MS/MT/TO, 2=AC/AM/AP/PA/RO/RR, 3=CE/MA/PI, 4=AL/PB/PE/RN, 5=BA/SE, 6=MG, 7=ES/RJ, 8=SP, 9=PR/SC."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Qual a diferença entre CPF válido gerado e CPF real?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "CPF válido gerado passa na validação matemática mas não está na Receita Federal. CPF real é cadastrado oficialmente, vinculado a uma pessoa e válido para fins legais."
+      }
+    }
+  ]
+};
+---
+
+<Layout
+  locale={locale}
+  title={title}
+  description={description}
+  structuredData={structuredData}
+  ogImage="/og-image.png"
+  canonicalUrl="https://freegeradordecpf.com/pt/faq/"
+>
+	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+		<!-- Ad Container - Leaderboard (Top) -->
+		<div class="mb-8">
+			<AdContainer size="leaderboard" locale={locale} />
+		</div>
+
+		<!-- Hero Section -->
+		<section class="text-center mb-12">
+			<h1 class="text-4xl md:text-5xl font-bold text-[#1a56a8] dark:text-[#1a56a8] mb-4">
+				Perguntas Frequentes sobre Gerador de CPF
+			</h1>
+			<p class="text-lg text-[#555555] dark:text-[#b0b0b0] max-w-2xl mx-auto">
+				Tire todas as suas dúvidas sobre geração e validação de CPF. Respostas claras e objetivas para as perguntas mais comuns.
+			</p>
+		</section>
+
+		<!-- FAQ Content -->
+		<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+			<!-- FAQ List (Main) -->
+			<div class="lg:col-span-2">
+				<!-- Intro Text -->
+				<div class="bg-white dark:bg-[#16213e] rounded-lg shadow-md p-6 md:p-8 mb-8 border border-[#e0e0e0] dark:border-[#303050]">
+					<p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+						Bem-vindo à nossa página de perguntas frequentes! Aqui você encontrará respostas detalhadas sobre
+						<strong>gerador de CPF válido</strong>, <strong>gerador de CPF online</strong>, e todas as funcionalidades
+						do nosso sistema. Se você tem dúvidas sobre como funciona um <strong>gerador de CPF com nome</strong> ou
+						<strong>gerador de CPF com data de nascimento</strong>, está no lugar certo.
+					</p>
+				</div>
+
+				<!-- FAQ Items -->
+				<div class="space-y-4">
+					<!-- Question 1 -->
+					<div class="bg-white dark:bg-[#16213e] rounded-lg shadow-md p-6 md:p-8 border border-[#e0e0e0] dark:border-[#303050]">
+						<button class="faq-question w-full text-left hover:bg-gray-50 dark:hover:bg-[#1f2a44] transition-colors rounded-lg" onclick="toggleFaq(this)">
+							<div class="flex justify-between items-center">
+								<h2 class="text-xl md:text-2xl font-semibold text-[#333333] dark:text-[#e0e0e0]">
+									O que é um gerador de CPF válido e como funciona?
+								</h2>
+								<svg class="faq-icon w-6 h-6 text-[#1a56a8] transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+								</svg>
+							</div>
+						</button>
+						<div class="faq-answer mt-4 hidden">
+							<div class="prose dark:prose-invert max-w-none">
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+									Um <strong>gerador de CPF válido</strong> é uma ferramenta online que cria números de CPF que seguem
+									o algoritmo oficial da Receita Federal Brasileira. O sistema funciona através do cálculo dos dois
+									dígitos verificadores usando o método módulo 11.
+								</p>
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+									<strong>Como funciona:</strong>
+								</p>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2 mb-4">
+									<li>Gera 9 dígitos aleatórios que formam a base do CPF</li>
+									<li>Calcula o primeiro dígito verificador multiplicando cada dígito por pesos de 10 a 2</li>
+									<li>Calcula o segundo dígito verificador usando os 10 primeiros dígitos</li>
+									<li>Aplica a formatação padrão XXX.XXX.XXX-XX</li>
+								</ul>
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+									<strong>Importante:</strong> Estes CPFs são matematicamente válidos, mas NÃO estão cadastrados na
+									Receita Federal. São usados exclusivamente para testes de software, desenvolvimento de sistemas e
+									fins educacionais.
+								</p>
+							</div>
+						</div>
+					</div>
+
+					<!-- Question 2 -->
+					<div class="bg-white dark:bg-[#16213e] rounded-lg shadow-md p-6 md:p-8 border border-[#e0e0e0] dark:border-[#303050]">
+						<button class="faq-question w-full text-left hover:bg-gray-50 dark:hover:bg-[#1f2a44] transition-colors rounded-lg" onclick="toggleFaq(this)">
+							<div class="flex justify-between items-center">
+								<h2 class="text-xl md:text-2xl font-semibold text-[#333333] dark:text-[#e0e0e0]">
+									Para que serve um gerador de CPF online?
+								</h2>
+								<svg class="faq-icon w-6 h-6 text-[#1a56a8] transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+								</svg>
+							</div>
+						</button>
+						<div class="faq-answer mt-4 hidden">
+							<div class="prose dark:prose-invert max-w-none">
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+									Um <strong>gerador de CPF online</strong> tem diversos usos legítimos e profissionais:
+								</p>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-3">
+									<li>
+										<strong>Desenvolvimento de Software:</strong> Programadores usam CPFs gerados para testar
+										formulários, validações e fluxos de cadastro sem usar dados reais
+									</li>
+									<li>
+										<strong>Testes de Sistemas:</strong> QA e testadores precisam de CPFs válidos para validar
+										regras de negócio e algoritmos de validação
+									</li>
+									<li>
+										<strong>Educação e Treinamento:</strong> Estudantes de tecnologia aprendem sobre algoritmos
+										de validação e estruturas de dados brasileiras
+									</li>
+									<li>
+										<strong>Demonstrações:</strong> Apresentações de software, mockups e protótipos funcionais
+										que precisam de dados realistas
+									</li>
+									<li>
+										<strong>Privacidade:</strong> Evita o uso de CPFs reais em ambientes de desenvolvimento,
+										protegendo dados pessoais (LGPD)
+									</li>
+								</ul>
+								<p class="text-red-600 dark:text-red-400 font-semibold mt-4">
+									⚠️ Nunca use CPFs gerados para fraudes, cadastros oficiais ou tentativas de obter benefícios
+									indevidos. Isso é crime previsto em lei.
+								</p>
+							</div>
+						</div>
+					</div>
+
+					<!-- Question 3 -->
+					<div class="bg-white dark:bg-[#16213e] rounded-lg shadow-md p-6 md:p-8 border border-[#e0e0e0] dark:border-[#303050]">
+						<button class="faq-question w-full text-left hover:bg-gray-50 dark:hover:bg-[#1f2a44] transition-colors rounded-lg" onclick="toggleFaq(this)">
+							<div class="flex justify-between items-center">
+								<h2 class="text-xl md:text-2xl font-semibold text-[#333333] dark:text-[#e0e0e0]">
+									É possível criar um gerador de CPF com nome e data de nascimento?
+								</h2>
+								<svg class="faq-icon w-6 h-6 text-[#1a56a8] transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+								</svg>
+							</div>
+						</button>
+						<div class="faq-answer mt-4 hidden">
+							<div class="prose dark:prose-invert max-w-none">
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+									Sim, é tecnicamente possível criar um <strong>gerador de CPF com nome</strong> e
+									<strong>gerador de CPF com data de nascimento</strong>, mas é importante entender alguns pontos:
+								</p>
+
+								<h3 class="text-lg font-semibold text-[#333333] dark:text-[#e0e0e0] mt-6 mb-3">Gerador de CPF com Nome:</h3>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2 mb-4">
+									<li>O nome não está vinculado ao número do CPF no algoritmo oficial</li>
+									<li>Nomes podem ser gerados aleatoriamente apenas para complementar dados de teste</li>
+									<li>Não há como gerar um CPF "baseado" em um nome específico</li>
+								</ul>
+
+								<h3 class="text-lg font-semibold text-[#333333] dark:text-[#e0e0e0] mt-6 mb-3">Gerador de CPF com Data:</h3>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2 mb-4">
+									<li>A data de nascimento também não influencia o número do CPF</li>
+									<li>CPFs são sequenciais por região fiscal, não por data de emissão</li>
+									<li>Datas podem ser geradas para complementar conjuntos de dados de teste</li>
+								</ul>
+
+								<div class="bg-blue-50 dark:bg-[#1a56a8]/20 border-l-4 border-[#1a56a8] p-4 mt-4">
+									<p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+										<strong>Dica:</strong> Para criar um <strong>gerador de CPF real</strong> com dados completos
+										para testes, você pode combinar: CPF gerado + nome aleatório + data aleatória. Assim você tem
+										um conjunto completo de dados fictícios para desenvolvimento.
+									</p>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Question 4 -->
+					<div class="bg-white dark:bg-[#16213e] rounded-lg shadow-md p-6 md:p-8 border border-[#e0e0e0] dark:border-[#303050]">
+						<button class="faq-question w-full text-left hover:bg-gray-50 dark:hover:bg-[#1f2a44] transition-colors rounded-lg" onclick="toggleFaq(this)">
+							<div class="flex justify-between items-center">
+								<h2 class="text-xl md:text-2xl font-semibold text-[#333333] dark:text-[#e0e0e0]">
+									Como funciona um gerador de CPF válido por estado (UF)?
+								</h2>
+								<svg class="faq-icon w-6 h-6 text-[#1a56a8] transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+								</svg>
+							</div>
+						</button>
+						<div class="faq-answer mt-4 hidden">
+							<div class="prose dark:prose-invert max-w-none">
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+									O nono dígito do CPF indica a região fiscal onde o documento foi emitido. Nosso
+									<strong>gerador de CPF válido</strong> permite escolher o estado de origem:
+								</p>
+
+								<div class="overflow-x-auto">
+									<table class="min-w-full bg-white dark:bg-[#16213e] border border-gray-300 dark:border-gray-600 rounded-lg mt-4">
+										<thead class="bg-gray-100 dark:bg-[#1a56a8]/30">
+											<tr>
+												<th class="px-4 py-3 text-left text-gray-700 dark:text-gray-300 font-semibold border-b">Dígito</th>
+												<th class="px-4 py-3 text-left text-gray-700 dark:text-gray-300 font-semibold border-b">Estados</th>
+											</tr>
+										</thead>
+										<tbody class="text-gray-700 dark:text-gray-300">
+											<tr class="border-b border-gray-200 dark:border-gray-700">
+												<td class="px-4 py-3">0</td>
+												<td class="px-4 py-3">RS (Rio Grande do Sul)</td>
+											</tr>
+											<tr class="border-b border-gray-200 dark:border-gray-700">
+												<td class="px-4 py-3">1</td>
+												<td class="px-4 py-3">DF, GO, MS, MT, TO</td>
+											</tr>
+											<tr class="border-b border-gray-200 dark:border-gray-700">
+												<td class="px-4 py-3">2</td>
+												<td class="px-4 py-3">AC, AM, AP, PA, RO, RR</td>
+											</tr>
+											<tr class="border-b border-gray-200 dark:border-gray-700">
+												<td class="px-4 py-3">3</td>
+												<td class="px-4 py-3">CE, MA, PI</td>
+											</tr>
+											<tr class="border-b border-gray-200 dark:border-gray-700">
+												<td class="px-4 py-3">4</td>
+												<td class="px-4 py-3">AL, PB, PE, RN</td>
+											</tr>
+											<tr class="border-b border-gray-200 dark:border-gray-700">
+												<td class="px-4 py-3">5</td>
+												<td class="px-4 py-3">BA, SE</td>
+											</tr>
+											<tr class="border-b border-gray-200 dark:border-gray-700">
+												<td class="px-4 py-3">6</td>
+												<td class="px-4 py-3">MG</td>
+											</tr>
+											<tr class="border-b border-gray-200 dark:border-gray-700">
+												<td class="px-4 py-3">7</td>
+												<td class="px-4 py-3">ES, RJ</td>
+											</tr>
+											<tr class="border-b border-gray-200 dark:border-gray-700">
+												<td class="px-4 py-3">8</td>
+												<td class="px-4 py-3">SP</td>
+											</tr>
+											<tr>
+												<td class="px-4 py-3">9</td>
+												<td class="px-4 py-3">PR, SC</td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed mt-4">
+									Ao usar nosso <strong>gerador de CPF aleatório</strong> com filtro de UF, você pode criar números
+									específicos para uma região, útil para testar regras de negócio regionais em sistemas.
+								</p>
+							</div>
+						</div>
+					</div>
+
+					<!-- Question 5 -->
+					<div class="bg-white dark:bg-[#16213e] rounded-lg shadow-md p-6 md:p-8 border border-[#e0e0e0] dark:border-[#303050]">
+						<button class="faq-question w-full text-left hover:bg-gray-50 dark:hover:bg-[#1f2a44] transition-colors rounded-lg" onclick="toggleFaq(this)">
+							<div class="flex justify-between items-center">
+								<h2 class="text-xl md:text-2xl font-semibold text-[#333333] dark:text-[#e0e0e0]">
+									Qual a diferença entre um gerador de CPF válido e um CPF real?
+								</h2>
+								<svg class="faq-icon w-6 h-6 text-[#1a56a8] transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+								</svg>
+							</div>
+						</button>
+						<div class="faq-answer mt-4 hidden">
+							<div class="prose dark:prose-invert max-w-none">
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+									Esta é uma das dúvidas mais importantes e merece atenção especial:
+								</p>
+
+								<h3 class="text-lg font-semibold text-[#333333] dark:text-[#e0e0e0] mt-6 mb-3">CPF Válido (Gerado):</h3>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2 mb-4">
+									<li>✅ Passa em validações matemáticas (algoritmo módulo 11)</li>
+									<li>✅ Formato correto (11 dígitos, dígitos verificadores corretos)</li>
+									<li>❌ NÃO está cadastrado na base da Receita Federal</li>
+									<li>❌ NÃO está vinculado a nenhuma pessoa física</li>
+									<li>❌ NÃO pode ser usado para fins oficiais</li>
+								</ul>
+
+								<h3 class="text-lg font-semibold text-[#333333] dark:text-[#e0e0e0] mt-6 mb-3">CPF Real:</h3>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2 mb-4">
+									<li>✅ Cadastrado oficialmente na Receita Federal</li>
+									<li>✅ Vinculado a uma pessoa física específica</li>
+									<li>✅ Consta no banco de dados do governo</li>
+									<li>✅ Pode ser consultado em sistemas oficiais</li>
+									<li>✅ Válido para transações legais e documentos oficiais</li>
+								</ul>
+
+								<div class="bg-yellow-50 dark:bg-yellow-900/20 border-l-4 border-yellow-500 p-4 mt-4">
+									<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-2">
+										<strong>⚠️ Atenção Legal:</strong>
+									</p>
+									<p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+										Um <strong>gerador de CPF válidos</strong> cria números matematicamente corretos, mas que não
+										existem oficialmente. Usar estes números para:
+									</p>
+									<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-1 mt-2">
+										<li>Preencher cadastros reais</li>
+										<li>Obter crédito ou benefícios</li>
+										<li>Assinar contratos</li>
+										<li>Declarar impostos</li>
+									</ul>
+									<p class="text-red-600 dark:text-red-400 font-semibold mt-2">
+										É CRIME de falsidade ideológica (Art. 299 do Código Penal) e pode resultar em prisão
+										de 1 a 5 anos.
+									</p>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Question 6 -->
+					<div class="bg-white dark:bg-[#16213e] rounded-lg shadow-md p-6 md:p-8 border border-[#e0e0e0] dark:border-[#303050]">
+						<button class="faq-question w-full text-left hover:bg-gray-50 dark:hover:bg-[#1f2a44] transition-colors rounded-lg" onclick="toggleFaq(this)">
+							<div class="flex justify-between items-center">
+								<h2 class="text-xl md:text-2xl font-semibold text-[#333333] dark:text-[#e0e0e0]">
+									Como validar se um CPF é válido ou falso?
+								</h2>
+								<svg class="faq-icon w-6 h-6 text-[#1a56a8] transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+								</svg>
+							</div>
+						</button>
+						<div class="faq-answer mt-4 hidden">
+							<div class="prose dark:prose-invert max-w-none">
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+									Existem dois níveis de validação de CPF:
+								</p>
+
+								<h3 class="text-lg font-semibold text-[#333333] dark:text-[#e0e0e0] mt-6 mb-3">1. Validação Matemática (Algoritmo):</h3>
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-3">
+									Nosso validador de CPF verifica se os dígitos verificadores estão corretos usando o algoritmo
+									módulo 11. Este é o mesmo método usado pelos sistemas bancários e comerciais:
+								</p>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2 mb-4">
+									<li>Verifica se tem exatamente 11 dígitos</li>
+									<li>Elimina sequências repetidas (111.111.111-11, etc.)</li>
+									<li>Calcula os dígitos verificadores e compara</li>
+									<li>Identifica o estado de origem</li>
+								</ul>
+
+								<h3 class="text-lg font-semibold text-[#333333] dark:text-[#e0e0e0] mt-6 mb-3">2. Validação Oficial (Receita Federal):</h3>
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-3">
+									Para saber se um CPF está realmente cadastrado:
+								</p>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2 mb-4">
+									<li>Acesse o site oficial da Receita Federal</li>
+									<li>Use o serviço "Consulta Situação Cadastral"</li>
+									<li>Informe o número do CPF e a data de nascimento</li>
+									<li>O sistema retorna se o CPF existe e sua situação (regular, suspenso, etc.)</li>
+								</ul>
+
+								<div class="bg-blue-50 dark:bg-[#1a56a8]/20 border-l-4 border-[#1a56a8] p-4 mt-4">
+									<p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+										<strong>Importante:</strong> Nosso <strong>gerador de CPF e nome</strong> cria números que
+										passam na validação matemática, mas NÃO vão constar na consulta da Receita Federal, pois não
+										estão oficialmente cadastrados.
+									</p>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Question 7 -->
+					<div class="bg-white dark:bg-[#16213e] rounded-lg shadow-md p-6 md:p-8 border border-[#e0e0e0] dark:border-[#303050]">
+						<button class="faq-question w-full text-left hover:bg-gray-50 dark:hover:bg-[#1f2a44] transition-colors rounded-lg" onclick="toggleFaq(this)">
+							<div class="flex justify-between items-center">
+								<h2 class="text-xl md:text-2xl font-semibold text-[#333333] dark:text-[#e0e0e0]">
+									Posso gerar vários CPFs de uma vez? Como funciona a geração em lote?
+								</h2>
+								<svg class="faq-icon w-6 h-6 text-[#1a56a8] transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+								</svg>
+							</div>
+						</button>
+						<div class="faq-answer mt-4 hidden">
+							<div class="prose dark:prose-invert max-w-none">
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+									Sim! Nossa ferramenta oferece um <strong>gerador de CPF válidos</strong> em lote, perfeito para
+									desenvolvedores que precisam de múltiplos CPFs para testes:
+								</p>
+
+								<h3 class="text-lg font-semibold text-[#333333] dark:text-[#e0e0e0] mt-6 mb-3">Funcionalidades da Geração em Lote:</h3>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2 mb-4">
+									<li>Gere de 1 até 50 CPFs de uma só vez</li>
+									<li>Escolha o estado de origem (ou misture vários estados)</li>
+									<li>Opção de formatar ou não os números</li>
+									<li>Copie todos de uma vez ou individualmente</li>
+									<li>Exporte para arquivo de texto</li>
+								</ul>
+
+								<h3 class="text-lg font-semibold text-[#333333] dark:text-[#e0e0e0] mt-6 mb-3">Casos de Uso:</h3>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2 mb-4">
+									<li><strong>Testes de Performance:</strong> Testar sistemas com grande volume de dados</li>
+									<li><strong>Seed de Banco de Dados:</strong> Popular databases de desenvolvimento</li>
+									<li><strong>Testes Automatizados:</strong> Usar em scripts de teste E2E</li>
+									<li><strong>Mockups:</strong> Criar protótipos com dados realistas</li>
+								</ul>
+
+								<div class="bg-green-50 dark:bg-green-900/20 border-l-4 border-[#27ae60] p-4 mt-4">
+									<p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+										<strong>💡 Dica de Desenvolvedor:</strong> Ao usar nosso <strong>gerador de CPF aleatorio</strong>
+										em lote, considere misturar estados diferentes para criar cenários de teste mais realistas e
+										cobrir edge cases regionais no seu código.
+									</p>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Question 8 -->
+					<div class="bg-white dark:bg-[#16213e] rounded-lg shadow-md p-6 md:p-8 border border-[#e0e0e0] dark:border-[#303050]">
+						<button class="faq-question w-full text-left hover:bg-gray-50 dark:hover:bg-[#1f2a44] transition-colors rounded-lg" onclick="toggleFaq(this)">
+							<div class="flex justify-between items-center">
+								<h2 class="text-xl md:text-2xl font-semibold text-[#333333] dark:text-[#e0e0e0]">
+									É legal usar um gerador de CPF? Existem riscos?
+								</h2>
+								<svg class="faq-icon w-6 h-6 text-[#1a56a8] transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+								</svg>
+							</div>
+						</button>
+						<div class="faq-answer mt-4 hidden">
+							<div class="prose dark:prose-invert max-w-none">
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+									Esta é uma questão importante que merece uma resposta completa e honesta:
+								</p>
+
+								<h3 class="text-lg font-semibold text-green-700 dark:text-green-400 mt-6 mb-3">✅ Uso Legal e Seguro:</h3>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2 mb-4">
+									<li><strong>Desenvolvimento de Software:</strong> Testar formulários, validações e sistemas</li>
+									<li><strong>Ambientes de Teste:</strong> QA, staging, homologação</li>
+									<li><strong>Educação:</strong> Aprender algoritmos e estruturas de dados</li>
+									<li><strong>Demonstrações:</strong> Apresentações e treinamentos</li>
+									<li><strong>Mockups:</strong> Protótipos e wireframes com dados fictícios</li>
+								</ul>
+
+								<h3 class="text-lg font-semibold text-red-700 dark:text-red-400 mt-6 mb-3">❌ Uso Ilegal e Arriscado:</h3>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2 mb-4">
+									<li><strong>Cadastros Reais:</strong> Usar em sites, lojas, bancos ou serviços reais</li>
+									<li><strong>Fraudes:</strong> Tentar obter crédito, benefícios ou vantagens indevidas</li>
+									<li><strong>Falsidade Ideológica:</strong> Assinar contratos ou documentos oficiais</li>
+									<li><strong>Evasão Fiscal:</strong> Declarações falsas de impostos</li>
+									<li><strong>Roubo de Identidade:</strong> Usar CPF gerado que coincida com um real</li>
+								</ul>
+
+								<div class="bg-red-50 dark:bg-red-900/20 border-l-4 border-red-600 p-4 mt-4">
+									<p class="text-gray-800 dark:text-gray-200 font-bold mb-2">⚖️ Consequências Legais:</p>
+									<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-1">
+										<li><strong>Falsidade Ideológica:</strong> 1 a 5 anos de prisão (Art. 299, CP)</li>
+										<li><strong>Estelionato:</strong> 1 a 5 anos de prisão + multa (Art. 171, CP)</li>
+										<li><strong>Uso de Documento Falso:</strong> 2 a 6 anos de prisão (Art. 304, CP)</li>
+									</ul>
+								</div>
+
+								<div class="bg-blue-50 dark:bg-[#1a56a8]/20 border-l-4 border-[#1a56a8] p-4 mt-4">
+									<p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+										<strong>Nossa Recomendação:</strong> Use nosso <strong>gerador de CPF válido</strong> apenas
+										em ambientes controlados de desenvolvimento. Nunca compartilhe CPFs gerados em produção ou
+										com usuários finais. Sempre use dados fictícios claramente identificados como tal.
+									</p>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Question 9 -->
+					<div class="bg-white dark:bg-[#16213e] rounded-lg shadow-md p-6 md:p-8 border border-[#e0e0e0] dark:border-[#303050]">
+						<button class="faq-question w-full text-left hover:bg-gray-50 dark:hover:bg-[#1f2a44] transition-colors rounded-lg" onclick="toggleFaq(this)">
+							<div class="flex justify-between items-center">
+								<h2 class="text-xl md:text-2xl font-semibold text-[#333333] dark:text-[#e0e0e0]">
+									Como implementar um gerador de CPF no meu próprio projeto?
+								</h2>
+								<svg class="faq-icon w-6 h-6 text-[#1a56a8] transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+								</svg>
+							</div>
+						</button>
+						<div class="faq-answer mt-4 hidden">
+							<div class="prose dark:prose-invert max-w-none">
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+									O algoritmo básico para gerar um CPF válido envolve os seguintes passos:
+								</p>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2 mb-4">
+									<li>Gere 9 dígitos aleatórios</li>
+									<li>Calcule o primeiro dígito verificador usando multiplicação por pesos de 10 a 2</li>
+									<li>Calcule o segundo dígito verificador usando os 10 dígitos e pesos de 11 a 2</li>
+									<li>Combine todos os dígitos para formar o CPF completo</li>
+								</ul>
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+									Se você precisa do código-fonte completo, consulte nossa página <a href="/pt/about" class="text-[#1a56a8] hover:underline">Sobre</a> onde explicamos detalhadamente o algoritmo módulo 11.
+								</p>
+
+								<div class="bg-green-50 dark:bg-green-900/20 border-l-4 border-[#27ae60] p-4 mt-4">
+									<p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+										<strong>💡 Recursos Adicionais:</strong> Acesse nossa página "Sobre" para ver o código completo
+										com exemplos em várias linguagens e explicações detalhadas do algoritmo.
+									</p>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Question 10 -->
+					<div class="bg-white dark:bg-[#16213e] rounded-lg shadow-md p-6 md:p-8 border border-[#e0e0e0] dark:border-[#303050]">
+						<button class="faq-question w-full text-left hover:bg-gray-50 dark:hover:bg-[#1f2a44] transition-colors rounded-lg" onclick="toggleFaq(this)">
+							<div class="flex justify-between items-center">
+								<h2 class="text-xl md:text-2xl font-semibold text-[#333333] dark:text-[#e0e0e0]">
+									Qual a diferença entre CPF formatado e não formatado?
+								</h2>
+								<svg class="faq-icon w-6 h-6 text-[#1a56a8] transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+								</svg>
+							</div>
+						</button>
+						<div class="faq-answer mt-4 hidden">
+							<div class="prose dark:prose-invert max-w-none">
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+									Nosso <strong>gerador de CPF online</strong> oferece as duas opções:
+								</p>
+
+								<h3 class="text-lg font-semibold text-[#333333] dark:text-[#e0e0e0] mt-6 mb-3">CPF Formatado:</h3>
+								<div class="bg-gray-50 dark:bg-[#2a2a4a] p-4 rounded-lg mb-4">
+									<p class="text-gray-700 dark:text-gray-300 font-mono text-lg">123.456.789-10</p>
+								</div>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2 mb-4">
+									<li><strong>Uso:</strong> Exibição em interfaces, documentos impressos, apresentações</li>
+									<li><strong>Vantagem:</strong> Mais legível para humanos</li>
+									<li><strong>Formato:</strong> XXX.XXX.XXX-XX (3 grupos de 3 + hífen + 2 dígitos)</li>
+									<li><strong>Caracteres:</strong> 14 caracteres (incluindo pontos e hífen)</li>
+								</ul>
+
+								<h3 class="text-lg font-semibold text-[#333333] dark:text-[#e0e0e0] mt-6 mb-3">CPF Não Formatado:</h3>
+								<div class="bg-gray-50 dark:bg-[#2a2a4a] p-4 rounded-lg mb-4">
+									<p class="text-gray-700 dark:text-gray-300 font-mono text-lg">12345678910</p>
+								</div>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2 mb-4">
+									<li><strong>Uso:</strong> Banco de dados, APIs, processamento backend</li>
+									<li><strong>Vantagem:</strong> Mais fácil de processar programaticamente</li>
+									<li><strong>Formato:</strong> 11 dígitos consecutivos</li>
+									<li><strong>Caracteres:</strong> Apenas números (11 caracteres)</li>
+								</ul>
+
+								<div class="bg-blue-50 dark:bg-[#1a56a8]/20 border-l-4 border-[#1a56a8] p-4 mt-4">
+									<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-2">
+										<strong>💡 Dica de Desenvolvimento:</strong>
+									</p>
+									<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2">
+										<li>Armazene CPFs SEM formatação no banco de dados</li>
+										<li>Formate apenas na camada de apresentação (front-end)</li>
+										<li>Sempre remova formatação antes de validar</li>
+										<li>Use máscaras de input para melhor UX</li>
+									</ul>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Bottom CTA -->
+				<div class="bg-gradient-to-br from-[#1a56a8] to-[#0d3a6f] text-white rounded-lg shadow-lg p-8 md:p-10 mt-12 text-center">
+					<h2 class="text-2xl md:text-3xl font-bold mb-4">
+						Pronto para testar suas aplicações?
+					</h2>
+					<p class="text-blue-100 text-lg mb-6 max-w-2xl mx-auto">
+						Use nosso gerador de CPF válido gratuito para criar dados de teste seguros e confiáveis.
+					</p>
+					<a href="/pt#gerador" class="inline-block bg-white text-[#1a56a8] font-semibold px-8 py-4 rounded-lg hover:bg-blue-50 transition-colors shadow-lg hover:shadow-xl transform hover:scale-105 transition-transform">
+						Gerar CPF Agora
+					</a>
+				</div>
+			</div>
+
+			<!-- Sidebar -->
+			<div class="lg:col-span-1">
+				<!-- Ad Container - Rectangle (Sidebar) -->
+				<div class="mb-8">
+					<AdContainer size="rectangle" locale={locale} />
+				</div>
+
+				<!-- Quick Links Card -->
+				<div class="bg-white dark:bg-[#16213e] rounded-lg shadow-md p-6 border border-[#e0e0e0] dark:border-[#303050]">
+					<h3 class="font-semibold text-[#333333] dark:text-[#e0e0e0] mb-4 flex items-center gap-2">
+						<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+						</svg>
+						Outros Recursos
+					</h3>
+					<ul class="space-y-3">
+						<li>
+							<a href="/pt" class="flex items-center gap-2 text-[#555555] dark:text-[#b0b0b0] hover:text-[#1a56a8] dark:hover:text-[#1a56a8] transition-colors">
+								<svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+								</svg>
+								Gerador de CPF
+							</a>
+						</li>
+						<li>
+							<a href="/pt#validador" class="flex items-center gap-2 text-[#555555] dark:text-[#b0b0b0] hover:text-[#1a56a8] dark:hover:text-[#1a56a8] transition-colors">
+								<svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+								</svg>
+								Validador de CPF
+							</a>
+						</li>
+						<li>
+							<a href="/pt/about" class="flex items-center gap-2 text-[#555555] dark:text-[#b0b0b0] hover:text-[#1a56a8] dark:hover:text-[#1a56a8] transition-colors">
+								<svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+								</svg>
+								Sobre o Algoritmo
+							</a>
+						</li>
+						<li>
+							<a href="/pt/faq" class="flex items-center gap-2 text-[#1a56a8] dark:text-[#1a56a8] font-medium">
+								<svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+								</svg>
+								Perguntas Frequentes
+							</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+
+		<!-- Disclaimer -->
+		<Disclaimer locale={locale} />
+
+		<!-- Ad Container - Billboard (Before Footer) -->
+		<div class="mb-8">
+			<AdContainer size="billboard" locale={locale} />
+		</div>
+	</div>
+
+	<!-- FAQ Toggle Script -->
+	<script is:inline>
+		function toggleFaq(button) {
+			const answer = button.nextElementSibling;
+			const icon = button.querySelector('.faq-icon');
+
+			// Close all other answers
+			document.querySelectorAll('.faq-answer').forEach(a => {
+				if (a !== answer) {
+					a.classList.add('hidden');
+				}
+			});
+			document.querySelectorAll('.faq-icon').forEach(i => {
+				if (i !== icon) {
+					i.style.transform = 'rotate(0deg)';
+				}
+			});
+
+			// Toggle current answer
+			if (answer.classList.contains('hidden')) {
+				answer.classList.remove('hidden');
+				if (icon) {
+					icon.style.transform = 'rotate(180deg)';
+				}
+			} else {
+				answer.classList.add('hidden');
+				if (icon) {
+					icon.style.transform = 'rotate(0deg)';
+				}
+			}
+		}
+
+		// Close all on page load
+		document.addEventListener('DOMContentLoaded', () => {
+			document.querySelectorAll('.faq-answer').forEach(a => {
+				a.classList.add('hidden');
+			});
+		});
+	</script>
+
+	<style>
+		section {
+			animation: fadeIn 0.5s ease-out;
+		}
+
+		@keyframes fadeIn {
+			from {
+				opacity: 0;
+				transform: translateY(10px);
+			}
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+
+		.faq-question:hover {
+			background-color: rgba(0, 0, 0, 0.05);
+		}
+		.dark .faq-question:hover {
+			background-color: rgba(255, 255, 255, 0.05);
+		}
+	</style>
+</Layout>

@@ -1,0 +1,227 @@
+---
+// CPF/CNPJ Generator and Validator Main Page - Portuguese
+// 100% client-side logic, no backend
+import Layout from '../../layouts/Layout.astro';
+import GeneratorCard from '../../components/GeneratorCard.astro';
+import ValidatorCard from '../../components/ValidatorCard.astro';
+import HistoryList from '../../components/HistoryList.astro';
+import BulkGenerator from '../../components/BulkGenerator.astro';
+import Disclaimer from '../../components/Disclaimer.astro';
+import AdContainer from '../../components/AdContainer.astro';
+import { getTranslation } from '../../i18n/index.ts';
+
+const t = getTranslation('pt');
+
+const title = t.hero.seoTitle || t.title;
+const description = t.hero.seoDescription || t.description;
+
+// Structured data for the main page
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "GeradorCPF.com - Gerador e Validador de CPF/CNPJ",
+  "url": "https://freegeradordecpf.com/pt/",
+  "description": "Gerador de CPF e CNPJ gratuito para desenvolvedores e estudantes. Gere números matematicamente válidos com estado de origem, validação em tempo real e exportação em massa.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Web Browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "BRL",
+    "availability": "https://schema.org/InStock"
+  },
+  "featureList": [
+    "Geração de CPF matematicamente válido",
+    "Seleção de estado de origem (UF)",
+    "Geração de CNPJ (Matriz e Filial)",
+    "Validação em tempo real de CPF/CNPJ",
+    "Gerador em massa com exportação CSV",
+    "Histórico local (localStorage)",
+    "Modo escuro/claro",
+    "PWA - funciona offline"
+  ],
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "creator": {
+    "@type": "Organization",
+    "name": "GeradorCPF.com"
+  }
+};
+---
+
+<Layout
+  locale="pt"
+  title={title}
+  description={description}
+  structuredData={structuredData}
+  ogImage="/og-image.png"
+  canonicalUrl="https://freegeradordecpf.com/pt/"
+>
+	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+		<!-- Ad Container - Leaderboard (Top) -->
+		<div class="mb-8">
+			<AdContainer size="leaderboard" locale="pt" />
+		</div>
+
+		<!-- Hero Section -->
+		<section class="text-center mb-12">
+			<h1 class="text-4xl md:text-5xl font-bold text-[#1a56a8] dark:text-[#1a56a8] mb-4">
+				{t.hero.title}
+			</h1>
+			<p class="text-lg text-[#555555] dark:text-[#b0b0b0] max-w-2xl mx-auto">
+				{t.hero.subtitle}
+			</p>
+		</section>
+
+		<!-- Generator Section -->
+		<section id="gerador" class="mb-12">
+			<h2 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 flex items-center gap-2">
+				<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+				</svg>
+				{t.generator.title}
+			</h2>
+			<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+				<GeneratorCard defaultType="cpf" locale="pt" />
+				<BulkGenerator locale="pt" />
+			</div>
+		</section>
+
+		<!-- Disclaimer -->
+		<Disclaimer locale="pt" />
+
+		<!-- Validador Section -->
+		<section id="validador" class="mb-12">
+			<h2 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 flex items-center gap-2">
+				<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#27ae60]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+				</svg>
+				{t.validator.title}
+			</h2>
+			<ValidatorCard defaultType="cpf" locale="pt" />
+		</section>
+
+		<!-- History Section -->
+		<section class="mb-12">
+			<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+				<div class="lg:col-span-2">
+					<HistoryList locale="pt" />
+				</div>
+				<div class="lg:col-span-1">
+					<!-- Ad Container - Rectangle (Sidebar) -->
+					<AdContainer size="rectangle" locale="pt" />
+				</div>
+			</div>
+		</section>
+
+		<!-- SEO Content Section -->
+		<section class="mb-12 prose prose-lg dark:prose-invert max-w-none">
+			<h2 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6">Sobre o Gerador de CPF e CNPJ</h2>
+
+			<p class="mb-6 text-[#555555] dark:text-[#b0b0b0] leading-relaxed">
+				O <strong>GeradorCPF.com</strong> é a ferramenta mais completa e confiável para <strong>gerar CPF válido</strong> e <strong>gerar CNPJ válido</strong> online gratuitamente. Desenvolvida pensando em programadores, testadores de software, estudantes de ciência da computação e profissionais de QA, nossa plataforma oferece geração de números matematicamente válidos que passam em todos os algoritmos de validação oficiais da Receita Federal brasileira.
+			</p>
+
+			<h3 class="text-xl font-semibold text-[#1a56a8] dark:text-[#1a56a8] mb-4 mt-8">Por que usar nosso Gerador de CPF?</h3>
+			<p class="mb-6 text-[#555555] dark:text-[#b0b0b0] leading-relaxed">
+				Ao contrário de outras ferramentas, nosso <strong>gerador de CPF online</strong> permite selecionar o <strong>estado de origem (UF)</strong> do documento. O 9º dígito do CPF indica exatamente onde o documento foi emitido: <strong>0=RS, 1=DF, 2=SP, 3=MG, 4=RJ, 5=ES, 6=PR, 7=SC, 8=GO, 9=MT</strong>. Isso é essencial para testes que exigem dados realistas por região, como sistemas de e-commerce que calculam frete por estado, ou validações de cadastro que verificam a consistência entre endereço e CPF.
+			</p>
+
+			<h3 class="text-xl font-semibold text-[#1a56a8] dark:text-[#1a56a8] mb-4 mt-8">Gerador de CPF Válido Matematicamente</h3>
+			<p class="mb-6 text-[#555555] dark:text-[#b0b0b0] leading-relaxed">
+				Todos os CPFs gerados utilizam o algoritmo oficial do <strong>Módulo 11</strong> para calcular os dois dígitos verificadores. O processo: multiplica-se os 9 primeiros dígitos por pesos decrescentes de 10 a 2, soma-se os produtos, divide-se por 11, e o resto determina o primeiro dígito verificador (se resto 0 ou 1, dígito = 0; senão 11 - resto). O segundo dígito usa os 10 primeiros dígitos (incluindo o primeiro verificador) com pesos de 11 a 2. O resultado é um <strong>CPF válido</strong> que passa em qualquer validador oficial.
+			</p>
+
+			<h3 class="text-xl font-semibold text-[#1a56a8] dark:text-[#1a56a8] mb-4 mt-8">Gerador de CNPJ: Matriz e Filial</h3>
+			<p class="mb-6 text-[#555555] dark:text-[#b0b0b0] leading-relaxed">
+				Para pessoas jurídicas, oferecemos <strong>gerador de CNPJ</strong> com opção de <strong>Matriz (0001)</strong> ou <strong>Filial (0002-9999)</strong>. O CNPJ tem 14 dígitos, onde os 8 primeiros identificam a empresa, os 4 seguintes indicam a unidade (0001 = matriz), e os 2 finais são dígitos verificadores calculados também por Módulo 11 com pesos específicos [5,4,3,2,9,8,7,6,5,4,3,2] para o primeiro dígito e [6,5,4,3,2,9,8,7,6,5,4,3,2] para o segundo.
+			</p>
+
+			<h3 class="text-xl font-semibold text-[#1a56a8] dark:text-[#1a56a8] mb-4 mt-8">Validador de CPF e CNPJ em Tempo Real</h3>
+			<p class="mb-6 text-[#555555] dark:text-[#b0b0b0] leading-relaxed">
+				Além de gerar, nossa ferramenta inclui um <strong>validador de CPF</strong> e <strong>validador de CNPJ</strong> instantâneo. Digite ou cole qualquer número e veja imediatamente se é matematicamente válido, com feedback visual (verde para válido, vermelho para inválido), identificação automática do estado de origem (para CPF) e tipo de estabelecimento (para CNPJ). Ideal para validar dados de entrada em formulários, importações de planilhas ou APIs.
+			</p>
+
+			<h3 class="text-xl font-semibold text-[#1a56a8] dark:text-[#1a56a8] mb-4 mt-8">Gerador em Massa com Exportação CSV</h3>
+			<p class="mb-6 text-[#555555] dark:text-[#b0b0b0] leading-relaxed">
+				Precisa de centenas de CPFs para testes de carga? Nosso <strong>gerador de CPF em massa</strong> permite gerar até 10.000 números de uma vez, com opção de formatação (com ou sem pontuação) e exportação direta para <strong>CSV</strong>. Cada linha inclui o número e o estado/UF correspondente, facilitando a importação em bancos de dados, planilhas Excel ou scripts de teste automatizados.
+			</p>
+
+			<h3 class="text-xl font-semibold text-[#1a56a8] dark:text-[#1a56a8] mb-4 mt-8">Privacidade e Segurança: 100% Client-Side</h3>
+			<p class="mb-6 text-[#555555] dark:text-[#b0b0b0] leading-relaxed">
+				Toda a geração e validação ocorre <strong>exclusivamente no seu navegador</strong>. Nenhum dado é enviado para servidores, não há cadastro, não usamos cookies de rastreamento, e o histórico fica armazenado apenas no <code>localStorage</code> do seu browser. Isso garante total privacidade e conformidade com a LGPD. Funciona offline após o primeiro carregamento (PWA).
+			</p>
+
+			<h3 class="text-xl font-semibold text-[#1a56a8] dark:text-[#1a56a8] mb-4 mt-8">Perguntas Frequentes sobre Gerador de CPF</h3>
+
+			<div class="space-y-4 mb-8">
+				<div class="border-l-4 border-[#1a56a8] pl-4">
+					<h4 class="font-semibold text-[#333333] dark:text-[#e0e0e0]">É crime usar um gerador de CPF?</h4>
+					<p class="text-[#555555] dark:text-[#b0b0b0] mt-1">Não. Gerar CPFs matematicamente válidos para testes de software é perfeitamente legal. O crime é usar esses números para fraudes, falsificação de documentos ou qualquer fim ilícito (Art. 297 do Código Penal). Nossa ferramenta é destinada exclusivamente a fins educacionais e de desenvolvimento.</p>
+				</div>
+
+				<div class="border-l-4 border-[#1a56a8] pl-4">
+					<h4 class="font-semibold text-[#333333] dark:text-[#e0e0e0]">O CPF gerado pertence a alguém real?</h4>
+					<p class="text-[#555555] dark:text-[#b0b0b0] mt-1">Não. Os números são <strong>fictícios</strong> - embora matematicamente válidos, não constam na base da Receita Federal. São apenas sequências numéricas que satisfazem o algoritmo de verificação.</p>
+				</div>
+
+				<div class="border-l-4 border-[#1a56a8] pl-4">
+					<h4 class="font-semibold text-[#333333] dark:text-[#e0e0e0]">Como saber o estado de um CPF?</h4>
+					<p class="text-[#555555] dark:text-[#b0b0b0] mt-1">O 9º dígito indica a UF: <strong>0=Rio Grande do Sul, 1=Distrito Federal, 2=São Paulo, 3=Minas Gerais, 4=Rio de Janeiro, 5=Espírito Santo, 6=Paraná, 7=Santa Catarina, 8=Goiás, 9=Mato Grosso</strong>.</p>
+				</div>
+
+				<div class="border-l-4 border-[#1a56a8] pl-4">
+					<h4 class="font-semibold text-[#333333] dark:text-[#e0e0e0]">Posso usar em produção?</h4>
+					<p class="text-[#555555] dark:text-[#b0b0b0] mt-1">Apenas para testes e desenvolvimento. Em produção, use dados reais com consentimento. Números fictícios não devem ser usados em sistemas que processem dados pessoais sensíveis ou transações financeiras.</p>
+				</div>
+			</div>
+
+			<h3 class="text-xl font-semibold text-[#1a56a8] dark:text-[#1a56a8] mb-4 mt-8">Recursos Técnicos para Desenvolvedores</h3>
+			<ul class="list-disc list-inside space-y-3 mb-8 text-[#555555] dark:text-[#b0b0b0]">
+				<li><strong>API JavaScript nativa:</strong> Funções <code>generateCPF()</code>, <code>validateCPF()</code>, <code>generateCNPJ()</code>, <code>validateCNPJ()</code> disponíveis no console do navegador</li>
+				<li><strong>TypeScript types:</strong> Tipagens completas para integração em projetos TS</li>
+				<li><strong>Algoritmo aberto:</strong> Código fonte transparente em <code>/src/utils/cpf.ts</code> e <code>/src/utils/cnpj.ts</code></li>
+				<li><strong>PWA Ready:</strong> Service Worker para cache offline, manifest.webmanifest para instalação</li>
+				<li><strong>Responsivo:</strong> Funciona perfeitamente em mobile, tablet e desktop</li>
+				<li><strong>Tema escuro/claro:</strong> Detecção automática de preferência do sistema + toggle manual</li>
+			</ul>
+
+			<p class="text-[#555555] dark:text-[#b0b0b0] leading-relaxed">
+				Seja para <strong>gerar CPF aleatório</strong>, <strong>gerar CPF com nome</strong> (para testes de UI), <strong>validar CPF online</strong>, ou criar <strong>massa de dados para testes automatizados</strong>, o GeradorCPF.com é a solução completa, gratuita e confiável. Salve nos favoritos e use sempre que precisar de dados brasileiros válidos para desenvolvimento!
+			</p>
+		</section>
+
+		<!-- Ad Container - Billboard (Before Footer) -->
+		<div class="mb-8">
+			<AdContainer size="billboard" locale="pt" />
+		</div>
+	</div>
+
+	<!-- Service Worker Registration -->
+	<script>
+		if ('serviceWorker' in navigator) {
+			window.addEventListener('load', () => {
+				navigator.serviceWorker.register('/service-worker.js')
+					.then(registration => console.log('SW registered:', registration))
+					.catch(error => console.log('SW registration failed:', error));
+			});
+		}
+	</script>
+</Layout>
+
+<style>
+	section {
+		animation: fadeIn 0.5s ease-out;
+	}
+
+	@keyframes fadeIn {
+		from {
+			opacity: 0;
+			transform: translateY(10px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+</style>

@@ -1,0 +1,134 @@
+---
+// Analytics Component - Supports Google Analytics (GA4) and Google Search Console
+// Configure via environment variables: PUBLIC_GA_ID, PUBLIC_GSC_VERIFICATION
+
+interface Props {
+  locale: 'pt' | 'en';
+}
+
+const { locale } = Astro.props;
+
+// These should be set in your deployment environment
+const GA_ID = import.meta.env.PUBLIC_GA_ID || '';
+const GSC_VERIFICATION = import.meta.env.PUBLIC_GSC_VERIFICATION || '';
+
+// Only include analytics in production
+const isProduction = import.meta.env.PROD;
+---
+
+<!-- Google Search Console Verification -->
+{isProduction && GSC_VERIFICATION && (
+  <meta name="google-site-verification" content={GSC_VERIFICATION} />
+)}
+
+<!-- Google Analytics (GA4) -->
+{isProduction && GA_ID && (
+  <>
+    <!-- Google tag (gtag.js) -->
+    <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', '{GA_ID}', {
+        page_path: window.location.pathname,
+        send_page_view: false // We'll send manually for SPAs
+      });
+
+      // Track page views for Astro's static pages
+      gtag('event', 'page_view', {
+        page_title: document.title,
+        page_location: window.location.href,
+        page_path: window.location.pathname
+      });
+    </script>
+  </>
+)}
+
+<!-- Event Tracking Helpers -->
+{isProduction && GA_ID && (
+  <script is:inline>
+    // Custom event tracking functions
+    window.trackEvent = function(eventName: string, parameters: Record<string, any> = {}) {
+      if (typeof gtag !== 'undefined') {
+        gtag('event', eventName, parameters);
+      }
+    };
+
+    // Track CPF/CNPJ generation
+    window.trackGenerate = function(type: 'cpf' | 'cnpj', hasState: boolean, isBulk: boolean, count: number = 1) {
+      trackEvent('generate_document', {
+        document_type: type,
+        has_state_filter: hasState,
+        is_bulk: isBulk,
+        quantity: count
+      });
+    };
+
+    // Track validation
+    window.trackValidate = function(type: 'cpf' | 'cnpj', isValid: boolean) {
+      trackEvent('validate_document', {
+        document_type: type,
+        is_valid: isValid
+      });
+    };
+
+    // Track copy actions
+    window.trackCopy = function(type: 'cpf' | 'cnpj' | 'bulk', success: boolean) {
+      trackEvent('copy_result', {
+        document_type: type,
+        success: success
+      });
+    };
+
+    // Track export actions
+    window.trackExport = function(format: 'txt' | 'csv' | 'json', count: number) {
+      trackEvent('export_data', {
+        format: format,
+        quantity: count
+      });
+    };
+
+    // Track language switch
+    window.trackLanguageSwitch = function(from: string, to: string) {
+      trackEvent('language_switch', {
+        from_language: from,
+        to_language: to
+      });
+    };
+
+    // Track theme toggle
+    window.trackThemeToggle = function(theme: 'light' | 'dark') {
+      trackEvent('theme_toggle', {
+        theme: theme
+      });
+    };
+  </script>
+)}
+
+<!-- Fallback for development - log events to console -->
+{!isProduction && (
+  <script is:inline>
+    window.trackEvent = function(eventName: string, parameters: Record<string, any> = {}) {
+      console.log('[Analytics Dev]', eventName, parameters);
+    };
+    window.trackGenerate = function(type: 'cpf' | 'cnpj', hasState: boolean, isBulk: boolean, count: number = 1) {
+      console.log('[Analytics Dev] generate_document', { document_type: type, has_state_filter: hasState, is_bulk: isBulk, quantity: count });
+    };
+    window.trackValidate = function(type: 'cpf' | 'cnpj', isValid: boolean) {
+      console.log('[Analytics Dev] validate_document', { document_type: type, is_valid: isValid });
+    };
+    window.trackCopy = function(type: 'cpf' | 'cnpj' | 'bulk', success: boolean) {
+      console.log('[Analytics Dev] copy_result', { document_type: type, success: success });
+    };
+    window.trackExport = function(format: 'txt' | 'csv' | 'json', count: number) {
+      console.log('[Analytics Dev] export_data', { format: format, quantity: count });
+    };
+    window.trackLanguageSwitch = function(from: string, to: string) {
+      console.log('[Analytics Dev] language_switch', { from_language: from, to_language: to });
+    };
+    window.trackThemeToggle = function(theme: 'light' | 'dark') {
+      console.log('[Analytics Dev] theme_toggle', { theme: theme });
+    };
+  </script>
+)}

@@ -1,0 +1,300 @@
+---
+// Privacy Policy Page - Portuguese (Blog Style)
+import Layout from '../../layouts/Layout.astro';
+import { getTranslation } from '../../i18n/index.ts';
+import AdContainer from '../../components/AdContainer.astro';
+import Disclaimer from '../../components/Disclaimer.astro';
+import '../../styles/globals.css';
+
+const t = getTranslation('pt');
+const locale = 'pt';
+
+const title = t.privacy.title;
+const description = t.privacy.description;
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Política de Privacidade - GeradorCPF.com",
+  "description": "Política de privacidade do GeradorCPF.com. Ferramenta 100% client-side sem coleta de dados pessoais.",
+  "url": "https://freegeradordecpf.com/pt/privacidade",
+  "inLanguage": "pt-BR",
+  "publisher": {
+    "@type": "Organization",
+    "name": "GeradorCPF.com"
+  }
+};
+---
+
+<Layout
+  locale={locale}
+  title={title}
+  description={description}
+  structuredData={structuredData}
+  ogImage="/og-image.png"
+  canonicalUrl="https://freegeradordecpf.com/pt/privacidade"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Ad Container - Leaderboard (Top) -->
+    <div class="mb-8">
+      <AdContainer size="leaderboard" locale={locale} />
+    </div>
+
+    <!-- Hero Section -->
+    <section class="text-center mb-12">
+      <h1 class="text-4xl md:text-5xl font-bold text-[#1a56a8] dark:text-[#1a56a8] mb-4">
+        {t.privacy.heroTitle}
+      </h1>
+      <p class="text-lg text-[#555555] dark:text-[#b0b0b0] max-w-2xl mx-auto">
+        {t.privacy.heroSubtitle}
+      </p>
+      <p class="text-sm text-[#888888] dark:text-[#606060] mt-4">
+        {t.privacy.lastUpdated}
+      </p>
+    </section>
+
+    <!-- Introduction -->
+    <section class="mb-12">
+      <div class="bg-white dark:bg-[#16213e] rounded-xl border border-[#e0e0e0] dark:border-[#303050] p-6 md:p-8 shadow-sm">
+        <p class="text-[#555555] dark:text-[#b0b0b0] leading-relaxed mb-4">
+          Bem-vindo ao GeradorCPF.com. Esta política de privacidade explica como tratamos suas informações quando você visita nosso site e usa nosso gerador e validador gratuito de CPF/CNPJ. Criamos esta ferramenta com um princípio orientador: sua privacidade vem em primeiro lugar.
+        </p>
+        <p class="text-[#555555] dark:text-[#b0b0b0] leading-relaxed">
+          Diferente da maioria dos sites, não rastreamos você, não vendemos seus dados e não pedimos para você criar uma conta. Tudo acontece aqui mesmo, no seu navegador.
+        </p>
+      </div>
+    </section>
+
+    <!-- What We Do -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+        O que Fazemos (e Não Fazemos) Com Seus Dados
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white dark:bg-[#16213e] rounded-xl border border-[#e0e0e0] dark:border-[#303050] p-6 md:p-8 shadow-sm">
+          <h3 class="text-xl font-semibold text-[#1a56a8] dark:text-[#1a56a8] mb-4">✅ O que fazemos</h3>
+          <ul class="list-disc pl-6 space-y-3 text-[#555555] dark:text-[#b0b0b0] leading-relaxed">
+            <li>Executamos o gerador e validador de CPF/CNPJ inteiramente no seu navegador</li>
+            <li>Salvamos seu histórico de geração no localStorage do seu navegador</li>
+            <li>Lembramos seu tema (claro/escuro) e preferência de idioma localmente</li>
+            <li>Servimos o site via HTTPS para proteger a integridade do código</li>
+          </ul>
+        </div>
+        <div class="bg-white dark:bg-[#16213e] rounded-xl border border-[#e0e0e0] dark:border-[#303050] p-6 md:p-8 shadow-sm">
+          <h3 class="text-xl font-semibold text-[#c0392b] dark:text-[#e74c3c] mb-4">❌ O que não fazemos</h3>
+          <ul class="list-disc pl-6 space-y-3 text-[#555555] dark:text-[#b0b0b0] leading-relaxed">
+            <li>Coletamos seu nome, e-mail, telefone ou qualquer dado pessoal</li>
+            <li>Enviamos números de CPF/CNPJ gerados ou validados para qualquer servidor</li>
+            <li>Usamos cookies de rastreamento, pixels de analytics ou scripts de perfil</li>
+            <li>Vendemos, alugamos ou compartilhamos seus dados com terceiros</li>
+            <li>Exigimos registro ou login para usar a ferramenta</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- localStorage -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" />
+        </svg>
+        {t.privacy.sections.localStorage.title}
+      </h2>
+      <div class="bg-white dark:bg-[#16213e] rounded-xl border border-[#e0e0e0] dark:border-[#303050] p-6 md:p-8 shadow-sm">
+        <p class="text-[#555555] dark:text-[#b0b0b0] leading-relaxed mb-4" set:html={t.privacy.sections.localStorage.content} />
+        <ul class="list-disc pl-6 mb-4 space-y-3 text-[#555555] dark:text-[#b0b0b0]">
+          {t.privacy.sections.localStorage.items.map((item) => <li set:html={item} />)}
+        </ul>
+        <p class="text-sm text-[#888888] dark:text-[#606060]" set:html={t.privacy.sections.localStorage.note} />
+      </div>
+    </section>
+
+    <!-- Cookies -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+        {t.privacy.sections.cookies.title}
+      </h2>
+      <div class="bg-white dark:bg-[#16213e] rounded-xl border border-[#e0e0e0] dark:border-[#303050] p-6 md:p-8 shadow-sm">
+        <p set:html={t.privacy.sections.cookies.content} class="text-[#555555] dark:text-[#b0b0b0] leading-relaxed" />
+      </div>
+    </section>
+
+    <!-- Third Party Services -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+        </svg>
+        {t.privacy.sections.thirdParty.title}
+      </h2>
+      <div class="bg-white dark:bg-[#16213e] rounded-xl border border-[#e0e0e0] dark:border-[#303050] p-6 md:p-8 shadow-sm">
+        <p set:html={t.privacy.sections.thirdParty.intro} class="text-[#555555] dark:text-[#b0b0b0] leading-relaxed mb-4" />
+        <ul class="list-disc pl-6 mb-4 space-y-3 text-[#555555] dark:text-[#b0b0b0]">
+          {t.privacy.sections.thirdParty.items.map((item) => <li set:html={item} />)}
+        </ul>
+        <p class="mt-4 text-sm text-[#888888] dark:text-[#606060]" set:html={t.privacy.sections.thirdParty.note} />
+      </div>
+    </section>
+
+    <!-- Advertising -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+        {t.privacy.sections.adsense.title}
+      </h2>
+      <div class="bg-white dark:bg-[#16213e] rounded-xl border border-[#e0e0e0] dark:border-[#303050] p-6 md:p-8 shadow-sm">
+        <p set:html={t.privacy.sections.adsense.content} class="text-[#555555] dark:text-[#b0b0b0] leading-relaxed" />
+      </div>
+    </section>
+
+    <!-- LGPD -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+        {t.privacy.sections.lgpd.title}
+      </h2>
+      <div class="bg-white dark:bg-[#16213e] rounded-xl border border-[#e0e0e0] dark:border-[#303050] p-6 md:p-8 shadow-sm">
+        <p set:html={t.privacy.sections.lgpd.intro} class="text-[#555555] dark:text-[#b0b0b0] leading-relaxed mb-4" />
+        <ul class="list-disc pl-6 mb-6 space-y-3 text-[#555555] dark:text-[#b0b0b0]">
+          {t.privacy.sections.lgpd.items.map((item) => <li set:html={item} />)}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Your Rights -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        {t.privacy.sections.rights.title}
+      </h2>
+      <div class="bg-white dark:bg-[#16213e] rounded-xl border border-[#e0e0e0] dark:border-[#303050] p-6 md:p-8 shadow-sm">
+        <p set:html={t.privacy.sections.rights.content} class="text-[#555555] dark:text-[#b0b0b0] leading-relaxed mb-4" />
+        <ul class="list-disc pl-6 mb-6 space-y-3 text-[#555555] dark:text-[#b0b0b0]">
+          {t.privacy.sections.rights.items.map((item) => <li set:html={item} />)}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Children's Privacy -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+        {t.privacy.sections.children.title}
+      </h2>
+      <div class="bg-white dark:bg-[#16213e] rounded-xl border border-[#e0e0e0] dark:border-[#303050] p-6 md:p-8 shadow-sm">
+        <p set:html={t.privacy.sections.children.content} class="text-[#555555] dark:text-[#b0b0b0] leading-relaxed" />
+      </div>
+    </section>
+
+    <!-- Security -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+        {t.privacy.sections.security.title}
+      </h2>
+      <div class="bg-white dark:bg-[#16213e] rounded-xl border border-[#e0e0e0] dark:border-[#303050] p-6 md:p-8 shadow-sm">
+        <p set:html={t.privacy.sections.security.content} class="text-[#555555] dark:text-[#b0b0b0] leading-relaxed" />
+      </div>
+    </section>
+
+    <!-- Changes -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        {t.privacy.sections.changes.title}
+      </h2>
+      <div class="bg-white dark:bg-[#16213e] rounded-xl border border-[#e0e0e0] dark:border-[#303050] p-6 md:p-8 shadow-sm">
+        <p set:html={t.privacy.sections.changes.content} class="text-[#555555] dark:text-[#b0b0b0] leading-relaxed" />
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+        </svg>
+        {t.privacy.sections.contact.title}
+      </h2>
+      <div class="bg-white dark:bg-[#16213e] rounded-xl border border-[#e0e0e0] dark:border-[#303050] p-6 md:p-8 shadow-sm">
+        <p set:html={t.privacy.sections.contact.content} class="text-[#555555] dark:text-[#b0b0b0] leading-relaxed" />
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        Perguntas Frequentes
+      </h2>
+      <div class="space-y-4">
+        <div class="border-l-4 border-[#1a56a8] pl-4 bg-[#f5f5f5] dark:bg-[#1e1e2e] rounded-r-xl p-6">
+          <h4 class="font-semibold text-[#333333] dark:text-[#e0e0e0] mb-2">Vocês coletam meus dados pessoais?</h4>
+          <p class="text-[#555555] dark:text-[#b0b0b0] leading-relaxed">Não. Não coletamos seu nome, e-mail, endereço, telefone ou qualquer informação de identificação pessoal. Você nem precisa criar uma conta para usar nossa ferramenta.</p>
+        </div>
+        <div class="border-l-4 border-[#1a56a8] pl-4 bg-[#f5f5f5] dark:bg-[#1e1e2e] rounded-r-xl p-6">
+          <h4 class="font-semibold text-[#333333] dark:text-[#e0e0e0] mb-2">Onde fica armazenado meu histórico de geração?</h4>
+          <p class="text-[#555555] dark:text-[#b0b0b0] leading-relaxed">Apenas no localStorage do seu navegador, no seu próprio dispositivo. Ele nunca sai do seu computador ou celular, e não temos como acessá-lo. Você pode limpá-lo a qualquer momento usando o botão "Limpar" ou as configurações do seu navegador.</p>
+        </div>
+        <div class="border-l-4 border-[#1a56a8] pl-4 bg-[#f5f5f5] dark:bg-[#1e1e2e] rounded-r-xl p-6">
+          <h4 class="font-semibold text-[#333333] dark:text-[#e0e0e0] mb-2">Vocês usam cookies ou rastreamento?</h4>
+          <p class="text-[#555555] dark:text-[#b0b0b0] leading-relaxed">Não usamos cookies de rastreamento, analytics ou publicidade. Os únicos cookies possíveis são os essenciais de nossos provedores de hospedagem ou CDN para funcionamento básico do site, sobre os quais não temos controle direto.</p>
+        </div>
+        <div class="border-l-4 border-[#1a56a8] pl-4 bg-[#f5f5f5] dark:bg-[#1e1e2e] rounded-r-xl p-6">
+          <h4 class="font-semibold text-[#333333] dark:text-[#e0e0e0] mb-2">Este site está em conformidade com a LGPD?</h4>
+          <p class="text-[#555555] dark:text-[#b0b0b0] leading-relaxed">Sim. Como não coletamos dados pessoais, seguimos naturalmente os princípios da LGPD: minimização de dados, limitação de finalidade, transparência e segurança. Todo o processamento ocorre localmente no seu dispositivo.</p>
+        </div>
+        <div class="border-l-4 border-[#1a56a8] pl-4 bg-[#f5f5f5] dark:bg-[#1e1e2e] rounded-r-xl p-6">
+          <h4 class="font-semibold text-[#333333] dark:text-[#e0e0e0] mb-2">Posso excluir todos os meus dados?</h4>
+          <p class="text-[#555555] dark:text-[#b0b0b0] leading-relaxed">Sim. Limpe seu histórico usando o botão "Limpar" da ferramenta, ou limpe o localStorage nas configurações do seu navegador. Como não armazenamos nada em nossos servidores, não há nada para nós excluirmos do nosso lado.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Disclaimer -->
+    <Disclaimer locale={locale} />
+
+    <!-- Ad Container - Billboard (Before Footer) -->
+    <div class="mb-8 mt-12">
+      <AdContainer size="billboard" locale={locale} />
+    </div>
+  </div>
+
+  <style>
+    section {
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</Layout>

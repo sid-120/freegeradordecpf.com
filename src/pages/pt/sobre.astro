@@ -1,0 +1,212 @@
+---
+// About Us Page - Portuguese
+import Layout from '../../layouts/Layout.astro';
+import { getTranslation } from '../../i18n/index.ts';
+import AdContainer from '../../components/AdContainer.astro';
+import Disclaimer from '../../components/Disclaimer.astro';
+import '../../styles/globals.css';
+
+const t = getTranslation('pt');
+const locale = 'pt';
+
+const title = t.aboutUs.title;
+const description = t.aboutUs.description;
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "name": "Sobre Nós - GeradorCPF.com",
+  "description": "Conheça a equipe por trás do GeradorCPF.com. Nossa missão, valores, história e tecnologia.",
+  "url": "https://freegeradordecpf.com/pt/sobre",
+  "inLanguage": "pt-BR",
+  "publisher": {
+    "@type": "Organization",
+    "name": "GeradorCPF.com"
+  }
+};
+---
+
+<Layout
+  locale={locale}
+  title={title}
+  description={description}
+  structuredData={structuredData}
+  ogImage="/og-image.png"
+  canonicalUrl="https://freegeradordecpf.com/pt/sobre"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Ad Container - Leaderboard (Top) -->
+    <div class="mb-8">
+      <AdContainer size="leaderboard" locale={locale} />
+    </div>
+
+    <!-- Hero Section -->
+    <section class="text-center mb-12">
+      <h1 class="text-4xl md:text-5xl font-bold text-[#1a56a8] dark:text-[#1a56a8] mb-4">
+        {t.aboutUs.heroTitle}
+      </h1>
+      <p class="text-lg text-[#555555] dark:text-[#b0b0b0] max-w-2xl mx-auto">
+        {t.aboutUs.heroSubtitle}
+      </p>
+    </section>
+
+    <!-- Mission -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 text-center flex items-center justify-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+        {t.aboutUs.missionTitle}
+      </h2>
+      <div class="bg-white dark:bg-[#16213e] rounded-xl border border-[#e0e0e0] dark:border-[#303050] p-6 md:p-8 max-w-3xl mx-auto text-center">
+        <p class="text-lg text-[#555555] dark:text-[#b0b0b0]" set:html={t.aboutUs.missionContent} />
+      </div>
+    </section>
+
+    <!-- Values Grid -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 text-center flex items-center justify-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        {t.aboutUs.valuesTitle}
+      </h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {t.aboutUs.values.map((value, index) => (
+          <article class="bg-white dark:bg-[#16213e] rounded-xl border border-[#e0e0e0] dark:border-[#303050] p-6 md:p-8 hover:shadow-lg hover:border-[#1a56a8] dark:hover:border-[#1a56a8] transition-all duration-300">
+            <div class="w-14 h-14 rounded-xl bg-[#1a56a8]/10 dark:bg-[#1a56a8]/20 flex items-center justify-center mb-4">
+              <svg class="w-7 h-7 text-[#1a56a8]" fill="none" stroke="currentColor" viewBox="0 0 24 24" set:html={value.icon} />
+            </div>
+            <h3 class="text-xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-2" set:html={value.title} />
+            <p class="text-[#555555] dark:text-[#b0b0b0]" set:html={value.description} />
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- History -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 text-center flex items-center justify-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        {t.aboutUs.historyTitle}
+      </h2>
+      <div class="max-w-3xl mx-auto">
+        <div class="relative pl-8 border-l-2 border-[#1a56a8] dark:border-[#1a56a8]">
+          {t.aboutUs.history.map((item, index) => (
+            <div class="relative mb-8 last:mb-0">
+              <div class="absolute left-[-1.3rem] top-1 w-6 h-6 rounded-full bg-[#1a56a8] border-4 border-white dark:border-[#0f172a] flex items-center justify-center z-10">
+                <span class="text-white text-xs font-bold">{index + 1}</span>
+              </div>
+              <div class="bg-white dark:bg-[#16213e] rounded-xl border border-[#e0e0e0] dark:border-[#303050] p-6 md:p-8">
+                <h3 class="text-lg font-bold text-[#333333] dark:text-[#e0e0e0] mb-2" set:html={item.year} />
+                <p class="text-[#555555] dark:text-[#b0b0b0]" set:html={item.description} />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech Stack -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 text-center flex items-center justify-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+        </svg>
+        {t.aboutUs.techTitle}
+      </h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
+        {t.aboutUs.techStack.map(tech => (
+          <div class="bg-white dark:bg-[#16213e] rounded-xl border border-[#e0e0e0] dark:border-[#303050] p-6 text-center hover:shadow-lg hover:border-[#1a56a8] dark:hover:border-[#1a56a8] transition-all duration-300">
+            <div class="w-14 h-14 mx-auto mb-3 rounded-xl bg-[#1a56a8]/10 dark:bg-[#1a56a8]/20 flex items-center justify-center">
+              <svg class="w-7 h-7 text-[#1a56a8]" fill="none" stroke="currentColor" viewBox="0 0 24 24" set:html={tech.icon} />
+            </div>
+            <h3 class="font-medium text-[#333333] dark:text-[#e0e0e0]">{tech.name}</h3>
+            <p class="text-sm text-[#888888] dark:text-[#606060] mt-1">{tech.description}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 text-center flex items-center justify-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+        </svg>
+        {t.aboutUs.teamTitle}
+      </h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-4xl mx-auto">
+        {t.aboutUs.team.map(member => (
+          <article class="bg-white dark:bg-[#16213e] rounded-xl border border-[#e0e0e0] dark:border-[#303050] p-6 md:p-8 text-center hover:shadow-lg transition-all duration-300">
+            <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-[#1a56a8]/10 dark:bg-[#1a56a8]/20 flex items-center justify-center">
+              <svg class="w-12 h-12 text-[#1a56a8]" fill="none" stroke="currentColor" viewBox="0 0 24 24" set:html={member.icon} />
+            </div>
+            <h3 class="text-lg font-bold text-[#333333] dark:text-[#e0e0e0] mb-1" set:html={member.name} />
+            <p class="text-sm text-[#1a56a8] dark:text-[#1a56a8] font-medium mb-3" set:html={member.role} />
+            <p class="text-[#555555] dark:text-[#b0b0b0] text-sm" set:html={member.bio} />
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Contribute -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 text-center flex items-center justify-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+        {t.aboutUs.contributeTitle}
+      </h2>
+      <div class="bg-white dark:bg-[#16213e] rounded-xl border border-[#e0e0e0] dark:border-[#303050] p-6 md:p-8 max-w-3xl mx-auto text-center">
+        <p class="text-lg text-[#555555] dark:text-[#b0b0b0] mb-6" set:html={t.aboutUs.contributeContent} />
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="px-6 py-3 bg-[#1a56a8] text-white font-medium rounded-lg hover:bg-[#154a90] focus:outline-none focus:ring-2 focus:ring-[#1a56a8] focus:ring-offset-2 dark:focus:ring-offset-[#0f172a] transition-all">
+            {t.aboutUs.contributeGithub}
+          </a>
+          <a href="/pt/contato" class="px-6 py-3 border-2 border-[#1a56a8] text-[#1a56a8] font-medium rounded-lg hover:bg-[#1a56a8] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#1a56a8] focus:ring-offset-2 dark:focus:ring-offset-[#0f172a] transition-all">
+            {t.aboutUs.contributeContact}
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="mb-12">
+      <div class="bg-gradient-to-r from-[#1a56a8] to-[#154a90] rounded-2xl p-8 md:p-12 text-center text-white">
+        <h2 class="text-2xl md:text-3xl font-bold mb-4">{t.aboutUs.ctaTitle}</h2>
+        <p class="text-lg opacity-90 mb-6 max-w-2xl mx-auto">{t.aboutUs.ctaDescription}</p>
+        <a href="/" class="inline-block px-8 py-3 bg-white text-[#1a56a8] font-medium rounded-lg hover:bg-[#f5f5f5] focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#1a56a8] transition-all">
+          {t.aboutUs.ctaButton}
+        </a>
+      </div>
+    </section>
+
+    <!-- Disclaimer -->
+    <Disclaimer locale={locale} />
+
+    <!-- Ad Container - Billboard (Before Footer) -->
+    <div class="mb-8 mt-12">
+      <AdContainer size="billboard" locale={locale} />
+    </div>
+  </div>
+
+  <style>
+    section {
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</Layout>

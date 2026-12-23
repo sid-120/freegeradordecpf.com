@@ -1,0 +1,18 @@
+---
+// Redirect /about to /pt/about using client-side redirect
+// Astro i18n's redirectToDefaultLocale only works for root URL (/)
+export const prerender = true;
+---
+
+<script>
+  // Client-side redirect to default locale
+  window.location.href = '/pt/about';
+</script>
+
+<!-- Fallback meta refresh redirect -->
+<meta http-equiv="refresh" content="0;url=/pt/about" />
+
+<!-- Accessible link for users with JS disabled -->
+<p>
+  <a href="/pt/about">Redirecting to Portuguese version...</a>
+</p>

@@ -1,0 +1,188 @@
+---
+// Head Office vs Branch Page - English
+import Layout from '../../layouts/Layout.astro';
+import AdContainer from '../../components/AdContainer.astro';
+import '../../styles/globals.css';
+import { getTranslation } from '../../i18n/index.ts';
+
+const t = getTranslation('en');
+
+const title = 'Head Office vs Branch in CNPJ - Difference, Examples & Generator | GeradorCPF.com';
+const description = 'Understand the difference between Head Office (0001) and Branch (0002-9999) in CNPJ. See practical examples, 14-digit structure, how to generate Head Office and Branch CNPJs. Complete guide for developers.';
+
+// Structured data for Head Office vs Branch page
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Head Office vs Branch in CNPJ: Differences, Structure and Practical Examples",
+  "description": "Complete guide on the difference between Head Office and Branch in CNPJ registration. Explanation of 14 digits, establishment codes (0001 vs 0002-9999), practical examples and how to generate valid CNPJs for testing.",
+  "image": "https://freegeradordecpf.com/og-image.png",
+  "author": {
+    "@type": "Organization",
+    "name": "GeradorCPF.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "GeradorCPF.com",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://freegeradordecpf.com/favicon.svg"
+    }
+  },
+  "datePublished": "2024-01-01",
+  "dateModified": "2024-12-07",
+  "inLanguage": "en-US",
+  "articleSection": "Technology/Development",
+  "keywords": "head office branch cnpj, difference head office branch, cnpj 0001, cnpj 0002, cnpj generator head office, cnpj generator branch, cnpj structure, how cnpj works"
+};
+---
+
+<Layout
+  locale="en"
+  title={title}
+  description={description}
+  structuredData={structuredData}
+  ogImage="/og-image.png"
+  canonicalUrl="https://freegeradordecpf.com/en/matriz-filial/"
+>
+	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+		<!-- Hero Section -->
+		<section class="text-center mb-12">
+			<h1 class="text-4xl md:text-5xl font-bold text-[#1a56a8] dark:text-[#1a56a8] mb-4">
+				Head Office vs Branch
+			</h1>
+			<p class="text-lg text-[#555555] dark:text-[#b0b0b0] max-w-2xl mx-auto">
+				Understand the differences between Head Office and Branch in CNPJ registration
+			</p>
+		</section>
+
+		<!-- Main Content -->
+		<section class="mb-12 scroll-mt-24">
+			<h2 class="text-2xl md:text-3xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 flex items-center gap-2">
+				<svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+				</svg>
+				Difference Between Head Office and Branch in CNPJ
+			</h2>
+
+			<div class="bg-white dark:bg-[#16213e] rounded-xl border border-[#e0e0e0] dark:border-[#303050] overflow-hidden shadow-lg">
+				<div class="bg-[#1a56a8] dark:bg-[#134080] px-6 py-4 border-b border-[#e0e0e0] dark:border-[#303050]">
+					<h3 class="text-xl font-bold text-white">Understanding CNPJ Structure</h3>
+					<p class="text-[#d0d0e0] text-sm mt-1" set:html={t.about.matrizFilial.intro} />
+				</div>
+
+				<div class="p-6 space-y-6">
+					<!-- Head Office Section -->
+					<div class="bg-[#f5f5f5] dark:bg-[#1a213e] rounded-lg p-6 border-l-4 border-[#1a56a8]">
+						<h3 class="text-xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-3 flex items-center gap-2">
+							<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+							</svg>
+							{t.about.matrizFilial.matrizTitle}
+						</h3>
+						<p class="text-[#555555] dark:text-[#b0b0b0] leading-relaxed" set:html={t.about.matrizFilial.matrizDesc} />
+					</div>
+
+					<!-- Branch Section -->
+					<div class="bg-[#f5f5f5] dark:bg-[#1a213e] rounded-lg p-6 border-l-4 border-[#1a56a8]">
+						<h3 class="text-xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-3 flex items-center gap-2">
+							<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 2H5a2 2 0 00-2 2v16a2 2 0 002 2h14a2 2 0 002-2V7l-4-5z" />
+							</svg>
+							{t.about.matrizFilial.filialTitle}
+						</h3>
+						<p class="text-[#555555] dark:text-[#b0b0b0] leading-relaxed" set:html={t.about.matrizFilial.filialDesc} />
+					</div>
+
+					<!-- Technical Difference Table -->
+					<div class="bg-[#f5f5f5] dark:bg-[#1a213e] rounded-lg p-6 border-l-4 border-[#1a56a8]">
+						<h3 class="text-xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-4 flex items-center gap-2">
+							<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+							</svg>
+							{t.about.matrizFilial.diffTitle}
+						</h3>
+						<div class="overflow-x-auto">
+							<table class="w-full">
+								<thead class="bg-[#e0e0e0] dark:bg-[#2a2a4a]">
+									<tr>
+										<th class="px-4 py-3 text-left font-semibold text-[#333333] dark:text-[#e0e0e0]">{t.about.matrizFilial.tableHeaders[0]}</th>
+										<th class="px-4 py-3 text-left font-semibold text-[#333333] dark:text-[#e0e0e0] bg-[#1a56a8] dark:bg-[#134080] text-white">Head Office</th>
+										<th class="px-4 py-3 text-left font-semibold text-[#333333] dark:text-[#e0e0e0] bg-[#1a56a8] dark:bg-[#134080] text-white">Branch</th>
+									</tr>
+								</thead>
+								<tbody class="divide-y divide-[#e0e0e0] dark:divide-[#303050]">
+									{
+										t.about.matrizFilial.rows.map((row) => (
+											<tr class="hover:bg-[#e0e0e0] dark:hover:bg-[#1a213e] transition-colors">
+												<td class="px-4 py-3 text-[#555555] dark:text-[#b0b0b0] font-medium">{row.feature}</td>
+												<td class="px-4 py-3 text-[#555555] dark:text-[#b0b0b0] font-mono bg-[#d0d0e0] dark:bg-[#2a2a4a] rounded px-2">{row.matriz}</td>
+												<td class="px-4 py-3 text-[#555555] dark:text-[#b0b0b0] font-mono bg-[#d0d0e0] dark:bg-[#2a2a4a] rounded px-2">{row.filial}</td>
+											</tr>
+										))
+									}
+								</tbody>
+							</table>
+						</div>
+					</div>
+
+					<!-- Example Section -->
+					<div class="bg-[#f5f5f5] dark:bg-[#1a213e] rounded-lg p-6 border-l-4 border-[#1a56a8]">
+						<h3 class="text-xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-3 flex items-center gap-2">
+							<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+							</svg>
+							{t.about.matrizFilial.exampleTitle}
+						</h3>
+						<p class="text-[#555555] dark:text-[#b0b0b0] mb-4" set:html={t.about.matrizFilial.exampleDesc} />
+						<ul class="list-disc pl-6 space-y-2 text-[#555555] dark:text-[#b0b0b0]">
+							{
+								t.about.matrizFilial.exampleItems.map((item) => (
+									<li set:html={item} />
+								))
+							}
+						</ul>
+						<p class="text-[#555555] dark:text-[#b0b0b0] mt-3 italic" set:html={t.about.matrizFilial.exampleNote} />
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Ad Container - Billboard (Before Footer) -->
+		<div class="mb-8">
+			<AdContainer size="billboard" locale="en" />
+		</div>
+	</div>
+
+	<!-- Service Worker Registration -->
+	<script>
+		if ('serviceWorker' in navigator) {
+			window.addEventListener('load', () => {
+				navigator.serviceWorker.register('/service-worker.js')
+					.then(registration => console.log('SW registered:', registration))
+					.catch(error => console.log('SW registration failed:', error));
+			});
+		}
+	</script>
+</Layout>
+
+<style>
+	section {
+		animation: fadeIn 0.5s ease-out;
+	}
+
+	@keyframes fadeIn {
+		from {
+			opacity: 0;
+			transform: translateY(10px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	table {
+		border-collapse: collapse;
+	}
+</style>

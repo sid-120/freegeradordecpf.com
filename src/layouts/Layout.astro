@@ -1,23 +1,474 @@
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
-</html>
+---
+// CPF/CNPJ Generator and Validator App
+// Layout component with header, footer, navigation and i18n support
+import { getTranslation, type Locale, translations } from "../i18n/index.ts";
+import RootLayout from "./RootLayout.astro";
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
+interface Props {
+	locale: Locale;
+	// Optional page-specific SEO overrides
+	title?: string;
+	description?: string;
+	ogImage?: string;
+	ogType?: "website" | "article";
+	canonicalUrl?: string;
+	noindex?: boolean;
+	structuredData?: object;
+}
+
+const {
+	locale,
+	title,
+	description,
+	ogImage,
+	ogType,
+	canonicalUrl,
+	noindex,
+	structuredData,
+} = Astro.props;
+const t = getTranslation(locale);
+
+// Helper to generate localized URLs
+function localeUrl(path: string): string {
+	if (path.startsWith("/")) {
+		return `/${locale}${path}`;
 	}
-</style>
+	return `/${locale}/${path}`;
+}
+
+---
+
+<RootLayout
+	locale={locale}
+	title={title}
+	description={description}
+	ogImage={ogImage}
+	ogType={ogType}
+	canonicalUrl={canonicalUrl}
+	noindex={noindex}
+	structuredData={structuredData}
+>
+	<!-- Theme Toggle Script - Client side only -->
+	<script is:inline>
+		// Get initial theme from localStorage or system preference
+		const getInitialTheme = () => {
+			if (typeof window !== "undefined") {
+				const saved = localStorage.getItem("theme");
+				if (saved) return saved;
+				return window.matchMedia("(prefers-color-scheme: dark)").matches
+					? "dark"
+					: "light";
+			}
+			return "light";
+		};
+
+		const applyTheme = (theme) => {
+			if (theme === "dark") {
+				document.documentElement.classList.add("dark");
+			} else {
+				document.documentElement.classList.remove("dark");
+			}
+			updateThemeIcon(theme);
+		};
+
+		const updateThemeIcon = (theme) => {
+			const sunIcon = document.getElementById("sun-icon");
+			const moonIcon = document.getElementById("moon-icon");
+			if (sunIcon && moonIcon) {
+				if (theme === "dark") {
+					sunIcon.classList.remove("hidden");
+					moonIcon.classList.add("hidden");
+				} else {
+					sunIcon.classList.add("hidden");
+					moonIcon.classList.remove("hidden");
+				}
+			}
+		};
+
+		// Theme toggle function
+		window.toggleTheme = () => {
+			const current = localStorage.getItem("theme") || "light";
+			const newTheme = current === "light" ? "dark" : "light";
+			localStorage.setItem("theme", newTheme);
+			applyTheme(newTheme);
+		};
+
+		// Listen for system theme changes
+		window
+			.matchMedia("(prefers-color-scheme: dark)")
+			.addEventListener("change", (e) => {
+				if (!localStorage.getItem("theme")) {
+					applyTheme(e.matches ? "dark" : "light");
+				}
+			});
+
+		// Toast function
+		window.showToast = (message, type = "success") => {
+			const container = document.getElementById("toast-container");
+			if (!container) return;
+
+			const toast = document.createElement("div");
+			toast.className = `toast ${type}`;
+			toast.innerHTML = `
+			<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-${type === "success" ? "#27ae60" : "#c0392b"}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+				<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="${type === "success" ? "M5 13l4 4L19 7" : "M6 18L18 6M6 6l12 12"}" />
+			</svg>
+			<span class="font-medium">${message}</span>
+		`;
+
+			container.appendChild(toast);
+
+			// Auto remove after 3 seconds
+			setTimeout(() => {
+				toast.classList.add("toast-exit");
+				setTimeout(() => toast.remove(), 300);
+			}, 3000);
+		};
+
+		// Apply initial theme after DOM is ready
+		if (document.readyState === "loading") {
+			document.addEventListener("DOMContentLoaded", () => {
+				applyTheme(getInitialTheme());
+			});
+		} else {
+			applyTheme(getInitialTheme());
+		}
+	</script>
+
+	<header class="bg-white dark:bg-[#16213e] border-b border-[#e0e0e0] dark:border-[#303050]">
+		<nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+			<div class="flex justify-between items-center h-16">
+				<!-- Logo -->
+				<div class="flex-shrink-0 flex items-center gap-2">
+					<div class="w-8 h-8 bg-[#1a56a8] dark:bg-[#134080] rounded-lg flex items-center justify-center">
+						<span class="text-white font-bold text-lg">CPF</span>
+					</div>
+					<span class="font-bold text-xl text-[#333333] dark:text-[#e0e0e0]">
+						Gerador<span class="text-[#1a56a8]">CPF</span>
+					</span>
+				</div>
+
+				<!-- Desktop Navigation -->
+				<div class="hidden md:flex space-x-8">
+					<a
+						href={localeUrl("/")}
+						class="text-[#555555] dark:text-[#b0b0b0] hover:text-[#1a56a8] dark:hover:text-[#1a56a8] px-3 py-2 rounded-md text-sm font-medium transition-colors"
+					>
+						{t.nav.home}
+					</a>
+					<a
+						href={localeUrl("/#gerador")}
+						class="text-[#555555] dark:text-[#b0b0b0] hover:text-[#1a56a8] dark:hover:text-[#1a56a8] px-3 py-2 rounded-md text-sm font-medium transition-colors"
+					>
+						{t.nav.generator}
+					</a>
+					<a
+						href={localeUrl("/#validador")}
+						class="text-[#555555] dark:text-[#b0b0b0] hover:text-[#1a56a8] dark:hover:text-[#1a56a8] px-3 py-2 rounded-md text-sm font-medium transition-colors"
+					>
+						{t.nav.validator}
+					</a>
+				</div>
+
+				<!-- Language Switcher & Theme Toggle -->
+				<div class="flex items-center gap-4">
+					<!-- Language Switcher -->
+					<div class="relative">
+						<button
+							type="button"
+							aria-label={t.language.switch}
+							onclick="document.getElementById('lang-dropdown').classList.toggle('hidden')"
+							class="flex items-center gap-2 px-3 py-2 rounded-lg bg-[#f5f5f5] dark:bg-[#2a2a4a] border border-[#e0e0e0] dark:border-[#303050] hover:bg-[#e0e0e0] dark:hover:bg-[#3a3a5a] transition-colors text-sm font-medium text-[#333333] dark:text-[#e0e0e0]"
+						>
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								class="h-5 w-5"
+								fill="none"
+								viewBox="0 0 24 24"
+								stroke="currentColor"
+							>
+								<path
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									stroke-width="2"
+									d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"
+								/>
+							</svg>
+							<span>{locale.toUpperCase()}</span>
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								class="h-4 w-4"
+								fill="none"
+								viewBox="0 0 24 24"
+								stroke="currentColor"
+							>
+								<path
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									stroke-width="2"
+									d="M19 9l-7 7-7-7"
+								/>
+							</svg>
+						</button>
+						<div
+							id="lang-dropdown"
+							class="absolute right-0 mt-2 w-36 bg-white dark:bg-[#1a213e] border border-[#e0e0e0] dark:border-[#303050] rounded-lg shadow-lg hidden z-10"
+						>
+							<a
+								href="/pt/"
+								onclick={`window.trackLanguageSwitch?.('${locale}', 'pt')`}
+								class={`block px-4 py-2 text-sm text-[#555555] dark:text-[#b0b0b0] hover:bg-[#f5f5f5] dark:hover:bg-[#2a2a4a] ${locale === "pt" ? "bg-[#f5f5f5] dark:bg-[#2a2a4a] text-[#1a56a8]" : ""}`}
+							>
+								{t.language.pt}
+							</a>
+							<a
+								href="/en/"
+								onclick={`window.trackLanguageSwitch?.('${locale}', 'en')`}
+								class={`block px-4 py-2 text-sm text-[#555555] dark:text-[#b0b0b0] hover:bg-[#f5f5f5] dark:hover:bg-[#2a2a4a] ${locale === "en" ? "bg-[#f5f5f5] dark:bg-[#2a2a4a] text-[#1a56a8]" : ""}`}
+							>
+								{t.language.en}
+							</a>
+						</div>
+					</div>
+
+					<!-- Theme Toggle -->
+					<button
+						type="button"
+						aria-label={t.theme?.toggle || "Toggle theme"}
+						onclick="window.toggleTheme(); window.trackThemeToggle?.(document.documentElement.classList.contains('dark') ? 'light' : 'dark')"
+						class="relative p-2 rounded-lg bg-[#f5f5f5] dark:bg-[#2a2a4a] border border-[#e0e0e0] dark:border-[#303050] hover:bg-[#e0e0e0] dark:hover:bg-[#3a3a5a] transition-colors"
+					>
+						<!-- Sun icon (shown in dark mode) -->
+						<svg
+							id="sun-icon"
+							class="w-5 h-5 hidden"
+							xmlns="http://www.w3.org/2000/svg"
+							fill="none"
+							viewBox="0 0 24 24"
+							stroke="currentColor"
+						>
+							<path
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								stroke-width="2"
+								d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+							/>
+						</svg>
+						<!-- Moon icon (shown in light mode) -->
+						<svg
+							id="moon-icon"
+							class="w-5 h-5"
+							xmlns="http://www.w3.org/2000/svg"
+							fill="none"
+							viewBox="0 0 24 24"
+							stroke="currentColor"
+						>
+							<path
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								stroke-width="2"
+								d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+							/>
+						</svg>
+					</button>
+				</div>
+			</div>
+		</nav>
+	</header>
+
+	<!-- i18n Translations -->
+	<script is:inline define:vars={{ translations }}>
+		window.i18nTranslations = translations;
+	</script>
+
+	<main id="main-content">
+		<slot />
+	</main>
+
+	<!-- Toast Container -->
+	<div
+		id="toast-container"
+		class="fixed bottom-4 right-4 z-50 flex flex-col gap-2"
+	></div>
+
+	<footer class="bg-white dark:bg-[#16213e] border-t border-[#e0e0e0] dark:border-[#303050]">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+			<div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+				<!-- Brand -->
+				<div class="col-span-1 md:col-span-1">
+					<div class="flex items-center gap-2 mb-4">
+						<div class="w-8 h-8 bg-[#1a56a8] dark:bg-[#134080] rounded-lg flex items-center justify-center">
+							<span class="text-white font-bold text-lg">
+								CPF
+							</span>
+						</div>
+						<span class="font-bold text-lg text-[#333333] dark:text-[#e0e0e0]">
+							Gerador<span class="text-[#1a56a8]">CPF</span>
+						</span>
+					</div>
+					<p class="text-[#555555] dark:text-[#b0b0b0] text-sm">
+						{t.footer.brand}
+					</p>
+				</div>
+
+				<!-- Quick Links -->
+				<div>
+					<h3 class="font-semibold text-[#333333] dark:text-[#e0e0e0] mb-4">
+						{t.footer.tools}
+					</h3>
+					<ul class="space-y-2 text-sm text-[#555555] dark:text-[#b0b0b0]">
+						<li>
+							<a
+								href={localeUrl("/#gerador")}
+								class="hover:text-[#1a56a8] dark:hover:text-[#1a56a8]"
+							>
+								{t.footer.generateCpf}
+							</a>
+						</li>
+						<li>
+							<a
+								href={localeUrl("/#gerador")}
+								class="hover:text-[#1a56a8] dark:hover:text-[#1a56a8]"
+							>
+								{t.footer.generateCnpj}
+							</a>
+						</li>
+						<li>
+							<a
+								href={localeUrl("/#validador")}
+								class="hover:text-[#1a56a8] dark:hover:text-[#1a56a8]"
+							>
+								{t.footer.validateCpf}
+							</a>
+						</li>
+						<li>
+							<a
+								href={localeUrl("/#validador")}
+								class="hover:text-[#1a56a8] dark:hover:text-[#1a56a8]"
+							>
+								{t.footer.validateCnpj}
+							</a>
+						</li>
+					</ul>
+				</div>
+
+				<!-- Resources -->
+				<div>
+					<h3 class="font-semibold text-[#333333] dark:text-[#e0e0e0] mb-4">
+						{t.footer.resources}
+					</h3>
+					<ul class="space-y-2 text-sm text-[#555555] dark:text-[#b0b0b0]">
+						<li>
+							<a
+								href={localeUrl("/algorithm")}
+								class="hover:text-[#1a56a8] dark:hover:text-[#1a56a8]"
+							>
+								{t.footer.algorithm}
+							</a>
+						</li>
+						<li>
+							<a
+								href={localeUrl("/matriz-filial")}
+								class="hover:text-[#1a56a8] dark:hover:text-[#1a56a8]"
+							>
+								{t.footer.matrizFilial}
+							</a>
+						</li>
+						<li>
+							<a
+								href={localeUrl("/faq")}
+								class="hover:text-[#1a56a8] dark:hover:text-[#1a56a8]"
+							>
+								{t.footer.faq}
+							</a>
+						</li>
+					</ul>
+				</div>
+
+				<!-- Legal -->
+				<div>
+					<h3 class="font-semibold text-[#333333] dark:text-[#e0e0e0] mb-4">
+						{t.footer.legal}
+					</h3>
+					<ul class="space-y-2 text-sm text-[#555555] dark:text-[#b0b0b0]">
+						{[
+							{
+								key: "aboutUs",
+								path: locale === "pt" ? "/sobre" : "/about-us",
+							},
+							{
+								key: "terms",
+								path: locale === "pt" ? "/termos" : "/terms",
+							},
+							{
+								key: "privacy",
+								path: locale === "pt" ? "/privacidade" : "/privacy",
+							},
+							{
+								key: "contact",
+								path: locale === "pt" ? "/contato" : "/contact",
+							},
+						].map((link) => (
+							<li>
+								<a
+									href={localeUrl(link.path)}
+									class="hover:text-[#1a56a8] dark:hover:text-[#1a56a8]"
+								>
+									{t.footer[link.key as keyof typeof t.footer]}
+								</a>
+							</li>
+						))}
+					</ul>
+				</div>
+			</div>
+
+			<!-- Copyright -->
+			<div class="mt-8 pt-8 border-t border-[#e0e0e0] dark:border-[#303050]">
+				<p class="text-xs text-[#888888] dark:text-[#606060] text-center">
+					{t.footer.copyright
+						.replace("{year}", new Date().getFullYear().toString())}
+					<br class="md:hidden" />
+					{t.footer.educational}
+				</p>
+			</div>
+		</div>
+	</footer>
+
+	<script>
+		// Close language dropdown when clicking outside
+		document.addEventListener("click", (e) => {
+			const dropdown = document.getElementById("lang-dropdown");
+			const target = e.target;
+			const langBtn =
+				target instanceof Element
+					? target.closest(
+							'[aria-label="Mudar idioma"], [aria-label="Change language"]',
+						)
+					: null;
+			if (dropdown && target instanceof Node && !dropdown.contains(target) && !langBtn) {
+				dropdown.classList.add("hidden");
+			}
+		});
+
+		// Prefetch pages on hover for instant navigation
+		if (document.createElement("link").relList?.supports?.("prefetch")) {
+			document.addEventListener(
+				"mouseover",
+				(e) => {
+					const target = e.target;
+					const link =
+						target instanceof Element
+							? target.closest<HTMLAnchorElement>('a[href^="/"]')
+							: null;
+					if (link && link.href.includes(location.origin)) {
+						const prefetchLink = document.createElement("link");
+						prefetchLink.rel = "prefetch";
+						prefetchLink.href = link.href;
+						document.head.appendChild(prefetchLink);
+					}
+				},
+				{ passive: true },
+			);
+		}
+	</script>
+</RootLayout>

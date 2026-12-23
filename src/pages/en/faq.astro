@@ -1,0 +1,1203 @@
+---
+// CPF/CNPJ Generator and Validator FAQ Page - English
+import Layout from '../../layouts/Layout.astro';
+import Disclaimer from '../../components/Disclaimer.astro';
+import AdContainer from '../../components/AdContainer.astro';
+import { getTranslation } from '../../i18n/index.ts';
+import '../../styles/globals.css';
+
+const t = getTranslation('en');
+const locale = 'en';
+
+const title = 'FAQ - Free CPF Generator Online | Valid CPF Generator | GeradorCPF.com';
+const description = 'Complete FAQ about free CPF generator, valid CPF generator online, CPF validation, CNPJ generator, state origin UF and legal questions. All your questions about CPF/CNPJ answered.';
+
+// Structured data for FAQ page
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a CPF generator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A CPF generator is an online tool that creates Brazilian CPF (Cadastro de Pessoas Físicas) numbers using the official Federal Revenue algorithm (modulo 11). It generates mathematically valid 11-digit numbers with correct check digits for testing and development purposes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the CPF generator for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The CPF generator is for software developers, QA testers, and students who need valid CPF numbers for testing forms, validation systems, databases, and educational purposes. It helps avoid using real personal data in development environments (LGPD compliance)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "cpf generator that works",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our CPF generator uses the official modulo 11 algorithm from the Brazilian Federal Revenue. It generates 9 random digits, calculates 2 check digits correctly, and provides state (UF) filtering. All generated CPFs pass mathematical validation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a CNPJ generator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A CNPJ generator creates Brazilian CNPJ (Cadastro Nacional da Pessoa Jurídica) numbers using the official Federal Revenue algorithm. It generates 12 base digits and calculates 2 check digits (modulo 11 with different weights) for company registration testing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the CNPJ generator for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The CNPJ generator is for testing corporate systems, B2B platforms, invoice validation, and business registration flows. It supports both Matriz (headquarters) with '0001' suffix and Filial (branch) with random suffixes for comprehensive testing scenarios."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does CPF stand for in Brazil?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "CPF stands for 'Cadastro de Pessoas Físicas' which translates to 'Natural Persons Registry'. It is the Brazilian individual taxpayer registry identification number, similar to SSN in the US or NINO in the UK."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I get a CPF number in Brazil?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "To get a real CPF in Brazil: 1) Brazilian citizens: automatically at birth via birth certificate. 2) Foreigners: apply at Receita Federal, Brazilian consulate, or authorized bank branches (Banco do Brasil, Caixa, Correios). 3) Required documents: passport, proof of address, and sometimes birth/marriage certificate. Our generator creates test CPFs only - not official ones."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a CPF number?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A CPF number is an 11-digit Brazilian taxpayer identification (format: XXX.XXX.XXX-XX). The first 8 digits are sequential, the 9th indicates the fiscal region/state, and the last 2 are check digits calculated via modulo 11 algorithm. It's required for banking, taxes, contracts, and official services in Brazil."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you really need a CPF in Brazil?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, a CPF is essential in Brazil for: opening bank accounts, getting a credit card, signing contracts, buying property/vehicles, filing taxes, accessing government services, getting a phone plan, and most formal transactions. Even tourists need CPF for some purchases. Our generator provides test numbers only for development."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a valid CPF generator and how does it work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A valid CPF generator is a tool that creates CPF numbers following the official Brazilian Federal Revenue algorithm (Module 11). It generates 9 random digits and calculates 2 mathematically correct check digits."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is an online CPF generator used for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Used for software development, system testing, education, demonstrations, and privacy (avoiding real data in dev). Must not be used for official purposes or fraud."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it a crime to use a CPF generator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, generating CPFs for software testing is legal. The crime is using generated CPFs for fraud, falsity ideation, fraud, or real registrations. Use only in development environments."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How to know the state of origin of a CPF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The 9th digit indicates the state: 0=RS, 1=DF/GO/MS/MT/TO, 2=AC/AM/AP/PA/RO/RR, 3=CE/MA/PI, 4=AL/PB/PE/RN, 5=BA/SE, 6=MG, 7=ES/RJ, 8=SP, 9=PR/SC."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between a generated valid CPF and a real CPF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A generated valid CPF passes mathematical validation but is not in the Federal Revenue database. A real CPF is officially registered, linked to a person, and valid for legal purposes."
+      }
+    }
+  ]
+};
+---
+
+<Layout
+  locale={locale}
+  title={title}
+  description={description}
+  structuredData={structuredData}
+  ogImage="/og-image.png"
+  canonicalUrl="https://freegeradordecpf.com/en/faq/"
+>
+	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+		<!-- Ad Container - Leaderboard (Top) -->
+		<div class="mb-8">
+			<AdContainer size="leaderboard" locale={locale} />
+		</div>
+
+		<!-- Hero Section -->
+		<section class="text-center mb-12">
+			<h1 class="text-4xl md:text-5xl font-bold text-[#1a56a8] dark:text-[#1a56a8] mb-4">
+				Frequently Asked Questions about CPF Generator
+			</h1>
+			<p class="text-lg text-[#555555] dark:text-[#b0b0b0] max-w-2xl mx-auto">
+				All your questions about CPF generation and validation answered clearly and concisely.
+			</p>
+		</section>
+
+		<!-- FAQ Content -->
+		<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+			<!-- FAQ List (Main) -->
+			<div class="lg:col-span-2">
+				<!-- Intro Text -->
+				<div class="bg-white dark:bg-[#16213e] rounded-lg shadow-md p-6 md:p-8 mb-8 border border-[#e0e0e0] dark:border-[#303050]">
+					<p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+						Welcome to our frequently asked questions page! Here you will find detailed answers about
+						<strong>valid CPF generator</strong>, <strong>online CPF generator</strong>, and all features
+						of our system. If you have questions about how a <strong>CPF generator with name</strong> or
+						<strong>CPF generator with birth date</strong> works, you're in the right place.
+					</p>
+				</div>
+
+				<!-- FAQ Items -->
+				<div class="space-y-4">
+					<!-- Question 1: What is a CPF generator? -->
+					<div class="bg-white dark:bg-[#16213e] rounded-lg shadow-md p-6 md:p-8 border border-[#e0e0e0] dark:border-[#303050]">
+						<button class="faq-question w-full text-left hover:bg-gray-50 dark:hover:bg-[#1f2a44] transition-colors rounded-lg" onclick="toggleFaq(this)">
+							<div class="flex justify-between items-center">
+								<h2 class="text-xl md:text-2xl font-semibold text-[#333333] dark:text-[#e0e0e0]">
+									What is a CPF generator?
+								</h2>
+								<svg class="faq-icon w-6 h-6 text-[#1a56a8] transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+								</svg>
+							</div>
+						</button>
+						<div class="faq-answer mt-4 hidden">
+							<div class="prose dark:prose-invert max-w-none">
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+									A <strong>CPF generator</strong> is an online tool that creates Brazilian CPF (Cadastro de Pessoas Físicas) numbers using the official Federal Revenue algorithm (modulo 11). It generates mathematically valid 11-digit numbers with correct check digits for testing and development purposes.
+								</p>
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+									<strong>Key features:</strong>
+								</p>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2 mb-4">
+									<li>Generates 11-digit CPF numbers in format XXX.XXX.XXX-XX</li>
+									<li>Uses the official modulo 11 algorithm for check digit calculation</li>
+									<li>Option to filter by Brazilian state (UF) via the 9th digit</li>
+									<li>Formatting toggle (with or without dots and hyphen)</li>
+									<li>Batch generation for multiple CPFs at once</li>
+								</ul>
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+									<strong>Important:</strong> Generated CPFs are mathematically valid but NOT registered with the Federal Revenue. They are for testing and educational use only.
+								</p>
+							</div>
+						</div>
+					</div>
+
+					<!-- Question 2: What is the CPF generator for? -->
+					<div class="bg-white dark:bg-[#16213e] rounded-lg shadow-md p-6 md:p-8 border border-[#e0e0e0] dark:border-[#303050]">
+						<button class="faq-question w-full text-left hover:bg-gray-50 dark:hover:bg-[#1f2a44] transition-colors rounded-lg" onclick="toggleFaq(this)">
+							<div class="flex justify-between items-center">
+								<h2 class="text-xl md:text-2xl font-semibold text-[#333333] dark:text-[#e0e0e0]">
+									What is the CPF generator for?
+								</h2>
+								<svg class="faq-icon w-6 h-6 text-[#1a56a8] transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+								</svg>
+							</div>
+						</button>
+						<div class="faq-answer mt-4 hidden">
+							<div class="prose dark:prose-invert max-w-none">
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+									The CPF generator serves several legitimate purposes:
+								</p>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-3 mb-4">
+									<li>
+										<strong>Software Development:</strong> Developers test forms, validations, and registration flows without using real personal data
+									</li>
+									<li>
+										<strong>System Testing:</strong> QA teams validate business rules, CPF validation algorithms, and edge cases
+									</li>
+									<li>
+										<strong>Education:</strong> Students learn about Brazilian document algorithms and data structures
+									</li>
+									<li>
+										<strong>Demonstrations:</strong> Software presentations, mockups, and functional prototypes
+									</li>
+									<li>
+										<strong>Privacy/LGPD Compliance:</strong> Avoids exposing real CPFs in development/staging environments
+									</li>
+									<li>
+										<strong>Database Seeding:</strong> Populate test databases with realistic but fake data
+									</li>
+								</ul>
+								<div class="bg-red-50 dark:bg-red-900/20 border-l-4 border-red-600 p-4">
+									<p class="text-gray-800 dark:text-gray-200 font-semibold">
+										⚠️ NOT for: Official registrations, fraud, obtaining credit/benefits, contracts, or any legal use
+									</p>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Question 3: CPF generator that works -->
+					<div class="bg-white dark:bg-[#16213e] rounded-lg shadow-md p-6 md:p-8 border border-[#e0e0e0] dark:border-[#303050]">
+						<button class="faq-question w-full text-left hover:bg-gray-50 dark:hover:bg-[#1f2a44] transition-colors rounded-lg" onclick="toggleFaq(this)">
+							<div class="flex justify-between items-center">
+								<h2 class="text-xl md:text-2xl font-semibold text-[#333333] dark:text-[#e0e0e0]">
+									CPF generator that works
+								</h2>
+								<svg class="faq-icon w-6 h-6 text-[#1a56a8] transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+								</svg>
+							</div>
+						</button>
+						<div class="faq-answer mt-4 hidden">
+							<div class="prose dark:prose-invert max-w-none">
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+									Our CPF generator implements the <strong>official modulo 11 algorithm</strong> from the Brazilian Federal Revenue (Receita Federal):
+								</p>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2 mb-4">
+									<li><strong>9 random base digits</strong> generated securely</li>
+									<li><strong>First check digit:</strong> weights 10→2, sum products, modulo 11</li>
+									<li><strong>Second check digit:</strong> weights 11→2 (includes 1st check), modulo 11</li>
+									<li><strong>State mapping:</strong> 9th digit maps to fiscal region (UF)</li>
+									<li><strong>Format options:</strong> XXX.XXX.XXX-XX or 11111111111</li>
+								</ul>
+								<div class="bg-green-50 dark:bg-green-900/20 border-l-4 border-[#27ae60] p-4 mb-4">
+									<p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+										✅ All generated CPFs pass mathematical validation<br>
+										✅ Used by developers across Brazil for testing<br>
+										✅ Open-source algorithm - verify yourself on our <a href="/en/about" class="text-[#1a56a8] hover:underline">About page</a>
+									</p>
+								</div>
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+									Try it now at the top of this page - no registration required, completely free.
+								</p>
+							</div>
+						</div>
+					</div>
+
+					<!-- Question 4: What is a CNPJ generator? -->
+					<div class="bg-white dark:bg-[#16213e] rounded-lg shadow-md p-6 md:p-8 border border-[#e0e0e0] dark:border-[#303050]">
+						<button class="faq-question w-full text-left hover:bg-gray-50 dark:hover:bg-[#1f2a44] transition-colors rounded-lg" onclick="toggleFaq(this)">
+							<div class="flex justify-between items-center">
+								<h2 class="text-xl md:text-2xl font-semibold text-[#333333] dark:text-[#e0e0e0]">
+									What is a CNPJ generator?
+								</h2>
+								<svg class="faq-icon w-6 h-6 text-[#1a56a8] transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+								</svg>
+							</div>
+						</button>
+						<div class="faq-answer mt-4 hidden">
+							<div class="prose dark:prose-invert max-w-none">
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+									A <strong>CNPJ generator</strong> creates Brazilian CNPJ (Cadastro Nacional da Pessoa Jurídica) numbers - the corporate taxpayer registry equivalent to a business registration number. It uses the official Federal Revenue algorithm.
+								</p>
+								<h3 class="text-lg font-semibold text-[#333333] dark:text-[#e0e0e0] mt-6 mb-3">How it works:</h3>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2 mb-4">
+									<li>Generates 12 base digits (8 for company + 4 for branch)</li>
+									<li>Calculates 2 check digits using modulo 11 with specific weights</li>
+									<li>First check: weights [5,4,3,2,9,8,7,6,5,4,3,2]</li>
+									<li>Second check: weights [6,5,4,3,2,9,8,7,6,5,4,3,2]</li>
+									<li>Formats as XX.XXX.XXX/YYYY-ZZ</li>
+								</ul>
+								<h3 class="text-lg font-semibold text-[#333333] dark:text-[#e0e0e0] mt-6 mb-3">Matriz vs Filial:</h3>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2 mb-4">
+									<li><strong>Matriz (Headquarters):</strong> Branch suffix "0001"</li>
+									<li><strong>Filial (Branch):</strong> Random 4-digit suffix (0002-9999)</li>
+								</ul>
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+									Like CPF, generated CNPJs are mathematically valid but NOT officially registered.
+								</p>
+							</div>
+						</div>
+					</div>
+
+					<!-- Question 5: What is the CNPJ generator for? -->
+					<div class="bg-white dark:bg-[#16213e] rounded-lg shadow-md p-6 md:p-8 border border-[#e0e0e0] dark:border-[#303050]">
+						<button class="faq-question w-full text-left hover:bg-gray-50 dark:hover:bg-[#1f2a44] transition-colors rounded-lg" onclick="toggleFaq(this)">
+							<div class="flex justify-between items-center">
+								<h2 class="text-xl md:text-2xl font-semibold text-[#333333] dark:text-[#e0e0e0]">
+									What is the CNPJ generator for?
+								</h2>
+								<svg class="faq-icon w-6 h-6 text-[#1a56a8] transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+								</svg>
+							</div>
+						</button>
+						<div class="faq-answer mt-4 hidden">
+							<div class="prose dark:prose-invert max-w-none">
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+									The CNPJ generator is designed for corporate and B2B system testing:
+								</p>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-3 mb-4">
+									<li>
+										<strong>B2B Platform Testing:</strong> Validate company registration flows, partner onboarding
+									</li>
+									<li>
+										<strong>Invoice/NF-e Systems:</strong> Test electronic invoice generation and validation
+									</li>
+									<li>
+										<strong>ERP/CRM Systems:</strong> Populate company databases with test data
+									</li>
+									<li>
+										<strong>Payment Gateways:</strong> Test business account creation and verification
+									</li>
+									<li>
+										<strong>Compliance Systems:</strong> Validate CNPJ format and check digit algorithms
+									</li>
+									<li>
+										<strong>Multi-branch Testing:</strong> Matriz/Filial scenarios for complex org structures
+									</li>
+								</ul>
+								<div class="bg-blue-50 dark:bg-[#1a56a8]/20 border-l-4 border-[#1a56a8] p-4">
+									<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-2">
+										<strong>💡 Developer Tip:</strong>
+									</p>
+									<p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+										Use Matriz for headquarters testing, Filial for branch scenarios. Mix both to test hierarchical company structures.
+									</p>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Question 6: What does CPF stand for in Brazil? -->
+					<div class="bg-white dark:bg-[#16213e] rounded-lg shadow-md p-6 md:p-8 border border-[#e0e0e0] dark:border-[#303050]">
+						<button class="faq-question w-full text-left hover:bg-gray-50 dark:hover:bg-[#1f2a44] transition-colors rounded-lg" onclick="toggleFaq(this)">
+							<div class="flex justify-between items-center">
+								<h2 class="text-xl md:text-2xl font-semibold text-[#333333] dark:text-[#e0e0e0]">
+									What does CPF stand for in Brazil?
+								</h2>
+								<svg class="faq-icon w-6 h-6 text-[#1a56a8] transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+								</svg>
+							</div>
+						</button>
+						<div class="faq-answer mt-4 hidden">
+							<div class="prose dark:prose-invert max-w-none">
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+									<strong>CPF</strong> stands for <strong>"Cadastro de Pessoas Físicas"</strong>, which translates to <strong>"Natural Persons Registry"</strong> in English.
+								</p>
+								<h3 class="text-lg font-semibold text-[#333333] dark:text-[#e0e0e0] mt-6 mb-3">Key facts:</h3>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2 mb-4">
+									<li>Managed by <strong>Receita Federal do Brasil</strong> (Brazilian Federal Revenue)</li>
+									<li>Unique 11-digit identifier for every taxpayer in Brazil</li>
+									<li>Similar to: <strong>SSN</strong> (US), <strong>NINO</strong> (UK), <strong>SIN</strong> (Canada), <strong>TFN</strong> (Australia)</li>
+									<li>Format: <strong>XXX.XXX.XXX-XX</strong> (3 groups of 3 digits + 2 check digits)</li>
+									<li>The 9th digit indicates the <strong>fiscal region/state</strong> of registration</li>
+								</ul>
+								<h3 class="text-lg font-semibold text-[#333333] dark:text-[#e0e0e0] mt-6 mb-3">Who needs a CPF:</h3>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2 mb-4">
+									<li>All Brazilian citizens (automatic at birth registration)</li>
+									<li>Foreign residents in Brazil</li>
+									<li>Non-residents owning assets or doing business in Brazil</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+
+					<!-- Question 7: How do I get a CPF number in Brazil? -->
+					<div class="bg-white dark:bg-[#16213e] rounded-lg shadow-md p-6 md:p-8 border border-[#e0e0e0] dark:border-[#303050]">
+						<button class="faq-question w-full text-left hover:bg-gray-50 dark:hover:bg-[#1f2a44] transition-colors rounded-lg" onclick="toggleFaq(this)">
+							<div class="flex justify-between items-center">
+								<h2 class="text-xl md:text-2xl font-semibold text-[#333333] dark:text-[#e0e0e0]">
+									How do I get a CPF number in Brazil?
+								</h2>
+								<svg class="faq-icon w-6 h-6 text-[#1a56a8] transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+								</svg>
+							</div>
+						</button>
+						<div class="faq-answer mt-4 hidden">
+							<div class="prose dark:prose-invert max-w-none">
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+									Getting a <strong>real, official CPF</strong> depends on your situation:
+								</p>
+								<h3 class="text-lg font-semibold text-[#333333] dark:text-[#e0e0e0] mt-6 mb-3">Brazilian Citizens:</h3>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2 mb-4">
+									<li>Automatically issued at birth via birth certificate (since 2017)</li>
+									<li>If older: request at Receita Federal, Poupatempo, or authorized partners</li>
+								</ul>
+
+								<h3 class="text-lg font-semibold text-[#333333] dark:text-[#e0e0e0] mt-6 mb-3">Foreigners (Residents):</h3>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2 mb-4">
+									<li>Apply at <strong>Receita Federal</strong> offices</li>
+									<li>Or at authorized partners: <strong>Banco do Brasil, Caixa Econômica, Correios</strong></li>
+									<li>Required: Passport (original + copy), proof of Brazilian address</li>
+									<li>Sometimes: birth/marriage certificate (translated if not Portuguese)</li>
+								</ul>
+
+								<h3 class="text-lg font-semibold text-[#333333] dark:text-[#e0e0e0] mt-6 mb-3">Non-Residents:</h3>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2 mb-4">
+									<li>Apply at <strong>Brazilian Consulate</strong> in your country</li>
+									<li>Or via attorney in Brazil with power of attorney</li>
+									<li>Required for: property purchase, investment, inheritance</li>
+								</ul>
+
+								<div class="bg-yellow-50 dark:bg-yellow-900/20 border-l-4 border-yellow-500 p-4 mt-4">
+									<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-2">
+										<strong>⚠️ Important:</strong>
+									</p>
+									<p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+										Our <strong>CPF generator</strong> creates <strong>test numbers only</strong>. They are mathematically valid but NOT in the Federal Revenue database. You cannot use them for any official purpose.
+									</p>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Question 8: What is a CPF number? -->
+					<div class="bg-white dark:bg-[#16213e] rounded-lg shadow-md p-6 md:p-8 border border-[#e0e0e0] dark:border-[#303050]">
+						<button class="faq-question w-full text-left hover:bg-gray-50 dark:hover:bg-[#1f2a44] transition-colors rounded-lg" onclick="toggleFaq(this)">
+							<div class="flex justify-between items-center">
+								<h2 class="text-xl md:text-2xl font-semibold text-[#333333] dark:text-[#e0e0e0]">
+									What is a CPF number?
+								</h2>
+								<svg class="faq-icon w-6 h-6 text-[#1a56a8] transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+								</svg>
+							</div>
+						</button>
+						<div class="faq-answer mt-4 hidden">
+							<div class="prose dark:prose-invert max-w-none">
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+									A <strong>CPF number</strong> is an <strong>11-digit unique identifier</strong> for Brazilian taxpayers:
+								</p>
+								<div class="bg-gray-50 dark:bg-[#2a2a4a] p-4 rounded-lg mb-4 font-mono text-center text-lg">
+									<strong>123.456.789-10</strong>
+								</div>
+								<h3 class="text-lg font-semibold text-[#333333] dark:text-[#e0e0e0] mt-6 mb-3">Structure breakdown:</h3>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2 mb-4">
+									<li><strong>Digits 1-8:</strong> Sequential base number (randomly assigned by Receita Federal)</li>
+									<li><strong>Digit 9:</strong> <strong>Fiscal Region/State</strong> code (0=RS, 1=DF/GO/MS/MT/TO, 2=North, 3=NE, 4=NE, 5=BA/SE, 6=MG, 7=ES/RJ, 8=SP, 9=PR/SC)</li>
+									<li><strong>Digits 10-11:</strong> <strong>Check digits</strong> calculated via modulo 11 algorithm</li>
+								</ul>
+								<h3 class="text-lg font-semibold text-[#333333] dark:text-[#e0e0e0] mt-6 mb-3">What it's used for:</h3>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2 mb-4">
+									<li>Opening bank accounts & getting credit cards</li>
+									<li>Signing contracts (rental, employment, services)</li>
+									<li>Buying property, vehicles, or high-value items</li>
+									<li>Filing taxes (IRPF) and accessing government services</li>
+									<li>Getting a phone plan or internet service</li>
+									<li>Enrolling in schools/universities</li>
+									<li>Applying for loans and financing</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+
+					<!-- Question 9: Do you really need a CPF in Brazil? -->
+					<div class="bg-white dark:bg-[#16213e] rounded-lg shadow-md p-6 md:p-8 border border-[#e0e0e0] dark:border-[#303050]">
+						<button class="faq-question w-full text-left hover:bg-gray-50 dark:hover:bg-[#1f2a44] transition-colors rounded-lg" onclick="toggleFaq(this)">
+							<div class="flex justify-between items-center">
+								<h2 class="text-xl md:text-2xl font-semibold text-[#333333] dark:text-[#e0e0e0]">
+									Do you really need a CPF in Brazil?
+								</h2>
+								<svg class="faq-icon w-6 h-6 text-[#1a56a8] transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+								</svg>
+							</div>
+						</button>
+						<div class="faq-answer mt-4 hidden">
+							<div class="prose dark:prose-invert max-w-none">
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+									<strong>Yes, absolutely.</strong> A CPF is <strong>essential</strong> for almost any formal activity in Brazil. It's the primary identification number for individuals.
+								</p>
+								<h3 class="text-lg font-semibold text-[#333333] dark:text-[#e0e0e0] mt-6 mb-3">Everyday situations requiring CPF:</h3>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2 mb-4">
+									<li><strong>Banking:</strong> Open account, get credit/debit card, PIX, loans</li>
+									<li><strong>Shopping:</strong> Installment purchases (parcelado), large purchases</li>
+									<li><strong>Services:</strong> Phone plan, internet, electricity, water (in your name)</li>
+									<li><strong>Contracts:</strong> Rental, employment, service agreements</li>
+									<li><strong>Government:</strong> Taxes (IRPF), public healthcare (SUS), benefits</li>
+									<li><strong>Education:</strong> University enrollment (ENEM, SISU, PROUNI)</li>
+									<li><strong>Travel:</strong> Domestic flights (sometimes), hotel check-in</li>
+									<li><strong>Online:</strong> E-commerce, delivery apps, streaming services</li>
+								</ul>
+								<h3 class="text-lg font-semibold text-[#333333] dark:text-[#e0e0e0] mt-6 mb-3">Tourists & Short-term visitors:</h3>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2 mb-4">
+									<li>May need CPF for: high-value purchases, car rental, some online services</li>
+									<li>Can use passport for: hotels, most restaurants, tourist activities</li>
+									<li>Some stores accept passport for installment payments</li>
+								</ul>
+								<div class="bg-blue-50 dark:bg-[#1a56a8]/20 border-l-4 border-[#1a56a8] p-4 mt-4">
+									<p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+										<strong>Note:</strong> Our <strong>valid CPF generator</strong> provides <strong>test numbers for developers only</strong>. If you're living in or doing business in Brazil, you need an <strong>official CPF from Receita Federal</strong>.
+									</p>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Question 10: Original Question 1 -->
+					<div class="bg-white dark:bg-[#16213e] rounded-lg shadow-md p-6 md:p-8 border border-[#e0e0e0] dark:border-[#303050]">
+						<button class="faq-question w-full text-left hover:bg-gray-50 dark:hover:bg-[#1f2a44] transition-colors rounded-lg" onclick="toggleFaq(this)">
+							<div class="flex justify-between items-center">
+								<h2 class="text-xl md:text-2xl font-semibold text-[#333333] dark:text-[#e0e0e0]">
+									What is a valid CPF generator and how does it work?
+								</h2>
+								<svg class="faq-icon w-6 h-6 text-[#1a56a8] transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+								</svg>
+							</div>
+						</button>
+						<div class="faq-answer mt-4 hidden">
+							<div class="prose dark:prose-invert max-w-none">
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+									A <strong>valid CPF generator</strong> is an online tool that creates CPF numbers following
+									the official algorithm from the Brazilian Federal Revenue Service. The system works by
+									calculating the two check digits using the modulo 11 method.
+								</p>
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+									<strong>How it works:</strong>
+								</p>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2 mb-4">
+									<li>Generates 9 random digits that form the CPF base</li>
+									<li>Calculates the first check digit by multiplying each digit by weights 10 to 2</li>
+									<li>Calculates the second check digit using the first 10 digits</li>
+									<li>Applies the standard format XXX.XXX.XXX-XX</li>
+								</ul>
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+									<strong>Important:</strong> These CPFs are mathematically valid, but are NOT registered
+									with the Federal Revenue. They are used exclusively for software testing, system
+									development, and educational purposes.
+								</p>
+							</div>
+						</div>
+					</div>
+
+					<!-- Question 11: Original Question 2 -->
+					<div class="bg-white dark:bg-[#16213e] rounded-lg shadow-md p-6 md:p-8 border border-[#e0e0e0] dark:border-[#303050]">
+						<button class="faq-question w-full text-left hover:bg-gray-50 dark:hover:bg-[#1f2a44] transition-colors rounded-lg" onclick="toggleFaq(this)">
+							<div class="flex justify-between items-center">
+								<h2 class="text-xl md:text-2xl font-semibold text-[#333333] dark:text-[#e0e0e0]">
+									What is an online CPF generator used for?
+								</h2>
+								<svg class="faq-icon w-6 h-6 text-[#1a56a8] transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+								</svg>
+							</div>
+						</button>
+						<div class="faq-answer mt-4 hidden">
+							<div class="prose dark:prose-invert max-w-none">
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+									An <strong>online CPF generator</strong> has various legitimate and professional uses:
+								</p>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-3">
+									<li>
+										<strong>Software Development:</strong> Developers use generated CPFs to test
+										forms, validations, and registration flows without using real data
+									</li>
+									<li>
+										<strong>System Testing:</strong> QA and testers need valid CPFs to validate
+										business rules and validation algorithms
+									</li>
+									<li>
+										<strong>Education and Training:</strong> Technology students learn about
+										validation algorithms and Brazilian document data structures
+									</li>
+									<li>
+										<strong>Demonstrations:</strong> Software presentations, mockups, and functional
+										prototypes that need realistic data
+									</li>
+									<li>
+										<strong>Privacy:</strong> Avoids using real CPFs in development environments,
+										protecting personal data (LGPD)
+									</li>
+								</ul>
+								<p class="text-red-600 dark:text-red-400 font-semibold mt-4">
+									⚠️ Never use generated CPFs for fraud, official registrations, or attempts to
+									obtain benefits improperly. This is a crime under the law.
+								</p>
+							</div>
+						</div>
+					</div>
+
+					<!-- Question 12: Original Question 3 -->
+					<div class="bg-white dark:bg-[#16213e] rounded-lg shadow-md p-6 md:p-8 border border-[#e0e0e0] dark:border-[#303050]">
+						<button class="faq-question w-full text-left hover:bg-gray-50 dark:hover:bg-[#1f2a44] transition-colors rounded-lg" onclick="toggleFaq(this)">
+							<div class="flex justify-between items-center">
+								<h2 class="text-xl md:text-2xl font-semibold text-[#333333] dark:text-[#e0e0e0]">
+									Is it possible to create a CPF generator with name and birth date?
+								</h2>
+								<svg class="faq-icon w-6 h-6 text-[#1a56a8] transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+								</svg>
+							</div>
+						</button>
+						<div class="faq-answer mt-4 hidden">
+							<div class="prose dark:prose-invert max-w-none">
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+									Yes, it is technically possible to create a <strong>CPF generator with name</strong> and
+									<strong>CPF generator with birth date</strong>, but it's important to understand some points:
+								</p>
+
+								<h3 class="text-lg font-semibold text-[#333333] dark:text-[#e0e0e0] mt-6 mb-3">CPF Generator with Name:</h3>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2 mb-4">
+									<li>The name is not linked to the CPF number in the official algorithm</li>
+									<li>Names can be randomly generated just to complement test data</li>
+									<li>It's not possible to generate a CPF "based" on a specific name</li>
+								</ul>
+
+								<h3 class="text-lg font-semibold text-[#333333] dark:text-[#e0e0e0] mt-6 mb-3">CPF Generator with Date:</h3>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2 mb-4">
+									<li>The birth date also does not influence the CPF number</li>
+									<li>CPFs are sequential by fiscal region, not by issuance date</li>
+									<li>Dates can be generated to complement test data sets</li>
+								</ul>
+
+								<div class="bg-blue-50 dark:bg-[#1a56a8]/20 border-l-4 border-[#1a56a8] p-4 mt-4">
+									<p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+										<strong>Tip:</strong> To create a <strong>real CPF generator</strong> with complete data
+										for testing, you can combine: generated CPF + random name + random date. This gives you
+										a complete set of fictitious data for development.
+									</p>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Question 13: Original Question 4 -->
+					<div class="bg-white dark:bg-[#16213e] rounded-lg shadow-md p-6 md:p-8 border border-[#e0e0e0] dark:border-[#303050]">
+						<button class="faq-question w-full text-left hover:bg-gray-50 dark:hover:bg-[#1f2a44] transition-colors rounded-lg" onclick="toggleFaq(this)">
+							<div class="flex justify-between items-center">
+								<h2 class="text-xl md:text-2xl font-semibold text-[#333333] dark:text-[#e0e0e0]">
+									How does a valid CPF generator by state (UF) work?
+								</h2>
+								<svg class="faq-icon w-6 h-6 text-[#1a56a8] transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+								</svg>
+							</div>
+						</button>
+						<div class="faq-answer mt-4 hidden">
+							<div class="prose dark:prose-invert max-w-none">
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+									The ninth digit of the CPF indicates the fiscal region where the document was issued. Our
+									<strong>valid CPF generator</strong> allows you to choose the state of origin:
+								</p>
+
+								<div class="overflow-x-auto">
+									<table class="min-w-full bg-white dark:bg-[#16213e] border border-gray-300 dark:border-gray-600 rounded-lg mt-4">
+										<thead class="bg-gray-100 dark:bg-[#1a56a8]/30">
+											<tr>
+												<th class="px-4 py-3 text-left text-gray-700 dark:text-gray-300 font-semibold border-b">Digit</th>
+												<th class="px-4 py-3 text-left text-gray-700 dark:text-gray-300 font-semibold border-b">States</th>
+											</tr>
+										</thead>
+										<tbody class="text-gray-700 dark:text-gray-300">
+											<tr class="border-b border-gray-200 dark:border-gray-700">
+												<td class="px-4 py-3">0</td>
+												<td class="px-4 py-3">RS (Rio Grande do Sul)</td>
+											</tr>
+											<tr class="border-b border-gray-200 dark:border-gray-700">
+												<td class="px-4 py-3">1</td>
+												<td class="px-4 py-3">DF, GO, MS, MT, TO</td>
+											</tr>
+											<tr class="border-b border-gray-200 dark:border-gray-700">
+												<td class="px-4 py-3">2</td>
+												<td class="px-4 py-3">AC, AM, AP, PA, RO, RR</td>
+											</tr>
+											<tr class="border-b border-gray-200 dark:border-gray-700">
+												<td class="px-4 py-3">3</td>
+												<td class="px-4 py-3">CE, MA, PI</td>
+											</tr>
+											<tr class="border-b border-gray-200 dark:border-gray-700">
+												<td class="px-4 py-3">4</td>
+												<td class="px-4 py-3">AL, PB, PE, RN</td>
+											</tr>
+											<tr class="border-b border-gray-200 dark:border-gray-700">
+												<td class="px-4 py-3">5</td>
+												<td class="px-4 py-3">BA, SE</td>
+											</tr>
+											<tr class="border-b border-gray-200 dark:border-gray-700">
+												<td class="px-4 py-3">6</td>
+												<td class="px-4 py-3">MG</td>
+											</tr>
+											<tr class="border-b border-gray-200 dark:border-gray-700">
+												<td class="px-4 py-3">7</td>
+												<td class="px-4 py-3">ES, RJ</td>
+											</tr>
+											<tr class="border-b border-gray-200 dark:border-gray-700">
+												<td class="px-4 py-3">8</td>
+												<td class="px-4 py-3">SP</td>
+											</tr>
+											<tr>
+												<td class="px-4 py-3">9</td>
+												<td class="px-4 py-3">PR, SC</td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed mt-4">
+									By using our <strong>random CPF generator</strong> with UF filter, you can create numbers
+									specific to a region, useful for testing regional business rules in systems.
+								</p>
+							</div>
+						</div>
+					</div>
+
+					<!-- Question 14: Original Question 5 -->
+					<div class="bg-white dark:bg-[#16213e] rounded-lg shadow-md p-6 md:p-8 border border-[#e0e0e0] dark:border-[#303050]">
+						<button class="faq-question w-full text-left hover:bg-gray-50 dark:hover:bg-[#1f2a44] transition-colors rounded-lg" onclick="toggleFaq(this)">
+							<div class="flex justify-between items-center">
+								<h2 class="text-xl md:text-2xl font-semibold text-[#333333] dark:text-[#e0e0e0]">
+									What is the difference between a valid CPF generator and a real CPF?
+								</h2>
+								<svg class="faq-icon w-6 h-6 text-[#1a56a8] transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+								</svg>
+							</div>
+						</button>
+						<div class="faq-answer mt-4 hidden">
+							<div class="prose dark:prose-invert max-w-none">
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+									This is one of the most important questions and deserves special attention:
+								</p>
+
+								<h3 class="text-lg font-semibold text-[#333333] dark:text-[#e0e0e0] mt-6 mb-3">Valid CPF (Generated):</h3>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2 mb-4">
+									<li>✅ Passes mathematical validations (modulo 11 algorithm)</li>
+									<li>✅ Correct format (11 digits, correct check digits)</li>
+									<li>❌ NOT registered in the Federal Revenue database</li>
+									<li>❌ NOT linked to any physical person</li>
+									<li>❌ CANNOT be used for official purposes</li>
+								</ul>
+
+								<h3 class="text-lg font-semibold text-[#333333] dark:text-[#e0e0e0] mt-6 mb-3">Real CPF:</h3>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2 mb-4">
+									<li>✅ Officially registered with the Federal Revenue</li>
+									<li>✅ Linked to a specific physical person</li>
+									<li>✅ Appears in the government database</li>
+									<li>✅ Can be consulted in official systems</li>
+									<li>✅ Valid for legal transactions and official documents</li>
+								</ul>
+
+								<div class="bg-yellow-50 dark:bg-yellow-900/20 border-l-4 border-yellow-500 p-4 mt-4">
+									<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-2">
+										<strong>⚠️ Legal Notice:</strong>
+									</p>
+									<p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+										A <strong>valid CPF generator</strong> creates numbers that are mathematically correct, but do not
+										exist officially. Using these numbers to:
+									</p>
+									<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-1 mt-2">
+										<li>Fill real registrations</li>
+										<li>Obtain credit or benefits</li>
+										<li>Sign contracts</li>
+										<li>File tax returns</li>
+									</ul>
+									<p class="text-red-600 dark:text-red-400 font-semibold mt-2">
+										Is CRIME of falsity ideation (Art. 299 of the Penal Code) and may result in imprisonment
+										of 1 to 5 years.
+									</p>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Question 15: Original Question 6 -->
+					<div class="bg-white dark:bg-[#16213e] rounded-lg shadow-md p-6 md:p-8 border border-[#e0e0e0] dark:border-[#303050]">
+						<button class="faq-question w-full text-left hover:bg-gray-50 dark:hover:bg-[#1f2a44] transition-colors rounded-lg" onclick="toggleFaq(this)">
+							<div class="flex justify-between items-center">
+								<h2 class="text-xl md:text-2xl font-semibold text-[#333333] dark:text-[#e0e0e0]">
+									How to validate if a CPF is valid or fake?
+								</h2>
+								<svg class="faq-icon w-6 h-6 text-[#1a56a8] transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+								</svg>
+							</div>
+						</button>
+						<div class="faq-answer mt-4 hidden">
+							<div class="prose dark:prose-invert max-w-none">
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+									There are two levels of CPF validation:
+								</p>
+
+								<h3 class="text-lg font-semibold text-[#333333] dark:text-[#e0e0e0] mt-6 mb-3">1. Mathematical Validation (Algorithm):</h3>
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-3">
+									Our CPF validator checks if the check digits are correct using the modulo 11 algorithm.
+									This is the same method used by banking and commercial systems:
+								</p>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2 mb-4">
+									<li>Checks if it has exactly 11 digits</li>
+									<li>Eliminates repeated sequences (111.111.111-11, etc.)</li>
+									<li>Calculates and compares the check digits</li>
+									<li>Identifies the state of origin</li>
+								</ul>
+
+								<h3 class="text-lg font-semibold text-[#333333] dark:text-[#e0e0e0] mt-6 mb-3">2. Official Validation (Federal Revenue):</h3>
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-3">
+									To know if a CPF is actually registered:
+								</p>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2 mb-4">
+									<li>Visit the official Federal Revenue website</li>
+									<li>Use the "Registration Status Inquiry" service</li>
+									<li>Enter the CPF number and birth date</li>
+									<li>The system returns if the CPF exists and its status (regular, suspended, etc.)</li>
+								</ul>
+
+								<div class="bg-blue-50 dark:bg-[#1a56a8]/20 border-l-4 border-[#1a56a8] p-4 mt-4">
+									<p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+										<strong>Important:</strong> Our <strong>CPF generator and name</strong> creates numbers that
+										pass the mathematical validation, but will NOT appear in the Federal Revenue consultation,
+										because they are not officially registered.
+									</p>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Question 16: Original Question 7 -->
+					<div class="bg-white dark:bg-[#16213e] rounded-lg shadow-md p-6 md:p-8 border border-[#e0e0e0] dark:border-[#303050]">
+						<button class="faq-question w-full text-left hover:bg-gray-50 dark:hover:bg-[#1f2a44] transition-colors rounded-lg" onclick="toggleFaq(this)">
+							<div class="flex justify-between items-center">
+								<h2 class="text-xl md:text-2xl font-semibold text-[#333333] dark:text-[#e0e0e0]">
+									Can I generate multiple CPFs at once? How does batch generation work?
+								</h2>
+								<svg class="faq-icon w-6 h-6 text-[#1a56a8] transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+								</svg>
+							</div>
+						</button>
+						<div class="faq-answer mt-4 hidden">
+							<div class="prose dark:prose-invert max-w-none">
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+									Yes! Our tool offers a <strong>valid CPF generator</strong> in batch, perfect for
+									developers who need multiple CPFs for testing:
+								</p>
+
+								<h3 class="text-lg font-semibold text-[#333333] dark:text-[#e0e0e0] mt-6 mb-3">Batch Generation Features:</h3>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2 mb-4">
+									<li>Generate from 1 to 50 CPFs at once</li>
+									<li>Choose the state of origin (or mix several states)</li>
+									<li>Option to format or not format the numbers</li>
+									<li>Copy all at once or individually</li>
+									<li>Export to text file</li>
+								</ul>
+
+								<h3 class="text-lg font-semibold text-[#333333] dark:text-[#e0e0e0] mt-6 mb-3">Use Cases:</h3>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2 mb-4">
+									<li><strong>Performance Testing:</strong> Test systems with large data volumes</li>
+									<li><strong>Database Seeding:</strong> Populate development databases</li>
+									<li><strong>Automated Tests:</strong> Use in E2E test scripts</li>
+									<li><strong>Mockups:</strong> Create prototypes with realistic data</li>
+								</ul>
+
+								<div class="bg-green-50 dark:bg-green-900/20 border-l-4 border-[#27ae60] p-4 mt-4">
+									<p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+										<strong>💡 Developer Tip:</strong> When using our <strong>random CPF generator</strong>
+										in batch, consider mixing different states to create more realistic test scenarios and
+										cover regional edge cases in your code.
+									</p>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Question 17: Original Question 8 -->
+					<div class="bg-white dark:bg-[#16213e] rounded-lg shadow-md p-6 md:p-8 border border-[#e0e0e0] dark:border-[#303050]">
+						<button class="faq-question w-full text-left hover:bg-gray-50 dark:hover:bg-[#1f2a44] transition-colors rounded-lg" onclick="toggleFaq(this)">
+							<div class="flex justify-between items-center">
+								<h2 class="text-xl md:text-2xl font-semibold text-[#333333] dark:text-[#e0e0e0]">
+									Is it legal to use a CPF generator? Are there risks?
+								</h2>
+								<svg class="faq-icon w-6 h-6 text-[#1a56a8] transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+								</svg>
+							</div>
+						</button>
+						<div class="faq-answer mt-4 hidden">
+							<div class="prose dark:prose-invert max-w-none">
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+									This is an important question that deserves a complete and honest answer:
+								</p>
+
+								<h3 class="text-lg font-semibold text-green-700 dark:text-green-400 mt-6 mb-3">✅ Legal and Safe Use:</h3>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2 mb-4">
+									<li><strong>Software Development:</strong> Test forms, validations, and systems</li>
+									<li><strong>Testing Environments:</strong> QA, staging, homologation</li>
+									<li><strong>Education:</strong> Learn algorithms and data structures</li>
+									<li><strong>Demonstrations:</strong> Presentations and training</li>
+									<li><strong>Mockups:</strong> Prototypes and wireframes with fictitious data</li>
+								</ul>
+
+								<h3 class="text-lg font-semibold text-red-700 dark:text-red-400 mt-6 mb-3">❌ Illegal and Risky Use:</h3>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2 mb-4">
+									<li><strong>Real Registrations:</strong> Use in real websites, stores, banks or services</li>
+									<li><strong>Frauds:</strong> Attempt to obtain credit, benefits or undue advantages</li>
+									<li><strong>Falsity Ideation:</strong> Sign contracts or official documents</li>
+									<li><strong>Tax Evasion:</strong> False tax declarations</li>
+									<li><strong>Identity Theft:</strong> Use generated CPF that coincides with a real one</li>
+								</ul>
+
+								<div class="bg-red-50 dark:bg-red-900/20 border-l-4 border-red-600 p-4 mt-4">
+									<p class="text-gray-800 dark:text-gray-200 font-bold mb-2">⚖️ Legal Consequences:</p>
+									<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-1">
+										<li><strong>Falsity Ideation:</strong> 1 to 5 years imprisonment (Art. 299, CP)</li>
+										<li><strong>Fraud:</strong> 1 to 5 years imprisonment + fine (Art. 171, CP)</li>
+										<li><strong>Use of False Document:</strong> 2 to 6 years imprisonment (Art. 304, CP)</li>
+									</ul>
+								</div>
+
+								<div class="bg-blue-50 dark:bg-[#1a56a8]/20 border-l-4 border-[#1a56a8] p-4 mt-4">
+									<p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+										<strong>Our Recommendation:</strong> Use our <strong>valid CPF generator</strong> only
+										in controlled development environments. Never share generated CPFs in production or
+										with end users. Always use clearly fictitious data.
+									</p>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Question 18: Original Question 9 -->
+					<div class="bg-white dark:bg-[#16213e] rounded-lg shadow-md p-6 md:p-8 border border-[#e0e0e0] dark:border-[#303050]">
+						<button class="faq-question w-full text-left hover:bg-gray-50 dark:hover:bg-[#1f2a44] transition-colors rounded-lg" onclick="toggleFaq(this)">
+							<div class="flex justify-between items-center">
+								<h2 class="text-xl md:text-2xl font-semibold text-[#333333] dark:text-[#e0e0e0]">
+									How to implement a CPF generator in my own project?
+								</h2>
+								<svg class="faq-icon w-6 h-6 text-[#1a56a8] transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+								</svg>
+							</div>
+						</button>
+						<div class="faq-answer mt-4 hidden">
+							<div class="prose dark:prose-invert max-w-none">
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+									If you are a developer and want to implement your own <strong>valid CPF generator</strong>,
+									here is the basic algorithm:
+								</p>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2 mb-4">
+									<li>Generate 9 random digits</li>
+									<li>Calculate the first check digit using multiplication by weights 10 to 2</li>
+									<li>Calculate the second check digit using 10 digits and weights 11 to 2</li>
+									<li>Combine all digits to form the complete CPF</li>
+								</ul>
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+									If you need the complete source code, check our <a href="/en/about" class="text-[#1a56a8] hover:underline">About</a> page where we explain the modulo 11 algorithm in detail.
+								</p>
+
+								<div class="bg-green-50 dark:bg-green-900/20 border-l-4 border-[#27ae60] p-4 mt-4">
+									<p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+										<strong>💡 Additional Resources:</strong> Visit our "About" page to see the complete code
+										with examples in several languages and detailed explanations of the algorithm.
+									</p>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Question 19: Original Question 10 -->
+					<div class="bg-white dark:bg-[#16213e] rounded-lg shadow-md p-6 md:p-8 border border-[#e0e0e0] dark:border-[#303050]">
+						<button class="faq-question w-full text-left hover:bg-gray-50 dark:hover:bg-[#1f2a44] transition-colors rounded-lg" onclick="toggleFaq(this)">
+							<div class="flex justify-between items-center">
+								<h2 class="text-xl md:text-2xl font-semibold text-[#333333] dark:text-[#e0e0e0]">
+									What is the difference between formatted and unformatted CPF?
+								</h2>
+								<svg class="faq-icon w-6 h-6 text-[#1a56a8] transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+								</svg>
+							</div>
+						</button>
+						<div class="faq-answer mt-4 hidden">
+							<div class="prose dark:prose-invert max-w-none">
+								<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+									Our <strong>online CPF generator</strong> offers both options:
+								</p>
+
+								<h3 class="text-lg font-semibold text-[#333333] dark:text-[#e0e0e0] mt-6 mb-3">Formatted CPF:</h3>
+								<div class="bg-gray-50 dark:bg-[#2a2a4a] p-4 rounded-lg mb-4">
+									<p class="text-gray-700 dark:text-gray-300 font-mono text-lg">123.456.789-10</p>
+								</div>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2 mb-4">
+									<li><strong>Use:</strong> Display in interfaces, printed documents, presentations</li>
+									<li><strong>Advantage:</strong> More readable for humans</li>
+									<li><strong>Format:</strong> XXX.XXX.XXX-XX (3 groups of 3 + hyphen + 2 digits)</li>
+									<li><strong>Characters:</strong> 14 characters (including dots and hyphen)</li>
+								</ul>
+
+								<h3 class="text-lg font-semibold text-[#333333] dark:text-[#e0e0e0] mt-6 mb-3">Unformatted CPF:</h3>
+								<div class="bg-gray-50 dark:bg-[#2a2a4a] p-4 rounded-lg mb-4">
+									<p class="text-gray-700 dark:text-gray-300 font-mono text-lg">12345678910</p>
+								</div>
+								<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2 mb-4">
+									<li><strong>Use:</strong> Database, APIs, backend processing</li>
+									<li><strong>Advantage:</strong> Easier to process programmatically</li>
+									<li><strong>Format:</strong> 11 consecutive digits</li>
+									<li><strong>Characters:</strong> Numbers only (11 characters)</li>
+								</ul>
+
+								<div class="bg-blue-50 dark:bg-[#1a56a8]/20 border-l-4 border-[#1a56a8] p-4 mt-4">
+									<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-2">
+										<strong>💡 Development Tip:</strong>
+									</p>
+									<ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2">
+										<li>Store CPFs WITHOUT formatting in the database</li>
+										<li>Format only in the presentation layer (front-end)</li>
+										<li>Always remove formatting before validating</li>
+										<li>Use input masks for better UX</li>
+									</ul>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Bottom CTA -->
+				<div class="bg-gradient-to-br from-[#1a56a8] to-[#0d3a6f] text-white rounded-lg shadow-lg p-8 md:p-10 mt-12 text-center">
+					<h2 class="text-2xl md:text-3xl font-bold mb-4">
+						Ready to test your applications?
+					</h2>
+					<p class="text-blue-100 text-lg mb-6 max-w-2xl mx-auto">
+						Use our free valid CPF generator to create safe and reliable test data.
+					</p>
+					<a href="/en#gerador" class="inline-block bg-white text-[#1a56a8] font-semibold px-8 py-4 rounded-lg hover:bg-blue-50 transition-colors shadow-lg hover:shadow-xl transform hover:scale-105 transition-transform">
+						Generate CPF Now
+					</a>
+				</div>
+			</div>
+
+			<!-- Sidebar -->
+			<div class="lg:col-span-1">
+				<!-- Ad Container - Rectangle (Sidebar) -->
+				<div class="mb-8">
+					<AdContainer size="rectangle" locale={locale} />
+				</div>
+
+				<!-- Quick Links Card -->
+				<div class="bg-white dark:bg-[#16213e] rounded-lg shadow-md p-6 border border-[#e0e0e0] dark:border-[#303050]">
+					<h3 class="font-semibold text-[#333333] dark:text-[#e0e0e0] mb-4 flex items-center gap-2">
+						<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+						</svg>
+						Other Resources
+					</h3>
+					<ul class="space-y-3">
+						<li>
+							<a href="/en" class="flex items-center gap-2 text-[#555555] dark:text-[#b0b0b0] hover:text-[#1a56a8] dark:hover:text-[#1a56a8] transition-colors">
+								<svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+								</svg>
+								CPF Generator
+							</a>
+						</li>
+						<li>
+							<a href="/en#validador" class="flex items-center gap-2 text-[#555555] dark:text-[#b0b0b0] hover:text-[#1a56a8] dark:hover:text-[#1a56a8] transition-colors">
+								<svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+								</svg>
+								CPF Validator
+							</a>
+						</li>
+						<li>
+							<a href="/en/about" class="flex items-center gap-2 text-[#555555] dark:text-[#b0b0b0] hover:text-[#1a56a8] dark:hover:text-[#1a56a8] transition-colors">
+								<svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+								</svg>
+								About the Algorithm
+							</a>
+						</li>
+						<li>
+							<a href="/en/faq" class="flex items-center gap-2 text-[#1a56a8] dark:text-[#1a56a8] font-medium">
+								<svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+								</svg>
+								Frequently Asked Questions
+							</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+
+		<!-- Disclaimer -->
+		<Disclaimer locale={locale} />
+
+		<!-- Ad Container - Billboard (Before Footer) -->
+		<div class="mb-8">
+			<AdContainer size="billboard" locale={locale} />
+		</div>
+	</div>
+
+	<!-- FAQ Toggle Script -->
+	<script is:inline>
+		function toggleFaq(button) {
+			const answer = button.nextElementSibling;
+			const icon = button.querySelector('.faq-icon');
+
+			// Close all other answers
+			document.querySelectorAll('.faq-answer').forEach(a => {
+				if (a !== answer) {
+					a.classList.add('hidden');
+				}
+			});
+			document.querySelectorAll('.faq-icon').forEach(i => {
+				if (i !== icon) {
+					i.style.transform = 'rotate(0deg)';
+				}
+			});
+
+			// Toggle current answer
+			if (answer.classList.contains('hidden')) {
+				answer.classList.remove('hidden');
+				if (icon) {
+					icon.style.transform = 'rotate(180deg)';
+				}
+			} else {
+				answer.classList.add('hidden');
+				if (icon) {
+					icon.style.transform = 'rotate(0deg)';
+				}
+			}
+		}
+
+		// Close all on page load
+		document.addEventListener('DOMContentLoaded', () => {
+			document.querySelectorAll('.faq-answer').forEach(a => {
+				a.classList.add('hidden');
+			});
+		});
+	</script>
+
+	<style>
+		section {
+			animation: fadeIn 0.5s ease-out;
+		}
+
+		@keyframes fadeIn {
+			from {
+				opacity: 0;
+				transform: translateY(10px);
+			}
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+
+		.faq-question:hover {
+			background-color: rgba(0, 0, 0, 0.05);
+		}
+		.dark .faq-question:hover {
+			background-color: rgba(255, 255, 255, 0.05);
+		}
+	</style>
+</Layout>

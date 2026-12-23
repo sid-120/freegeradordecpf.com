@@ -1,0 +1,13 @@
+# Robots.txt for freegeradordecpf.com
+User-agent: *
+Allow: /
+
+# Sitemaps
+Sitemap: https://freegeradordecpf.com/sitemap.xml
+
+# Crawl-delay for respectful crawling
+Crawl-delay: 10
+
+# Disallow admin or private areas (none in this static site)
+# Disallow: /admin/
+# Disallow: /private/

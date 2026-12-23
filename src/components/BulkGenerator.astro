@@ -1,0 +1,711 @@
+---
+// BulkGenerator Component - Generate multiple CPF/CNPJ numbers at once
+// Client-side only component with export options and i18n support
+import { getTranslation } from '../i18n/index.ts';
+import '../styles/globals.css';
+
+const { locale = 'pt' } = Astro.props;
+const t = getTranslation(locale);
+---
+
+<div client:load class="bg-white dark:bg-[#16213e] rounded-xl border border-[#e0e0e0] dark:border-[#303050] shadow-lg overflow-hidden" data-locale={locale}>
+	<!-- Header -->
+	<div class="bg-[#1a56a8] dark:bg-[#134080] px-6 py-4">
+		<h2 class="text-white font-bold text-xl">{t.bulk.title}</h2>
+		<p class="text-[#d0d0e0] text-sm mt-1">
+			{t.bulk.subtitle}
+		</p>
+	</div>
+
+	<!-- Options -->
+	<div class="p-6 space-y-6">
+		<!-- Type Selector -->
+		<div class="flex gap-4">
+			<button
+				type="button"
+								id="bulk-type-cpf"
+				class="flex-1 py-3 px-4 rounded-lg font-medium bg-[#1a56a8] dark:bg-[#134080] text-white shadow-md transition-all"
+			>
+				{t.bulk.cpf.label}
+			</button>
+			<button
+				type="button"
+								id="bulk-type-cnpj"
+				class="flex-1 py-3 px-4 rounded-lg font-medium bg-[#f5f5f5] dark:bg-[#2a2a4a] text-[#555555] dark:text-[#b0b0b0] hover:bg-[#e0e0e0] dark:hover:bg-[#3a3a5a] transition-all"
+			>
+				{t.bulk.cnpj.label}
+			</button>
+		</div>
+
+		<!-- Quantity Slider -->
+		<div>
+			<label class="block text-sm font-medium text-[#555555] dark:text-[#b0b0b0] mb-3">
+				{t.bulk.quantityLabel}: <span id="quantity-value" class="font-bold text-[#1a56a8] dark:text-[#1a56a8]">10</span>
+			</label>
+			<input
+				type="range"
+				id="quantity-slider"
+				min="1"
+				max="100"
+				value="10" oninput="updateQuantity(this.value)"
+								class="w-full h-3 bg-[#e0e0e0] dark:bg-[#303050] rounded-lg appearance-none cursor-pointer accent-[#1a56a8]"
+			/>
+			<div class="flex justify-between mt-2 text-xs text-[#888888] dark:text-[#606060]">
+				<span>1</span>
+				<span>25</span>
+				<span>50</span>
+				<span>75</span>
+				<span>100</span>
+			</div>
+		</div>
+
+		<!-- CPF Options -->
+		<div id="bulk-cpf-options" class="space-y-4">
+			<!-- State Filter -->
+			<div>
+				<label class="block text-sm font-medium text-[#555555] dark:text-[#b0b0b0] mb-2">
+					{t.bulk.cpf.stateLabel}
+				</label>
+				<select
+					id="bulk-state-select"
+					onchange="updateBulkState(this.value)"
+					class="w-full px-4 py-2.5 rounded-lg border border-[#e0e0e0] dark:border-[#303050] bg-white dark:bg-[#1a213e] text-[#333333] dark:text-[#e0e0e0] focus:border-[#1a56a8] focus:ring-2 focus:ring-[#1a56a8]/20 transition-all"
+				>
+					<option value="">{t.bulk.cpf.statePlaceholder}</option>
+					{
+						t.bulk.cpf.stateOptions && Object.entries(t.bulk.cpf.stateOptions).map(([key, value]) => (
+							<option value={key}>{value}</option>
+						))
+					}
+				</select>
+			</div>
+		</div>
+
+		<!-- CNPJ Options (hidden by default) -->
+		<div id="bulk-cnpj-options" class="space-y-4 hidden">
+			<div>
+				<label class="block text-sm font-medium text-[#555555] dark:text-[#b0b0b0] mb-3">
+					{t.bulk.cnpj.typeLabel}
+				</label>
+				<div class="flex gap-4">
+					<label class="flex items-center gap-3 cursor-pointer">
+						<input type="radio" name="bulkCnpjType" value="matriz" checked onchange="updateBulkCnpjType(this.value)" />
+						<span class="text-[#333333] dark:text-[#e0e0e0]">{t.bulk.cnpj.matriz}</span>
+					</label>
+					<label class="flex items-center gap-3 cursor-pointer">
+						<input type="radio" name="bulkCnpjType" value="filial" onchange="updateBulkCnpjType(this.value)" />
+						<span class="text-[#333333] dark:text-[#e0e0e0]">{t.bulk.cnpj.filial}</span>
+					</label>
+				</div>
+			</div>
+		</div>
+
+		<!-- Format Toggle -->
+		<div class="flex items-center justify-between">
+			<span class="text-sm font-medium text-[#555555] dark:text-[#b0b0b0]">{t.bulk.formatLabel}</span>
+			<label class="relative inline-flex items-center cursor-pointer">
+				<input
+					type="checkbox"
+					id="bulk-format-toggle"
+					checked
+					onchange="toggleBulkFormat(this.checked)"
+					class="sr-only peer"
+				/>
+				<div class="w-11 h-6 rounded-full bg-[#e0e0e0] dark:bg-[#303050] peer-checked:bg-[#1a56a8] peer-checked:dark:bg-[#134080] transition-colors duration-200 relative after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-5 after:h-5 after:rounded-full after:bg-white after:shadow-md after:transition-transform after:duration-200 peer-checked:after:translate-x-5"></div>
+			</label>
+		</div>
+
+		<!-- Generate Button -->
+		<button
+			type="button"
+			id="bulk-generate-btn"
+			onclick="generateBulkNumbers()"
+			class="w-full py-4 rounded-xl font-bold text-lg bg-[#1a56a8] hover:bg-[#134080] active:bg-[#0f3266] text-white shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2"
+		>
+			<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+				<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+			</svg>
+			<span id="bulk-btn-text">{t.bulk.cpf.label}</span> <span id="bulk-btn-count">10</span>
+		</button>
+
+		<!-- Results Display -->
+		<div id="bulk-results-display" class="hidden">
+			<!-- Results list -->
+			<div class="mt-6">
+				<div class="flex items-center justify-between mb-3">
+					<span class="text-sm font-medium text-[#555555] dark:text-[#b0b0b0]">
+						<span id="bulk-result-count">0</span> {t.bulk.resultsLabel}
+					</span>
+					<div class="flex gap-2">
+						<button
+							type="button"
+							onclick="copyBulkResults()"
+							class="px-3 py-1.5 rounded-lg bg-[#f5f5f5] dark:bg-[#2a2a4a] text-[#555555] dark:text-[#b0b0b0] hover:bg-[#e0e0e0] dark:hover:bg-[#3a3a5a] text-sm transition-colors"
+						>
+							{t.bulk.copyBtn}
+						</button>
+						<div class="relative group">
+							<button
+								type="button"
+								class="px-3 py-1.5 rounded-lg bg-[#1a56a8] dark:bg-[#134080] text-white hover:bg-[#134080] text-sm transition-colors flex items-center gap-1"
+							>
+								{t.bulk.exportBtn}
+								<svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+								</svg>
+							</button>
+							<!-- Dropdown -->
+							<div class="absolute right-0 mt-1 w-48 bg-white dark:bg-[#1a213e] border border-[#e0e0e0] dark:border-[#303050] rounded-lg shadow-lg hidden group-hover:block z-10">
+								<button
+									type="button"
+									onclick="exportBulkResults('txt')"
+									class="block w-full text-left px-4 py-2 text-sm text-[#555555] dark:text-[#b0b0b0] hover:bg-[#f5f5f5] dark:hover:bg-[#2a2a4a]"
+								>
+									.txt (Text)
+								</button>
+								<button
+									type="button"
+									onclick="exportBulkResults('csv')"
+									class="block w-full text-left px-4 py-2 text-sm text-[#555555] dark:text-[#b0b0b0] hover:bg-[#f5f5f5] dark:hover:bg-[#2a2a4a]"
+								>
+									.csv (Excel)
+								</button>
+								<button
+									type="button"
+									onclick="exportBulkResults('json')"
+									class="block w-full text-left px-4 py-2 text-sm text-[#555555] dark:text-[#b0b0b0] hover:bg-[#f5f5f5] dark:hover:bg-[#2a2a4a]"
+								>
+									.json (Dados)
+								</button>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="bg-[#f5f5f5] dark:bg-[#1a213e] rounded-lg p-4 max-h-64 overflow-y-auto border border-[#e0e0e0] dark:border-[#303050]">
+					<div id="bulk-results-list" class="space-y-1 font-mono text-sm">
+						<!-- Results will be populated here -->
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script is:inline>
+	// Client-side state
+	let bulkType = 'cpf';
+	let bulkQuantity = 10;
+	let bulkFormat = true;
+	let bulkState = '';
+	let bulkCnpjType = 'matriz';
+	let bulkRawResults = []; // Store raw unformatted numbers
+	let bulkResults = []; // Store formatted numbers for display
+	let bulkCurrentLocale = 'pt';
+
+	// Format CPF: 000.000.000-00
+	function formatCPF(cpf) {
+		return cpf.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4');
+	}
+
+	// Format CNPJ: 00.000.000/0001-00
+	function formatCNPJ(cnpj) {
+		return cnpj.replace(/(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})/, '$1.$2.$3/$4-$5');
+	}
+
+	// Format all raw results based on current format setting
+	function formatResults() {
+		bulkResults = bulkRawResults.map(num => {
+			if (bulkFormat) {
+				return bulkType === 'cpf' ? formatCPF(num) : formatCNPJ(num);
+			}
+			return num;
+		});
+	}
+
+	// Initialize locale from DOM - called once at startup
+	// The script is a sibling of the component root div which has data-locale
+	const initBulkLocale = () => {
+		// Find the bulk generator component by looking for the specific ID elements
+		const bulkCard = document.getElementById('bulk-generate-btn')?.closest('[data-locale]');
+		if (bulkCard) {
+			bulkCurrentLocale = bulkCard.getAttribute('data-locale') || 'pt';
+		}
+	};
+	// Run initLocale after DOM is ready
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', initBulkLocale);
+	} else {
+		initBulkLocale();
+	}
+
+	// Get localized strings from window - unique name to avoid conflicts with other components
+	function bulkGetT() {
+		// Ensure locale is initialized
+		if (bulkCurrentLocale === 'pt' && document.readyState !== 'loading') {
+			const bulkCard = document.getElementById('bulk-generate-btn')?.closest('[data-locale]');
+			if (bulkCard) {
+				bulkCurrentLocale = bulkCard.getAttribute('data-locale') || 'pt';
+			}
+		}
+		if (window.i18nTranslations) {
+			const directAccess = window.i18nTranslations[bulkCurrentLocale];
+			if (directAccess) {
+				return directAccess;
+			}
+			return window.i18nTranslations.pt;
+		}
+		// Fallback for missing translations
+		return {
+			bulk: {
+				cpf: { label: 'Generate CPFs' },
+				cnpj: { label: 'Generate CNPJs' },
+				generating: 'Generating...',
+				resultsLabel: 'numbers generated',
+				copyBtn: 'Copy All',
+				exportBtn: 'Export',
+				copiedCount: 'Copied',
+				numbers: 'numbers',
+				copyError: 'Copy error',
+				downloadStarted: 'Download started!',
+				clickToCopy: 'Click to copy',
+				csvHeaders: { cpf: 'CPF,State', cnpj: 'CNPJ,Type' },
+				csvStateIndifferent: 'Any',
+				csvTypeFilial: 'Branch',
+				csvTypeMatriz: 'Head Office',
+			}
+		};
+	}
+
+	// Local toast fallback in case global showToast isn't ready
+	function showToastLocal(message, type = 'success') {
+		if (window.showToast) {
+			window.showToast(message, type);
+			return;
+		}
+		const container = document.getElementById('toast-container');
+		if (!container) {
+			console.log(`${type}: ${message}`);
+			return;
+		}
+		const toast = document.createElement('div');
+		toast.className = `toast ${type}`;
+		toast.innerHTML = `
+			<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-${type === 'success' ? '#27ae60' : '#c0392b'}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+				<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="${type === 'success' ? 'M5 13l4 4L19 7' : 'M6 18L18 6M6 6l12 12'}" />
+			</svg>
+			<span class="font-medium">${message}</span>
+		`;
+		container.appendChild(toast);
+		setTimeout(() => {
+			toast.classList.add('toast-exit');
+			setTimeout(() => toast.remove(), 300);
+		}, 3000);
+	}
+
+	// Toggle between CPF and CNPJ
+	window.toggleBulkType = (type) => {
+		bulkType = type;
+
+		// Update UI
+		const btnCpfToggle = document.getElementById('bulk-type-cpf');
+		const btnCnpjToggle = document.getElementById('bulk-type-cnpj');
+		if (btnCpfToggle) {
+			btnCpfToggle.className = type === 'cpf'
+				? 'flex-1 py-3 px-4 rounded-lg font-medium bg-[#1a56a8] dark:bg-[#134080] text-white shadow-md transition-all'
+				: 'flex-1 py-3 px-4 rounded-lg font-medium bg-[#f5f5f5] dark:bg-[#2a2a4a] text-[#555555] dark:text-[#b0b0b0] hover:bg-[#e0e0e0] dark:hover:bg-[#3a3a5a] transition-all';
+		}
+		if (btnCnpjToggle) {
+			btnCnpjToggle.className = type === 'cnpj'
+				? 'flex-1 py-3 px-4 rounded-lg font-medium bg-[#1a56a8] dark:bg-[#134080] text-white shadow-md transition-all'
+				: 'flex-1 py-3 px-4 rounded-lg font-medium bg-[#f5f5f5] dark:bg-[#2a2a4a] text-[#555555] dark:text-[#b0b0b0] hover:bg-[#e0e0e0] dark:hover:bg-[#3a3a5a] transition-all';
+		}
+
+		const options = document.getElementById(type === 'cpf' ? 'bulk-cpf-options' : 'bulk-cnpj-options');
+		const otherOptions = document.getElementById(type === 'cpf' ? 'bulk-cnpj-options' : 'bulk-cpf-options');
+
+		if (options) options.classList.remove('hidden');
+		if (otherOptions) otherOptions.classList.add('hidden');
+
+		// Update generate button text
+		const t = bulkGetT();
+		const btnText = document.getElementById('bulk-btn-text');
+		const btnCount = document.getElementById('bulk-btn-count');
+		if (btnText && t) {
+			btnText.textContent = type === 'cpf' ? t.bulk.cpf.label : t.bulk.cnpj.label;
+		}
+		if (btnCount) {
+			btnCount.textContent = bulkQuantity;
+		}
+
+		// Re-render results with new format if there are results
+		if (bulkRawResults.length > 0) {
+			formatResults();
+			renderBulkResults();
+		}
+	};
+
+	// Update quantity
+	window.updateQuantity = (value) => {
+		bulkQuantity = parseInt(value);
+		const display = document.getElementById('quantity-value');
+		const btnCount = document.getElementById('bulk-btn-count');
+		if (display) display.textContent = value;
+		if (btnCount) btnCount.textContent = value;
+	};
+
+	// Update bulk CNPJ type
+	window.updateBulkCnpjType = (type) => {
+		bulkCnpjType = type;
+	};
+
+	// Update bulk state filter
+	window.updateBulkState = (value) => {
+		bulkState = value;
+	};
+
+	// Toggle format
+	window.toggleBulkFormat = (checked) => {
+		bulkFormat = checked;
+
+		// Re-render results with new format
+		if (bulkRawResults.length > 0) {
+			formatResults();
+			renderBulkResults();
+		}
+	};
+
+	// Generate bulk numbers
+	window.generateBulkNumbers = () => {
+		const btn = document.getElementById('bulk-generate-btn');
+		if (btn) {
+			btn.disabled = true;
+			btn.innerHTML = `
+				<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 animate-spin" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+				</svg>
+				${bulkGetT()?.bulk?.generating || 'Gerando...'}
+			`;
+		}
+
+		// Small delay for UI feedback
+		setTimeout(() => {
+			try {
+				bulkRawResults = [];
+
+				for (let i = 0; i < bulkQuantity; i++) {
+					let generated = '';
+
+					if (bulkType === 'cpf') {
+						generated = generateCPF(bulkState);
+					} else {
+						const isFilial = bulkCnpjType === 'filial';
+						generated = generateCNPJ(isFilial);
+					}
+
+					bulkRawResults.push(generated);
+				}
+
+				formatResults();
+				renderBulkResults();
+				addBulkToHistory();
+
+				// Analytics tracking
+				if (window.trackGenerate) {
+					window.trackGenerate(bulkType, !!bulkState, true, bulkQuantity);
+				}
+
+				const t = bulkGetT();
+				if (btn) {
+					btn.disabled = false;
+					const label = t && bulkType === 'cpf' ? t.bulk.cpf.label : (t ? t.bulk.cnpj.label : 'Gerar');
+					btn.innerHTML = `
+						<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+						</svg>
+						<span id="bulk-btn-text">${label}</span> <span id="bulk-btn-count">${bulkQuantity}</span>
+					`;
+				}
+			} catch (err) {
+				console.error('Error generating bulk numbers:', err);
+				if (btn) {
+					btn.disabled = false;
+					btn.innerHTML = `
+						<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+						</svg>
+						Erro ao gerar
+					`;
+				}
+			}
+		}, 100);
+	};
+
+	// Render bulk results
+	function renderBulkResults() {
+		const display = document.getElementById('bulk-results-display');
+		const list = document.getElementById('bulk-results-list');
+		const count = document.getElementById('bulk-result-count');
+		const t = bulkGetT() || { bulk: { clickToCopy: 'Clique para copiar', copyBtn: 'Copiar', exportBtn: 'Exportar' } };
+
+		if (!display || !list || !count) {
+			console.error('Bulk results elements not found:', { display, list, count });
+			return;
+		}
+
+		list.innerHTML = bulkResults.map((num, idx) => `
+			<div class="flex items-center justify-between py-1 px-2 hover:bg-[#e0e0e0] dark:hover:bg-[#2a2a4a] rounded cursor-pointer transition-colors" onclick="copyBulkResult(${idx})" title="${t.bulk.clickToCopy}">
+				<span class="flex-1 font-mono text-[#333333] dark:text-[#e0e0e0]">${num}</span>
+				<button class="ml-2 p-1 text-[#888888] dark:text-[#606060] hover:text-[#1a56a8] transition-colors">
+					<svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+					</svg>
+				</button>
+			</div>
+		`).join('');
+
+		count.textContent = bulkResults.length;
+		display.classList.remove('hidden');
+		console.log('Bulk results rendered, count:', bulkResults.length);
+	}
+
+	// Add bulk results to history
+	function addBulkToHistory() {
+		bulkRawResults.forEach((result) => {
+			try {
+				// Use addHistoryItem from HistoryList
+				if (window.addHistoryItem) {
+					window.addHistoryItem(result, bulkType, bulkType === 'cpf' ? bulkState : undefined);
+				}
+			} catch (e) {
+				// Ignore history errors
+			}
+		});
+	}
+
+	// Copy bulk results to clipboard
+	window.copyBulkResults = async () => {
+		if (bulkRawResults.length === 0) return;
+
+		const t = bulkGetT();
+		try {
+			const text = bulkFormat
+				? bulkResults.join('\n')
+				: bulkRawResults.join('\n');
+			await navigator.clipboard.writeText(text);
+			showToastLocal(`${t?.bulk?.copiedCount || 'Copiados'} ${bulkRawResults.length} ${t?.bulk?.numbers || 'números'}!`, 'success');
+			// Analytics tracking
+			if (window.trackCopy) {
+				window.trackCopy('bulk', true);
+			}
+		} catch (err) {
+			showToastLocal(t?.bulk?.copyError || 'Erro ao copiar', 'error');
+			if (window.trackCopy) {
+				window.trackCopy('bulk', false);
+			}
+		}
+	};
+
+	// Copy single bulk result
+	function copyBulkResult(index) {
+		const t = bulkGetT();
+		if (bulkResults[index]) {
+			navigator.clipboard.writeText(bulkResults[index])
+				.then(() => showToastLocal(t?.bulk?.copied || 'Copiado!', 'success'))
+				.catch(() => showToastLocal(t?.bulk?.copyError || 'Erro ao copiar', 'error'));
+		}
+	}
+
+	// Export bulk results to file
+	window.exportBulkResults = (format) => {
+		if (bulkRawResults.length === 0) return;
+
+		let content = '';
+		let filename = '';
+		let mimeType = '';
+
+		const t = bulkGetT();
+
+		if (format === 'txt') {
+			content = bulkFormat ? bulkResults.join('\n') : bulkRawResults.join('\n');
+			filename = `cpf-cnpj-bulk-${new Date().toISOString().split('T')[0]}.txt`;
+			mimeType = 'text/plain;charset=utf-8';
+		} else if (format === 'csv') {
+			const header = bulkType === 'cpf' ? `${t?.bulk?.csvHeaders?.cpf || 'CPF,Estado'}` : `${t?.bulk?.csvHeaders?.cnpj || 'CNPJ,Tipo'}`;
+			const rows = bulkRawResults.map(num => {
+				const plain = num.replace(/[.\-\/]/g, '');
+				if (bulkType === 'cpf') {
+					return `${plain},${bulkState || (t?.bulk?.csvStateIndifferent || 'Indiferente')}`;
+				} else {
+					const isFilial = plain.substring(8, 12) !== '0001';
+					return `${plain},${isFilial ? (t?.bulk?.csvTypeFilial || 'Filial') : (t?.bulk?.csvTypeMatriz || 'Matriz')}`;
+				}
+			});
+			content = `${header}\n${rows.join('\n')}`;
+			filename = `cpf-cnpj-bulk-${new Date().toISOString().split('T')[0]}.csv`;
+			mimeType = 'text/csv;charset=utf-8';
+		} else if (format === 'json') {
+			const data = bulkRawResults.map((num, idx) => ({
+				document: num.replace(/[.\-\/]/g, ''),
+				formatted: bulkResults[idx],
+				type: bulkType,
+				state: bulkType === 'cpf' ? bulkState : undefined,
+				timestamp: new Date().toISOString()
+			}));
+			content = JSON.stringify(data, null, 2);
+			filename = `cpf-cnpj-bulk-${new Date().toISOString().split('T')[0]}.json`;
+			mimeType = 'application/json;charset=utf-8';
+		}
+
+		const blob = new Blob([content], { type: mimeType });
+		const url = URL.createObjectURL(blob);
+		const a = document.createElement('a');
+		a.href = url;
+		a.download = filename;
+		a.click();
+		URL.revokeObjectURL(url);
+		showToastLocal(t?.bulk?.downloadStarted || 'Download iniciado!', 'success');
+
+		// Analytics tracking
+		if (window.trackExport) {
+			window.trackExport(format, bulkRawResults.length);
+		}
+	};
+
+	// CPF Generation functions (from GeneratorCard)
+	function generateCPF(state) {
+		let digits = '';
+		for (let i = 0; i < 9; i++) {
+			digits += Math.floor(Math.random() * 10);
+		}
+
+		// Apply state filter if provided (state is UF code like 'SP', 'RJ', etc.)
+		const ufDigitMap = {
+			'RS': '0', 'DF': '1', 'SP': '2', 'MG': '3', 'RJ': '4',
+			'ES': '5', 'PR': '6', 'SC': '7', 'GO': '8', 'MT': '9'
+		};
+
+		if (state && ufDigitMap[state]) {
+			digits = digits.slice(0, 8) + ufDigitMap[state];
+		}
+
+		const firstDigit = calculateFirstDigit(digits);
+		const secondDigit = calculateSecondDigit(digits + firstDigit);
+
+		return digits + firstDigit + secondDigit;
+	}
+
+	function calculateFirstDigit(digits) {
+		let sum = 0;
+		for (let i = 0; i < 9; i++) {
+			sum += parseInt(digits[i]) * (10 - i);
+		}
+		const remainder = sum % 11;
+		return remainder < 2 ? 0 : 11 - remainder;
+	}
+
+	function calculateSecondDigit(digits) {
+		let sum = 0;
+		for (let i = 0; i < 10; i++) {
+			sum += parseInt(digits[i]) * (11 - i);
+		}
+		const remainder = sum % 11;
+		return remainder < 2 ? 0 : 11 - remainder;
+	}
+
+	// CNPJ Generation functions (from GeneratorCard)
+	function generateCNPJ(isFilial) {
+		let digits = '';
+		for (let i = 0; i < 8; i++) {
+			digits += Math.floor(Math.random() * 10);
+		}
+
+		if (isFilial) {
+			const randomFilial = Math.floor(Math.random() * 9998) + 2;
+			digits += randomFilial.toString().padStart(4, '0');
+		} else {
+			digits += '0001';
+		}
+
+		const firstDigit = calculateFirstDigitCNPJ(digits);
+		const secondDigit = calculateSecondDigitCNPJ(digits + firstDigit);
+
+		return digits + firstDigit + secondDigit;
+	}
+
+	function calculateFirstDigitCNPJ(digits) {
+		const pesos = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
+		let sum = 0;
+		for (let i = 0; i < 12; i++) {
+			sum += parseInt(digits[i]) * pesos[i];
+		}
+		const remainder = sum % 11;
+		return remainder < 2 ? 0 : 11 - remainder;
+	}
+
+	function calculateSecondDigitCNPJ(digits) {
+		const pesos = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
+		let sum = 0;
+		for (let i = 0; i < 13; i++) {
+			sum += parseInt(digits[i]) * pesos[i];
+		}
+		const remainder = sum % 11;
+		return remainder < 2 ? 0 : 11 - remainder;
+	}
+
+	// Initialize when DOM is ready
+	function init() {
+		// Add keyboard shortcuts
+		document.addEventListener('keydown', (e) => {
+			// Ctrl + C to copy
+			if (e.ctrlKey && e.key === 'c') {
+				e.preventDefault();
+				if (bulkResults.length > 0) {
+					copyBulkResults();
+				}
+			}
+			// Space or Enter to generate
+			if (e.key === ' ' || e.key === 'Enter') {
+				const target = e.target;
+				if (target.tagName !== 'INPUT' && target.tagName !== 'SELECT' && target.tagName !== 'TEXTAREA') {
+					e.preventDefault();
+					generateBulkNumbers();
+				}
+			}
+		});
+
+		// Quantity slider event listener - handled via inline oninput for reliability
+		// (kept for backward compatibility with programmatic updates)
+		const slider = document.getElementById('quantity-slider');
+		if (slider) {
+			slider.addEventListener('input', (e) => {
+				updateQuantity(e.target.value);
+			});
+		}
+
+		// Type toggle buttons event listeners
+		const btnCpf = document.getElementById('bulk-type-cpf');
+		const btnCnpj = document.getElementById('bulk-type-cnpj');
+		if (btnCpf) {
+			btnCpf.addEventListener('click', () => window.toggleBulkType('cpf'));
+		}
+		if (btnCnpj) {
+			btnCnpj.addEventListener('click', () => window.toggleBulkType('cnpj'));
+		}
+
+		// Set initial active button state (CPF is default)
+		const bulkBtnCpfInit = document.getElementById('bulk-type-cpf');
+		const bulkBtnCnpjInit = document.getElementById('bulk-type-cnpj');
+		if (bulkBtnCpfInit && bulkBtnCnpjInit) {
+			bulkBtnCpfInit.className = 'flex-1 py-3 px-4 rounded-lg font-medium bg-[#1a56a8] dark:bg-[#134080] text-white shadow-md transition-all';
+			bulkBtnCnpjInit.className = 'flex-1 py-3 px-4 rounded-lg font-medium bg-[#f5f5f5] dark:bg-[#2a2a4a] text-[#555555] dark:text-[#b0b0b0] hover:bg-[#e0e0e0] dark:hover:bg-[#3a3a5a] transition-all';
+		}
+	}
+
+	// Wait for DOM to be ready before initializing
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', init);
+	} else {
+		init();
+	}
+</script>

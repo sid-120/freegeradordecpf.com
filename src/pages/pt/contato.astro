@@ -1,0 +1,362 @@
+---
+// Contact Page - Portuguese
+import Layout from '../../layouts/Layout.astro';
+import { getTranslation } from '../../i18n/index.ts';
+import AdContainer from '../../components/AdContainer.astro';
+import Disclaimer from '../../components/Disclaimer.astro';
+import '../../styles/globals.css';
+
+const t = getTranslation('pt');
+const locale = 'pt';
+
+const title = t.contact.title;
+const description = t.contact.description;
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "name": "Contato - GeradorCPF.com",
+  "description": "Entre em contato com a equipe do GeradorCPF.com. Suporte, dúvidas, sugestões e relatórios.",
+  "url": "https://freegeradordecpf.com/pt/contato",
+  "inLanguage": "pt-BR",
+  "publisher": {
+    "@type": "Organization",
+    "name": "GeradorCPF.com"
+  },
+  "mainEntity": {
+    "@type": "Organization",
+    "name": "GeradorCPF.com",
+    "email": "contato@freegeradordecpf.com",
+    "url": "https://freegeradordecpf.com"
+  }
+};
+---
+
+<Layout
+  locale={locale}
+  title={title}
+  description={description}
+  structuredData={structuredData}
+  ogImage="/og-image.png"
+  canonicalUrl="https://freegeradordecpf.com/pt/contato"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Ad Container - Leaderboard (Top) -->
+    <div class="mb-8">
+      <AdContainer size="leaderboard" locale={locale} />
+    </div>
+
+    <!-- Hero Section -->
+    <section class="text-center mb-12">
+      <h1 class="text-4xl md:text-5xl font-bold text-[#1a56a8] dark:text-[#1a56a8] mb-4">
+        {t.contact.heroTitle}
+      </h1>
+      <p class="text-lg text-[#555555] dark:text-[#b0b0b0] max-w-2xl mx-auto">
+        {t.contact.heroSubtitle}
+      </p>
+    </section>
+
+    <!-- Contact Content -->
+    <div class="grid lg:grid-cols-3 gap-8">
+      <!-- Contact Form -->
+      <div class="lg:col-span-2">
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            {t.contact.formTitle}
+          </h2>
+          <div class="bg-white dark:bg-[#16213e] rounded-xl border border-[#e0e0e0] dark:border-[#303050] p-6 md:p-8">
+            <form id="contactForm" class="space-y-6" action="mailto:contato@freegeradordecpf.com" method="POST" enctype="text/plain">
+              <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                  <label for="name" class="block text-sm font-medium text-[#333333] dark:text-[#e0e0e0] mb-2">
+                    {t.contact.form.nameLabel} <span class="text-[#c0392b]" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    required
+                    class="w-full px-4 py-3 border border-[#e0e0e0] dark:border-[#303050] rounded-lg bg-white dark:bg-[#1f2a44] text-[#333333] dark:text-[#e0e0e0] placeholder-[#888888] dark:placeholder-[#606060] focus:outline-none focus:ring-2 focus:ring-[#1a56a8] focus:border-transparent transition-all"
+                    placeholder={t.contact.form.namePlaceholder}
+                  />
+                </div>
+                <div>
+                  <label for="email" class="block text-sm font-medium text-[#333333] dark:text-[#e0e0e0] mb-2">
+                    {t.contact.form.emailLabel} <span class="text-[#c0392b]" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    class="w-full px-4 py-3 border border-[#e0e0e0] dark:border-[#303050] rounded-lg bg-white dark:bg-[#1f2a44] text-[#333333] dark:text-[#e0e0e0] placeholder-[#888888] dark:placeholder-[#606060] focus:outline-none focus:ring-2 focus:ring-[#1a56a8] focus:border-transparent transition-all"
+                    placeholder={t.contact.form.emailPlaceholder}
+                  />
+                </div>
+              </div>
+              <div>
+                <label for="subject" class="block text-sm font-medium text-[#333333] dark:text-[#e0e0e0] mb-2">
+                  {t.contact.form.subjectLabel} <span class="text-[#c0392b]" aria-hidden="true">*</span>
+                </label>
+                <select
+                  id="subject"
+                  name="subject"
+                  required
+                  class="w-full px-4 py-3 border border-[#e0e0e0] dark:border-[#303050] rounded-lg bg-white dark:bg-[#1f2a44] text-[#333333] dark:text-[#e0e0e0] focus:outline-none focus:ring-2 focus:ring-[#1a56a8] focus:border-transparent transition-all"
+                >
+                  <option value="">{t.contact.form.subjectPlaceholder}</option>
+                  <option value="general">{t.contact.form.subjectGeneral}</option>
+                  <option value="support">{t.contact.form.subjectSupport}</option>
+                  <option value="bug">{t.contact.form.subjectBug}</option>
+                  <option value="feature">{t.contact.form.subjectFeature}</option>
+                  <option value="privacy">{t.contact.form.subjectPrivacy}</option>
+                  <option value="business">{t.contact.form.subjectBusiness}</option>
+                  <option value="other">{t.contact.form.subjectOther}</option>
+                </select>
+              </div>
+              <div>
+                <label for="message" class="block text-sm font-medium text-[#333333] dark:text-[#e0e0e0] mb-2">
+                  {t.contact.form.messageLabel} <span class="text-[#c0392b]" aria-hidden="true">*</span>
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  required
+                  rows="6"
+                  class="w-full px-4 py-3 border border-[#e0e0e0] dark:border-[#303050] rounded-lg bg-white dark:bg-[#1f2a44] text-[#333333] dark:text-[#e0e0e0] placeholder-[#888888] dark:placeholder-[#606060] focus:outline-none focus:ring-2 focus:ring-[#1a56a8] focus:border-transparent transition-all resize-none"
+                  placeholder={t.contact.form.messagePlaceholder}
+                ></textarea>
+              </div>
+              <div class="flex items-center gap-3">
+                <input
+                  type="checkbox"
+                  id="privacy"
+                  name="privacy"
+                  required
+                  class="w-5 h-5 text-[#1a56a8] border-[#e0e0e0] dark:border-[#303050] rounded focus:ring-[#1a56a8] focus:ring-2"
+                />
+                <label for="privacy" class="text-sm text-[#555555] dark:text-[#b0b0b0] cursor-pointer" set:html={t.contact.form.privacyConsent} />
+              </div>
+              <button
+                type="submit"
+                class="w-full md:w-auto px-8 py-3 bg-[#1a56a8] text-white font-medium rounded-lg hover:bg-[#154a90] focus:outline-none focus:ring-2 focus:ring-[#1a56a8] focus:ring-offset-2 dark:focus:ring-offset-[#0f172a] transition-all"
+              >
+                {t.contact.form.submitBtn}
+              </button>
+              <p class="text-xs text-[#888888] dark:text-[#606060] text-center md:text-left">
+                {t.contact.form.note}
+              </p>
+            </form>
+          </div>
+        </section>
+
+        <!-- Response Time -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            {t.contact.responseTitle}
+          </h2>
+          <div class="bg-white dark:bg-[#16213e] rounded-xl border border-[#e0e0e0] dark:border-[#303050] p-6 md:p-8">
+            <p set:html={t.contact.responseContent} />
+          </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section>
+          <h2 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+            </svg>
+            {t.contact.faqTitle}
+          </h2>
+          <div class="space-y-4" id="faqContainer">
+            {t.contact.faqItems.map((item, index) => (
+              <details class="bg-white dark:bg-[#16213e] rounded-xl border border-[#e0e0e0] dark:border-[#303050] overflow-hidden group">
+                <summary class="p-6 cursor-pointer list-none flex items-center justify-between">
+                  <h3 class="text-lg font-medium text-[#333333] dark:text-[#e0e0e0] pr-4" set:html={item.question} />
+                  <svg class="w-5 h-5 text-[#888888] dark:text-[#606060] flex-shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </summary>
+                <div class="px-6 pb-6 pt-0 border-t border-[#e0e0e0] dark:border-[#303050] animate-slideDown">
+                  <p class="text-[#555555] dark:text-[#b0b0b0]" set:html={item.answer} />
+                </div>
+              </details>
+            ))}
+          </div>
+        </section>
+      </div>
+
+      <!-- Contact Info Sidebar -->
+      <div class="lg:col-span-1">
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            {t.contact.infoTitle}
+          </h2>
+          <div class="bg-white dark:bg-[#16213e] rounded-xl border border-[#e0e0e0] dark:border-[#303050] p-6 md:p-8 space-y-6">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-lg bg-[#1a56a8]/10 dark:bg-[#1a56a8]/20 flex items-center justify-center flex-shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-medium text-[#333333] dark:text-[#e0e0e0] mb-1">{t.contact.info.emailTitle}</h3>
+                <p class="text-[#555555] dark:text-[#b0b0b0]">{t.contact.info.emailContent}</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-lg bg-[#27ae60]/10 dark:bg-[#27ae60]/20 flex items-center justify-center flex-shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#27ae60]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-medium text-[#333333] dark:text-[#e0e0e0] mb-1">{t.contact.info.githubTitle}</h3>
+                <p class="text-[#555555] dark:text-[#b0b0b0]">{t.contact.info.githubContent}</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-lg bg-[#f39c12]/10 dark:bg-[#f39c12]/20 flex items-center justify-center flex-shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#f39c12]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-medium text-[#333333] dark:text-[#e0e0e0] mb-1">{t.contact.info.responseTitle}</h3>
+                <p class="text-[#555555] dark:text-[#b0b0b0]">{t.contact.info.responseContent}</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Quick Links -->
+        <section>
+          <h2 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+            </svg>
+            {t.contact.quickLinksTitle}
+          </h2>
+          <div class="bg-white dark:bg-[#16213e] rounded-xl border border-[#e0e0e0] dark:border-[#303050] p-6 md:p-8 space-y-3">
+            <a href="/pt/privacidade" class="block p-4 rounded-lg bg-[#f5f5f5] dark:bg-[#1f2a44] hover:bg-[#e8e8e8] dark:hover:bg-[#2a3a5a] transition-colors">
+              <p class="font-medium text-[#333333] dark:text-[#e0e0e0]">{t.contact.quickLinks.privacy}</p>
+              <p class="text-sm text-[#888888] dark:text-[#606060] mt-1">{t.contact.quickLinks.privacyDesc}</p>
+            </a>
+            <a href="/pt/termos" class="block p-4 rounded-lg bg-[#f5f5f5] dark:bg-[#1f2a44] hover:bg-[#e8e8e8] dark:hover:bg-[#2a3a5a] transition-colors">
+              <p class="font-medium text-[#333333] dark:text-[#e0e0e0]">{t.contact.quickLinks.terms}</p>
+              <p class="text-sm text-[#888888] dark:text-[#606060] mt-1">{t.contact.quickLinks.termsDesc}</p>
+            </a>
+            <a href="/pt/sobre" class="block p-4 rounded-lg bg-[#f5f5f5] dark:bg-[#1f2a44] hover:bg-[#e8e8e8] dark:hover:bg-[#2a3a5a] transition-colors">
+              <p class="font-medium text-[#333333] dark:text-[#e0e0e0]">{t.contact.quickLinks.about}</p>
+              <p class="text-sm text-[#888888] dark:text-[#606060] mt-1">{t.contact.quickLinks.aboutDesc}</p>
+            </a>
+            <a href="/" class="block p-4 rounded-lg bg-[#f5f5f5] dark:bg-[#1f2a44] hover:bg-[#e8e8e8] dark:hover:bg-[#2a3a5a] transition-colors">
+              <p class="font-medium text-[#333333] dark:text-[#e0e0e0]">{t.contact.quickLinks.home}</p>
+              <p class="text-sm text-[#888888] dark:text-[#606060] mt-1">{t.contact.quickLinks.homeDesc}</p>
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Disclaimer -->
+    <Disclaimer locale={locale} />
+
+    <!-- Ad Container - Billboard (Before Footer) -->
+    <div class="mb-8 mt-12">
+      <AdContainer size="billboard" locale={locale} />
+    </div>
+  </div>
+
+  <script>
+    // Form validation and enhancement
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('contactForm');
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          const email = form.querySelector('#email');
+          const message = form.querySelector('#message');
+          let valid = true;
+
+          // Simple email validation
+          if (email && !email.value.includes('@')) {
+            email.style.borderColor = '#c0392b';
+            valid = false;
+          } else if (email) {
+            email.style.borderColor = '';
+          }
+
+          // Message length check
+          if (message && message.value.trim().length < 10) {
+            message.style.borderColor = '#c0392b';
+            valid = false;
+          } else if (message) {
+            message.style.borderColor = '';
+          }
+
+          if (!valid) {
+            e.preventDefault();
+            alert('Por favor, preencha todos os campos corretamente.');
+          }
+        });
+      }
+
+      // FAQ animation
+      const faqItems = document.querySelectorAll('#faqContainer details');
+      faqItems.forEach(item => {
+        item.addEventListener('toggle', () => {
+          if (item.open) {
+            item.querySelector('div').style.animation = 'slideDown 0.3s ease-out';
+          }
+        });
+      });
+    });
+  </script>
+
+  <style>
+    section {
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details summary:focus-visible {
+      outline: 2px solid #1a56a8;
+      outline-offset: -2px;
+      border-radius: 4px;
+    }
+  </style>
+</Layout>

@@ -1,0 +1,27 @@
+{
+  "name": "Gerador e Validador de CPF/CNPJ",
+  "short_name": "CPF/CNPJ",
+  "description": "Free CPF/CNPJ Generator and Validator for developers and students",
+  "start_url": "/pt/",
+  "display": "standalone",
+  "background_color": "#f5f5f5",
+  "theme_color": "#1a56a8",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/web-app-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["productivity", "utilities", "developer-tools"],
+  "prefer_related_applications": false,
+  "scope": "/pt/"
+}

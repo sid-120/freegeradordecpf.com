@@ -1,0 +1,197 @@
+---
+// CPF/CNPJ Generator and Validator Main Layout
+// Accepts locale prop for dynamic lang attribute and meta tags
+import { getTranslation, type Locale, translations } from '../i18n/index.ts';
+import Analytics from '../components/Analytics.astro';
+
+interface Props {
+  locale: Locale;
+  // Optional page-specific SEO overrides
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  canonicalUrl?: string;
+  noindex?: boolean;
+  structuredData?: object;
+}
+
+const {
+  locale,
+  title,
+  description,
+  ogImage = '/og-image.png',
+  ogType = 'website',
+  canonicalUrl,
+  noindex = false,
+  structuredData
+} = Astro.props;
+
+const t = getTranslation(locale);
+
+const localeMap: Record<Locale, string> = {
+  pt: 'pt-BR',
+  en: 'en-US',
+};
+
+const htmlLang = localeMap[locale] || 'pt-BR';
+const siteUrl = 'https://freegeradordecpf.com';
+const defaultImage = `${siteUrl}/og-image.png`;
+const pageTitle = title || t.title;
+const pageDescription = description || t.description;
+const pageUrl = canonicalUrl || `${siteUrl}/${locale}/`;
+const pageOgImage = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`;
+
+// Keywords for SEO
+const keywordsPt = 'gerador de cpf, gerador de cpf valido, gerador de cpf com nome, gerador de cpf válido, gerador de cpf aleatorio, gerador de cpf online, validador cpf, validador cnpj, gerador cnpj, algoritmo cpf, como validar cpf';
+const keywordsEn = 'cpf generator, valid cpf generator, cpf generator with name, valid cpf generator, random cpf generator, online cpf generator, cpf validator, cnpj validator, cnpj generator, cpf algorithm, how to validate cpf';
+const pageKeywords = locale === 'pt' ? keywordsPt : keywordsEn;
+
+---
+<!DOCTYPE html>
+<html lang={htmlLang}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="shortcut icon" href="/favicon.ico" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+		<meta name="apple-mobile-web-app-title" content="CNFGerador" />
+		<link rel="manifest" href="/site.webmanifest" />
+		<link rel="manifest" href="/manifest.webmanifest" />
+		<meta name="theme-color" content="#1a56a8" />
+
+		<!-- Canonical URL -->
+		<link rel="canonical" href={pageUrl} />
+
+		<!-- Alternate language URLs -->
+		<link rel="alternate" hreflang="pt-BR" href="https://freegeradordecpf.com/pt/" />
+		<link rel="alternate" hreflang="en-US" href="https://freegeradordecpf.com/en/" />
+		<link rel="alternate" hreflang="x-default" href="https://freegeradordecpf.com/pt/" />
+
+		<!-- Primary Meta Tags -->
+		<meta name="title" content={pageTitle} />
+		<meta name="description" content={pageDescription} />
+		<meta name="keywords" content={pageKeywords} />
+		<meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'} />
+		<meta name="author" content="GeradorCPF.com" />
+		<meta name="generator" content="Astro" />
+		<meta name="application-name" content="Gerador de CPF/CNPJ" />
+
+		<!-- Geo & Language Meta -->
+		<meta name="geo.region" content="BR" />
+		<meta name="geo.country" content="Brazil" />
+		<meta name="language" content={htmlLang} />
+
+		<!-- Open Graph / Facebook -->
+		<meta property="og:type" content={ogType} />
+		<meta property="og:url" content={pageUrl} />
+		<meta property="og:title" content={pageTitle} />
+		<meta property="og:description" content={pageDescription} />
+		<meta property="og:image" content={pageOgImage} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={pageTitle} />
+		<meta property="og:site_name" content="GeradorCPF.com" />
+		<meta property="og:locale" content={htmlLang} />
+		<meta property="og:locale:alternate" content={htmlLang === 'pt-BR' ? 'en_US' : 'pt_BR'} />
+
+		<!-- Twitter Card -->
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:url" content={pageUrl} />
+		<meta name="twitter:title" content={pageTitle} />
+		<meta name="twitter:description" content={pageDescription} />
+		<meta name="twitter:image" content={pageOgImage} />
+		<meta name="twitter:image:alt" content={pageTitle} />
+
+		<!-- Title Tag -->
+		<title>{pageTitle}</title>
+
+		<!-- DNS Prefetch & Preconnect for external resources -->
+		<link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+		<link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap"
+			rel="stylesheet"
+			media="print"
+			onload="this.media='all'"
+		/>
+		<noscript>
+			<link
+				href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap"
+				rel="stylesheet"
+			/>
+		</noscript>
+
+		<!-- Preload critical assets -->
+		<link rel="preload" as="image" href="/web-app-manifest-192x192.png" />
+		<link rel="preload" as="image" href="/og-image.png" />
+
+		<!-- JSON-LD Structured Data -->
+		{structuredData && (
+			<script type="application/ld+json" set:html={JSON.stringify(structuredData, null, 2)} />
+		)}
+
+		<!-- Default WebSite structured data -->
+		<script type="application/ld+json" set:html={JSON.stringify({
+			"@context": "https://schema.org",
+			"@type": "WebSite",
+			"name": "GeradorCPF.com",
+			"url": siteUrl,
+			"description": locale === 'pt'
+				? "Gerador e Validador de CPF/CNPJ gratuito para desenvolvedores e estudantes. Gere números matematicamente válidos para testes de software."
+				: "Free CPF/CNPJ Generator and Validator for developers and students. Generate mathematically valid numbers for software testing.",
+			"inLanguage": htmlLang,
+			"potentialAction": {
+				"@type": "SearchAction",
+				"target": {
+					"@type": "EntryPoint",
+					"urlTemplate": `${siteUrl}/${locale}/#validador?input={search_term_string}`
+				},
+				"query-input": "required name=search_term_string"
+			}
+		}, null, 2)} />
+
+		<!-- Service Worker Registration (disabled on dev/localhost for real-time HMR updates) -->
+		<script is:inline define:vars={{ isDev: import.meta.env.DEV }}>
+			if ('serviceWorker' in navigator) {
+				const isLocalhost =
+					location.hostname === 'localhost' ||
+					location.hostname === '127.0.0.1' ||
+					location.hostname === '[::1]';
+
+				if (isDev || isLocalhost) {
+					navigator.serviceWorker.getRegistrations().then((registrations) => {
+						registrations.forEach((registration) => registration.unregister());
+					});
+					if ('caches' in window) {
+						caches.keys().then((keys) => {
+							keys.forEach((key) => {
+								if (key.startsWith('gerador-cpf-')) {
+									caches.delete(key);
+								}
+							});
+						});
+					}
+				} else {
+					window.addEventListener('load', () => {
+						navigator.serviceWorker.register('/service-worker.js')
+							.then(registration => registration.update())
+							.catch(error => console.log('SW registration failed:', error));
+					});
+				}
+			}
+		</script>
+
+		<!-- Analytics -->
+		<Analytics locale={locale} />
+	</head>
+	<body>
+		<div id="app">
+			<slot />
+		</div>
+	</body>
+</html>

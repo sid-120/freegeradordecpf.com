@@ -1,0 +1,26 @@
+---
+// Root fallback 404 page - redirects to the Portuguese localized version
+// Covers requests to /404 without a locale prefix
+export const prerender = true;
+---
+
+<script>
+  window.location.href = '/pt/404/';
+</script>
+
+<meta http-equiv="refresh" content="0;url=/pt/404/" />
+
+<p>
+  <a href="/pt/404/">Redirecting to Portuguese error page...</a>
+</p>
+
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif;
+    text-align: center;
+    padding-top: 5vh;
+  }
+  p {
+    margin-top: 2rem;
+  }
+</style>

@@ -1,0 +1,395 @@
+---
+// Algorithm Page - Portuguese (Educational focus only)
+import Layout from '../../layouts/Layout.astro';
+import AdContainer from '../../components/AdContainer.astro';
+import '../../styles/globals.css';
+import { getTranslation } from '../../i18n/index.ts';
+
+const t = getTranslation('pt');
+
+const title = 'Como funciona o algoritmo do CPF e CNPJ (Módulo 11) - Guia Completo';
+const description = 'Aprenda como funcionam os algoritmos de validação do CPF e CNPJ no Brasil. Explicação detalhada do Módulo 11, códigos de UF por estado, diferença entre Matriz e Filial, e exemplos de código em JavaScript, Python e PHP.';
+
+// Structured data for the algorithm page
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Algoritmo do CPF e CNPJ: Como funciona o Módulo 11 no Brasil",
+  "description": "Guia completo sobre os algoritmos de validação de CPF e CNPJ. Explicação passo a passo do Módulo 11, tabela de códigos UF por estado, diferença entre Matriz e Filial no CNPJ, e exemplos práticos em JavaScript, Python e PHP.",
+  "image": "https://freegeradordecpf.com/og-image.png",
+  "author": {
+    "@type": "Organization",
+    "name": "GeradorCPF.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "GeradorCPF.com",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://freegeradordecpf.com/favicon.svg"
+    }
+  },
+  "datePublished": "2024-01-01",
+  "dateModified": "2024-12-07",
+  "inLanguage": "pt-BR",
+  "articleSection": "Tecnologia/Educação",
+  "keywords": "algoritmo cpf, módulo 11, validação cpf, algoritmo cnpj, matriz filial, código uf cpf, javascript cpf, python cpf, php cpf, como calcular digito verificador"
+};
+---
+
+<Layout
+  locale="pt"
+  title={title}
+  description={description}
+  structuredData={structuredData}
+  ogImage="/og-image.png"
+  canonicalUrl="https://freegeradordecpf.com/pt/algorithm"
+>
+	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+		<!-- Hero Section -->
+		<section class="text-center mb-12">
+			<h1 class="text-4xl md:text-5xl font-bold text-[#1a56a8] dark:text-[#1a56a8] mb-4">
+				{t.about.heroTitle}
+			</h1>
+			<p class="text-lg text-[#555555] dark:text-[#b0b0b0] max-w-2xl mx-auto">
+				{t.about.heroSubtitle}
+			</p>
+		</section>
+
+		<!-- Algorithm Navigation Tabs -->
+		<nav class="bg-white dark:bg-[#16213e] rounded-xl border border-[#e0e0e0] dark:border-[#303050] p-4 mb-12 flex flex-wrap gap-2" aria-label="Tabs">
+			<a href="#cpf-algoritmo" class="px-4 py-2 rounded-lg bg-[#1a56a8] dark:bg-[#134080] text-white dark:text-white font-medium text-sm transition-colors hover:bg-[#134080] dark:hover:bg-[#0f3266]">
+				{t.about.toc.cpfAlgorithm}
+			</a>
+			<a href="#cpf-codigos-uf" class="px-4 py-2 rounded-lg bg-[#f5f5f5] dark:bg-[#2a2a4a] text-[#555555] dark:text-[#b0b0b0] hover:bg-[#e0e0e0] dark:hover:bg-[#3a3a5a] font-medium text-sm transition-colors">
+				{t.about.cpfUfCodes.title}
+			</a>
+			<a href="#cnpj-algoritmo" class="px-4 py-2 rounded-lg bg-[#f5f5f5] dark:bg-[#2a2a4a] text-[#555555] dark:text-[#b0b0b0] hover:bg-[#e0e0e0] dark:hover:bg-[#3a3a5a] font-medium text-sm transition-colors">
+				{t.about.toc.cnpjAlgorithm}
+			</a>
+		</nav>
+
+		<!-- CPF Algorithm Section -->
+		<section id="cpf-algoritmo" class="mb-12 scroll-mt-24">
+			<h2 class="text-2xl md:text-3xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 flex items-center gap-2">
+				<svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+				</svg>
+				{t.about.cpfAlgorithm.title}
+			</h2>
+
+			<div class="bg-white dark:bg-[#16213e] rounded-xl border border-[#e0e0e0] dark:border-[#303050] overflow-hidden shadow-lg">
+				<div class="bg-[#1a56a8] dark:bg-[#134080] px-6 py-4 border-b border-[#e0e0e0] dark:border-[#303050]">
+					<h3 class="text-xl font-bold text-white">{t.about.cpfAlgorithm.title}</h3>
+					<p class="text-[#d0d0e0] text-sm mt-1">{t.about.cpfAlgorithm.intro}</p>
+				</div>
+
+				<div class="p-6 space-y-6">
+					<!-- Step 1 -->
+					<div class="bg-[#f5f5f5] dark:bg-[#1a213e] rounded-lg p-6 border-l-4 border-[#1a56a8]">
+						<h3 class="text-xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-3 flex items-center gap-2">
+							<span class="flex items-center justify-center w-8 h-8 rounded-full bg-[#1a56a8] dark:bg-[#134080] text-white text-sm font-bold">1</span>
+							{t.about.cpfAlgorithm.step1Title}
+						</h3>
+						<ol class="list-decimal pl-6 space-y-3 text-[#555555] dark:text-[#b0b0b0]">
+							<li>{t.about.cpfAlgorithm.step1Item1}</li>
+							<li>{t.about.cpfAlgorithm.step1Item2}</li>
+							<li>{t.about.cpfAlgorithm.step1Item3}</li>
+							<li>{t.about.cpfAlgorithm.step1Item4}</li>
+						</ol>
+					</div>
+
+					<!-- Step 2 -->
+					<div class="bg-[#f5f5f5] dark:bg-[#1a213e] rounded-lg p-6 border-l-4 border-[#1a56a8]">
+						<h3 class="text-xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-3 flex items-center gap-2">
+							<span class="flex items-center justify-center w-8 h-8 rounded-full bg-[#1a56a8] dark:bg-[#134080] text-white text-sm font-bold">2</span>
+							{t.about.cpfAlgorithm.step2Title}
+						</h3>
+						<ol class="list-decimal pl-6 space-y-3 text-[#555555] dark:text-[#b0b0b0]">
+							<li>{t.about.cpfAlgorithm.step2Item1}</li>
+							<li>{t.about.cpfAlgorithm.step2Item2}</li>
+							<li>{t.about.cpfAlgorithm.step2Item3}</li>
+						</ol>
+					</div>
+
+					<!-- Code Examples -->
+					<div>
+						<h3 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-4 flex items-center gap-2">
+							<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+							</svg>
+							{t.about.cpfAlgorithm.codeExamples}
+						</h3>
+
+						<!-- JavaScript Example -->
+						<div class="bg-[#1a1a2e] dark:bg-[#0a0a1a] rounded-lg p-5 overflow-x-auto my-4">
+							<div class="flex items-center justify-between mb-3 pb-3 border-b border-[#2a2a4a]">
+								<h4 class="text-lg font-semibold text-[#e0e0e0] flex items-center gap-2">
+									<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#f0db4f]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+									</svg>
+									{t.about.cpfAlgorithm.jsTitle}
+								</h4>
+							</div>
+							<pre is:raw><code class="language-javascript">// Função para calcular o primeiro dígito verificador
+function calcularPrimeiroDigito(cpfSemDigitos) {
+  let soma = 0;
+  for (let i = 0; i < 9; i++) {
+    soma += parseInt(cpfSemDigitos[i]) * (10 - i);
+  }
+  const resto = soma % 11;
+  return resto < 2 ? 0 : 11 - resto;
+}
+
+// Função para calcular o segundo dígito verificador
+function calcularSegundoDigito(cpfComPrimeiroDigito) {
+  let soma = 0;
+  for (let i = 0; i < 10; i++) {
+    soma += parseInt(cpfComPrimeiroDigito[i]) * (11 - i);
+  }
+  const resto = soma % 11;
+  return resto < 2 ? 0 : 11 - resto;
+}</code></pre>
+						</div>
+
+						<!-- Python Example -->
+						<div class="bg-[#1a1a2e] dark:bg-[#0a0a1a] rounded-lg p-5 overflow-x-auto my-4">
+							<div class="flex items-center justify-between mb-3 pb-3 border-b border-[#2a2a4a]">
+								<h4 class="text-lg font-semibold text-[#e0e0e0] flex items-center gap-2">
+									<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#3572A5]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h14" />
+									</svg>
+									{t.about.cpfAlgorithm.pythonTitle}
+								</h4>
+							</div>
+							<pre is:raw><code class="language-python">def calcular_primeiro_digito(cpf_sem_digitos):
+    soma = sum(int(cpf_sem_digitos[i]) * (10 - i) for i in range(9))
+    resto = soma % 11
+    return 0 if resto < 2 else 11 - resto
+
+def calcular_segundo_digito(cpf_com_primeiro_digito):
+    soma = sum(int(cpf_com_primeiro_digito[i]) * (11 - i) for i in range(10))
+    resto = soma % 11
+    return 0 if resto < 2 else 11 - resto
+
+# Exemplo de uso
+cpf_base = "123456789"
+primeiro = calcular_primeiro_digito(cpf_base)
+segundo = calcular_segundo_digito(cpf_base + str(primeiro))
+print(f"CPF completo: {cpf_base}{primeiro}{segundo}")  # 12345678909</code></pre>
+						</div>
+
+						<!-- PHP Example -->
+						<div class="bg-[#1a1a2e] dark:bg-[#0a0a1a] rounded-lg p-5 overflow-x-auto my-4">
+							<div class="flex items-center justify-between mb-3 pb-3 border-b border-[#2a2a4a]">
+								<h4 class="text-lg font-semibold text-[#e0e0e0] flex items-center gap-2">
+									<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#777bb4]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+									</svg>
+									{t.about.cpfAlgorithm.phpTitle}
+								</h4>
+							</div>
+							<pre is:raw><code class="language-php">&lt;?php
+function calcularPrimeiroDigito($cpfSemDigitos) {
+    $soma = 0;
+    for ($i = 0; $i < 9; $i++) {
+        $soma += intval($cpfSemDigitos[$i]) * (10 - $i);
+    }
+    $resto = $soma % 11;
+    return $resto < 2 ? 0 : 11 - $resto;
+}
+
+function calcularSegundoDigito($cpfComPrimeiroDigito) {
+    $soma = 0;
+    for ($i = 0; $i < 10; $i++) {
+        $soma += intval($cpfComPrimeiroDigito[$i]) * (11 - $i);
+    }
+    $resto = $soma % 11;
+    return $resto < 2 ? 0 : 11 - $resto;
+}
+
+// Exemplo de uso
+$cpfBase = "123456789";
+$primeiro = calcularPrimeiroDigito($cpfBase);
+$segundo = calcularSegundoDigito($cpfBase . $primeiro);
+echo "CPF completo: {$cpfBase}{$primeiro}{$segundo}"; // 12345678909</code></pre>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- CPF UF Codes Section -->
+		<section id="cpf-codigos-uf" class="mb-12 scroll-mt-24">
+			<h2 class="text-2xl md:text-3xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 flex items-center gap-2">
+				<svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 2H5a2 2 0 00-2 2v16a2 2 0 002 2h14a2 2 0 002-2V7l-4-5z" />
+				</svg>
+				{t.about.cpfUfCodes.title}
+			</h2>
+
+			<div class="bg-white dark:bg-[#16213e] rounded-xl border border-[#e0e0e0] dark:border-[#303050] overflow-hidden shadow-lg">
+				<div class="bg-[#1a56a8] dark:bg-[#134080] px-6 py-4 border-b border-[#e0e0e0] dark:border-[#303050]">
+					<h3 class="text-xl font-bold text-white">{t.about.cpfUfCodes.title}</h3>
+					<p class="text-[#d0d0e0] text-sm mt-1">{t.about.cpfUfCodes.subtitle}</p>
+				</div>
+
+				<div class="p-6">
+					<div class="overflow-x-auto">
+						<table class="w-full">
+							<thead class="bg-[#f5f5f5] dark:bg-[#2a2a4a]">
+								<tr>
+									<th class="px-4 py-3 text-left font-semibold text-[#333333] dark:text-[#e0e0e0]">{t.about.cpfUfCodes.tableHeaders[0]}</th>
+									<th class="px-4 py-3 text-left font-semibold text-[#333333] dark:text-[#e0e0e0]">{t.about.cpfUfCodes.tableHeaders[1]}</th>
+									<th class="px-4 py-3 text-left font-semibold text-[#333333] dark:text-[#e0e0e0]">{t.about.cpfUfCodes.tableHeaders[2]}</th>
+								</tr>
+							</thead>
+							<tbody class="divide-y divide-[#e0e0e0] dark:divide-[#303050]">
+								{
+									t.about.cpfUfCodes.states.map((state) => (
+										<tr class="hover:bg-[#f5f5f5] dark:hover:bg-[#1a213e] transition-colors">
+											<td class="px-4 py-3 text-[#555555] dark:text-[#b0b0b0] font-medium">{state.state}</td>
+											<td class="px-4 py-3 text-[#555555] dark:text-[#b0b0b0] font-mono bg-[#f9f9f9] dark:bg-[#2a2a4a] rounded px-2">{state.abbr}</td>
+											<td class="px-4 py-3 text-[#555555] dark:text-[#b0b0b0] font-mono bg-[#f9f9f9] dark:bg-[#2a2a4a] rounded px-2">{state.digit}</td>
+										</tr>
+									))
+								}
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- CNPJ Algorithm Section -->
+		<section id="cnpj-algoritmo" class="mb-12 scroll-mt-24">
+			<h2 class="text-2xl md:text-3xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 flex items-center gap-2">
+				<svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+				</svg>
+				{t.about.cnpjAlgorithm.title}
+			</h2>
+
+			<div class="bg-white dark:bg-[#16213e] rounded-xl border border-[#e0e0e0] dark:border-[#303050] overflow-hidden shadow-lg">
+				<div class="bg-[#1a56a8] dark:bg-[#134080] px-6 py-4 border-b border-[#e0e0e0] dark:border-[#303050]">
+					<h3 class="text-xl font-bold text-white">{t.about.cnpjAlgorithm.title}</h3>
+					<p class="text-[#d0d0e0] text-sm mt-1">{t.about.cnpjAlgorithm.intro}</p>
+				</div>
+
+				<div class="p-6 space-y-6">
+					<!-- Step 1 -->
+					<div class="bg-[#f5f5f5] dark:bg-[#1a213e] rounded-lg p-6 border-l-4 border-[#1a56a8]">
+						<h3 class="text-xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-3 flex items-center gap-2">
+							<span class="flex items-center justify-center w-8 h-8 rounded-full bg-[#1a56a8] dark:bg-[#134080] text-white text-sm">1</span>
+							{t.about.cnpjAlgorithm.step1Title}
+						</h3>
+						<ol class="list-decimal pl-6 space-y-3 text-[#555555] dark:text-[#b0b0b0]">
+							<li>{t.about.cnpjAlgorithm.step1Item1}</li>
+							<li>{t.about.cnpjAlgorithm.step1Item2}</li>
+							<li>{t.about.cnpjAlgorithm.step1Item3}</li>
+							<li>{t.about.cnpjAlgorithm.step1Item4}</li>
+						</ol>
+					</div>
+
+					<!-- Step 2 -->
+					<div class="bg-[#f5f5f5] dark:bg-[#1a213e] rounded-lg p-6 border-l-4 border-[#1a56a8]">
+						<h3 class="text-xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-3 flex items-center gap-2">
+							<span class="flex items-center justify-center w-8 h-8 rounded-full bg-[#1a56a8] dark:bg-[#134080] text-white text-sm">2</span>
+							{t.about.cnpjAlgorithm.step2Title}
+						</h3>
+						<ol class="list-decimal pl-6 space-y-3 text-[#555555] dark:text-[#b0b0b0]">
+							<li>{t.about.cnpjAlgorithm.step2Item1}</li>
+							<li>{t.about.cnpjAlgorithm.step2Item2}</li>
+						</ol>
+					</div>
+
+					<!-- Code Examples -->
+					<div>
+						<h3 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-4 flex items-center gap-2">
+							<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+							</svg>
+							{t.about.cnpjAlgorithm.codeExamples}
+						</h3>
+
+						<!-- JavaScript Example -->
+						<div class="bg-[#1a1a2e] dark:bg-[#0a0a1a] rounded-lg p-5 overflow-x-auto my-4">
+							<div class="flex items-center justify-between mb-3 pb-3 border-b border-[#2a2a4a]">
+								<h4 class="text-lg font-semibold text-[#e0e0e0] flex items-center gap-2">
+									<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#f0db4f]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+									</svg>
+									{t.about.cnpjAlgorithm.jsTitle}
+								</h4>
+							</div>
+							<pre is:raw><code class="language-javascript">// Função para calcular o primeiro dígito verificador do CNPJ
+function calcularPrimeiroDigitoCNPJ(cnpjSemDigitos) {
+  const pesos = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
+  let soma = 0;
+  for (let i = 0; i < 12; i++) {
+    soma += parseInt(cnpjSemDigitos[i]) * pesos[i];
+  }
+  const resto = soma % 11;
+  return resto < 2 ? 0 : 11 - resto;
+}
+
+// Função para calcular o segundo dígito verificador do CNPJ
+function calcularSegundoDigitoCNPJ(cnpjComPrimeiroDigito) {
+  const pesos = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
+  let soma = 0;
+  for (let i = 0; i < 13; i++) {
+    soma += parseInt(cnpjComPrimeiroDigito[i]) * pesos[i];
+  }
+  const resto = soma % 11;
+  return resto < 2 ? 0 : 11 - resto;
+}
+
+// Exemplo de uso
+const cnpjBase = "123456780001";
+const primeiro = calcularPrimeiroDigitoCNPJ(cnpjBase);
+const segundo = calcularSegundoDigitoCNPJ(cnpjBase + String(primeiro));
+console.log(`CNPJ completo: ${cnpjBase}${primeiro}${segundo}`); // 12345678000100</code></pre>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Ad Container - Billboard (Before Footer) -->
+		<div class="mb-8">
+			<AdContainer size="billboard" locale="pt" />
+		</div>
+	</div>
+
+	<!-- Service Worker Registration -->
+	<script>
+		if ('serviceWorker' in navigator) {
+			window.addEventListener('load', () => {
+				navigator.serviceWorker.register('/service-worker.js')
+					.then(registration => console.log('SW registered:', registration))
+					.catch(error => console.log('SW registration failed:', error));
+			});
+		}
+	</script>
+</Layout>
+
+<style>
+	section {
+		animation: fadeIn 0.5s ease-out;
+	}
+
+	@keyframes fadeIn {
+		from {
+			opacity: 0;
+			transform: translateY(10px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	table {
+		border-collapse: collapse;
+	}
+</style>

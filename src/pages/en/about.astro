@@ -1,0 +1,368 @@
+---
+// About Page - English
+import Layout from '../../layouts/Layout.astro';
+import { getTranslation } from '../../i18n/index.ts';
+
+const t = getTranslation('en');
+
+const title = t.about.title;
+const description = t.about.description;
+
+// Structured data for the about page
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How CPF and CNPJ Algorithms Work in Brazil",
+  "description": "Understand in detail how CPF (Module 11) and CNPJ validation algorithms work, UF codes by state, difference between Head Office and Branch, and code examples in JavaScript, Python and PHP.",
+  "image": "https://freegeradordecpf.com/og-image.png",
+  "author": {
+    "@type": "Organization",
+    "name": "GeradorCPF.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "GeradorCPF.com",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://freegeradordecpf.com/favicon.svg"
+    }
+  },
+  "datePublished": "2024-01-01",
+  "dateModified": "2024-12-07",
+  "inLanguage": "en-US",
+  "articleSection": "Technology/Education",
+  "keywords": "cpf algorithm, module 11, cpf validation, cnpj algorithm, head office branch, uf code cpf, javascript cpf, python cpf, php cpf"
+};
+---
+
+<Layout
+  locale="en"
+  title={title}
+  description={description}
+  structuredData={structuredData}
+  ogImage="/og-image.png"
+  canonicalUrl="https://freegeradordecpf.com/en/about"
+>
+	<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+		<!-- Header -->
+		<header class="text-center mb-12">
+			<h1 class="text-4xl font-bold text-[#1a56a8] dark:text-[#1a56a8] mb-4">
+				{t.about.heroTitle}
+			</h1>
+			<p class="text-lg text-[#555555] dark:text-[#b0b0b0]">
+				{t.about.heroSubtitle}
+			</p>
+		</header>
+
+		<!-- Table of Contents -->
+		<nav class="bg-white dark:bg-[#16213e] rounded-xl border border-[#e0e0e0] dark:border-[#303050] p-6 mb-8">
+			<h2 class="font-bold text-[#333333] dark:text-[#e0e0e0] mb-4">{t.about.toc.title}</h2>
+			<ul class="space-y-3">
+				<li>
+					<a href="#cpf-algoritmo" class="text-[#1a56a8] dark:text-[#1a56a8] hover:underline font-medium">
+						{t.about.toc.cpfAlgorithm}
+					</a>
+				</li>
+				<li>
+					<a href="#cpf-exemplo" class="text-[#1a56a8] dark:text-[#1a56a8] hover:underline">
+						{t.about.toc.cpfExample}
+					</a>
+				</li>
+				<li>
+					<a href="#cpf-codigos-uf" class="text-[#1a56a8] dark:text-[#1a56a8] hover:underline">
+						{t.about.toc.cpfUfCodes}
+					</a>
+				</li>
+				<li>
+					<a href="#cnpj-algoritmo" class="text-[#1a56a8] dark:text-[#1a56a8] hover:underline font-medium">
+						{t.about.toc.cnpjAlgorithm}
+					</a>
+				</li>
+				<li>
+					<a href="#matriz-filial" class="text-[#1a56a8] dark:text-[#1a56a8] hover:underline font-medium">
+						{t.about.toc.matrizFilial}
+					</a>
+				</li>
+			</ul>
+		</nav>
+
+		<!-- CPF Algorithm Section -->
+		<article id="cpf-algoritmo" class="mb-12">
+			<h2 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 border-b border-[#e0e0e0] dark:border-[#303050] pb-4">
+				{t.about.cpfAlgorithm.title}
+			</h2>
+
+			<div class="prose dark:prose-invert max-w-none text-[#555555] dark:text-[#b0b0b0]">
+				<p set:html={t.about.cpfAlgorithm.intro} />
+
+				<div class="bg-white dark:bg-[#16213e] rounded-lg border border-[#e0e0e0] dark:border-[#303050] p-6 mt-6">
+					<h3 class="text-xl font-bold text-[#1a56a8] dark:text-[#1a56a8] mb-4">{t.about.cpfAlgorithm.step1Title}</h3>
+					<ol class="list-decimal pl-6 space-y-4">
+						<li>{t.about.cpfAlgorithm.step1Item1}</li>
+						<li>{t.about.cpfAlgorithm.step1Item2}</li>
+						<li>{t.about.cpfAlgorithm.step1Item3}</li>
+						<li>{t.about.cpfAlgorithm.step1Item4}</li>
+					</ol>
+				</div>
+
+				<div class="bg-white dark:bg-[#16213e] rounded-lg border border-[#e0e0e0] dark:border-[#303050] p-6 mt-6">
+					<h3 class="text-xl font-bold text-[#1a56a8] dark:text-[#1a56a8] mb-4">{t.about.cpfAlgorithm.step2Title}</h3>
+					<ol class="list-decimal pl-6 space-y-4">
+						<li>{t.about.cpfAlgorithm.step2Item1}</li>
+						<li>{t.about.cpfAlgorithm.step2Item2}</li>
+						<li>{t.about.cpfAlgorithm.step2Item3}</li>
+					</ol>
+				</div>
+
+				<h3 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mt-8 mb-4">{t.about.cpfAlgorithm.codeExamples}</h3>
+
+				<h4 class="text-xl font-semibold text-[#1a56a8] dark:text-[#1a56a8] mt-6 mb-3">{t.about.cpfAlgorithm.jsTitle}</h4>
+
+				<div class="bg-[#1a1a2e] dark:bg-[#0a0a1a] rounded-lg p-4 overflow-x-auto">
+					<pre is:raw class="font-mono text-sm text-[#e0e0e0]"><code>// Function to calculate the first check digit
+function calculateFirstDigit(cpfWithoutDigits) {
+  let sum = 0;
+  for (let i = 0; i < 9; i++) {
+    sum += parseInt(cpfWithoutDigits[i]) * (10 - i);
+  }
+  const remainder = sum % 11;
+  return remainder < 2 ? 0 : 11 - remainder;
+}
+
+// Function to calculate the second check digit
+function calculateSecondDigit(cpfWithFirstDigit) {
+  let sum = 0;
+  for (let i = 0; i < 10; i++) {
+    sum += parseInt(cpfWithFirstDigit[i]) * (11 - i);
+  }
+  const remainder = sum % 11;
+  return remainder < 2 ? 0 : 11 - remainder;
+}</code></pre>
+				</div>
+
+				<h4>{t.about.cpfAlgorithm.pythonTitle}</h4>
+
+				<div class="bg-[#1a1a2e] dark:bg-[#0a0a1a] rounded-lg p-4 overflow-x-auto">
+					<pre is:raw class="font-mono text-sm text-[#e0e0e0]"><code>def calculate_first_digit(cpf_without_digits):
+    total = sum(int(cpf_without_digits[i]) * (10 - i) for i in range(9))
+    remainder = total % 11
+    return 0 if remainder < 2 else 11 - remainder
+
+def calculate_second_digit(cpf_with_first_digit):
+    total = sum(int(cpf_with_first_digit[i]) * (11 - i) for i in range(10))
+    remainder = total % 11
+    return 0 if remainder < 2 else 11 - remainder
+
+# Example usage
+cpf_base = "123456789"
+first = calculate_first_digit(cpf_base)
+second = calculate_second_digit(cpf_base + str(first))
+print(f"Complete CPF: {cpf_base}{first}{second}")  # 12345678909</code></pre>
+				</div>
+
+				<h4>{t.about.cpfAlgorithm.phpTitle}</h4>
+
+				<div class="bg-[#1a1a2e] dark:bg-[#0a0a1a] rounded-lg p-4 overflow-x-auto">
+					<pre is:raw class="font-mono text-sm text-[#e0e0e0]"><code><?php
+function calculateFirstDigit($cpfWithoutDigits) {
+    $sum = 0;
+    for ($i = 0; $i < 9; $i++) {
+        $sum += intval($cpfWithoutDigits[$i]) * (10 - $i);
+    }
+    $remainder = $sum % 11;
+    return $remainder < 2 ? 0 : 11 - $remainder;
+}
+
+function calculateSecondDigit($cpfWithFirstDigit) {
+    $sum = 0;
+    for ($i = 0; $i < 10; $i++) {
+        $sum += intval($cpfWithFirstDigit[$i]) * (11 - $i);
+    }
+    $remainder = $sum % 11;
+    return $remainder < 2 ? 0 : 11 - $remainder;
+}
+
+// Example usage
+$cpfBase = "123456789";
+$first = calculateFirstDigit($cpfBase);
+$second = calculateSecondDigit($cpfBase . $first);
+echo "Complete CPF: {$cpfBase}{$first}{$second}"; // 12345678909
+?></code></pre>
+				</div>
+			</div>
+		</article>
+
+		<!-- CPF UF Codes Section -->
+		<article id="cpf-codigos-uf" class="mb-12">
+			<h2 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 border-b border-[#e0e0e0] dark:border-[#303050] pb-4">
+				{t.about.cpfUfCodes.title}
+			</h2>
+
+			<div class="overflow-x-auto">
+				<table class="w-full bg-white dark:bg-[#16213e] rounded-lg border border-[#e0e0e0] dark:border-[#303050]">
+					<thead>
+						<tr class="bg-[#f5f5f5] dark:bg-[#2a2a4a]">
+							<th class="px-4 py-3 text-left font-semibold text-[#333333] dark:text-[#e0e0e0]">{t.about.cpfUfCodes.tableHeaders[0]}</th>
+							<th class="px-4 py-3 text-left font-semibold text-[#333333] dark:text-[#e0e0e0]">{t.about.cpfUfCodes.tableHeaders[1]}</th>
+							<th class="px-4 py-3 text-left font-semibold text-[#333333] dark:text-[#e0e0e0]">{t.about.cpfUfCodes.tableHeaders[2]}</th>
+						</tr>
+					</thead>
+					<tbody class="divide-y divide-[#e0e0e0] dark:divide-[#303050]">
+						{t.about.cpfUfCodes.states.map(state => `
+						<tr class="hover:bg-[#f5f5f5] dark:hover:bg-[#1a213e]">
+							<td class="px-4 py-3 text-[#555555] dark:text-[#b0b0b0]">{state.state}</td>
+							<td class="px-4 py-3 text-[#555555] dark:text-[#b0b0b0]">{state.abbr}</td>
+							<td class="px-4 py-3 text-[#555555] dark:text-[#b0b0b0] font-mono">{state.digit}</td>
+						</tr>
+						`).join('')}
+					</tbody>
+				</table>
+			</div>
+		</article>
+
+		<!-- CNPJ Algorithm Section -->
+		<article id="cnpj-algoritmo" class="mb-12">
+			<h2 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 border-b border-[#e0e0e0] dark:border-[#303050] pb-4">
+				{t.about.cnpjAlgorithm.title}
+			</h2>
+
+			<div class="prose dark:prose-invert max-w-none text-[#555555] dark:text-[#b0b0b0]">
+				<p set:html={t.about.cnpjAlgorithm.intro} />
+
+				<div class="bg-white dark:bg-[#16213e] rounded-lg border border-[#e0e0e0] dark:border-[#303050] p-6 mt-6">
+					<h3 class="text-xl font-bold text-[#1a56a8] dark:text-[#1a56a8] mb-4">{t.about.cnpjAlgorithm.step1Title}</h3>
+					<ol class="list-decimal pl-6 space-y-4">
+						<li>{t.about.cnpjAlgorithm.step1Item1}</li>
+						<li>{t.about.cnpjAlgorithm.step1Item2}</li>
+						<li>{t.about.cnpjAlgorithm.step1Item3}</li>
+						<li>{t.about.cnpjAlgorithm.step1Item4}</li>
+					</ol>
+				</div>
+
+				<div class="bg-white dark:bg-[#16213e] rounded-lg border border-[#e0e0e0] dark:border-[#303050] p-6 mt-6">
+					<h3 class="text-xl font-bold text-[#1a56a8] dark:text-[#1a56a8] mb-4">{t.about.cnpjAlgorithm.step2Title}</h3>
+					<ol class="list-decimal pl-6 space-y-4">
+						<li>{t.about.cnpjAlgorithm.step2Item1}</li>
+						<li>{t.about.cnpjAlgorithm.step2Item2}</li>
+					</ol>
+				</div>
+
+				<h3 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mt-8 mb-4">{t.about.cnpjAlgorithm.codeExamples}</h3>
+
+				<h4 class="text-xl font-semibold text-[#1a56a8] dark:text-[#1a56a8] mt-6 mb-3">{t.about.cnpjAlgorithm.jsTitle}</h4>
+
+				<div class="bg-[#1a1a2e] dark:bg-[#0a0a1a] rounded-lg p-4 overflow-x-auto">
+					<pre is:raw class="font-mono text-sm text-[#e0e0e0]"><code>// Function to calculate the first check digit of CNPJ
+function calculateFirstDigitCNPJ(cnpjWithoutDigits) {
+  const weights = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
+  let sum = 0;
+  for (let i = 0; i < 12; i++) {
+    sum += parseInt(cnpjWithoutDigits[i]) * weights[i];
+  }
+  const remainder = sum % 11;
+  return remainder < 2 ? 0 : 11 - remainder;
+}
+
+// Function to calculate the second check digit of CNPJ
+function calculateSecondDigitCNPJ(cnpjWithFirstDigit) {
+  const weights = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
+  let sum = 0;
+  for (let i = 0; i < 13; i++) {
+    sum += parseInt(cnpjWithFirstDigit[i]) * weights[i];
+  }
+  const remainder = sum % 11;
+  return remainder < 2 ? 0 : 11 - remainder;
+}
+
+// Example usage
+const cnpjBase = "123456780001";
+const first = calculateFirstDigitCNPJ(cnpjBase);
+const second = calculateSecondDigitCNPJ(cnpjBase + String(first));
+console.log(`Complete CNPJ: ${cnpjBase}${first}${second}`); // 12345678000100</code></pre>
+				</div>
+			</div>
+		</article>
+
+		<!-- Matriz vs Filial Section -->
+		<article id="matriz-filial" class="mb-12">
+			<h2 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 border-b border-[#e0e0e0] dark:border-[#303050] pb-4">
+				{t.about.matrizFilial.title}
+			</h2>
+
+			<div class="prose dark:prose-invert max-w-none text-[#555555] dark:text-[#b0b0b0]">
+				<p set:html={t.about.matrizFilial.intro} />
+
+				<h3>{t.about.matrizFilial.matrizTitle}</h3>
+				<p class="mt-4" set:html={t.about.matrizFilial.matrizDesc} />
+
+				<h3>{t.about.matrizFilial.filialTitle}</h3>
+				<p class="mt-4" set:html={t.about.matrizFilial.filialDesc} />
+
+				<h3>{t.about.matrizFilial.diffTitle}</h3>
+				<div class="mt-4 bg-[#f5f5f5] dark:bg-[#2a2a4a] rounded-lg p-4">
+					<table class="w-full">
+						<tr class="border-b border-[#e0e0e0] dark:border-[#303050]">
+							<th class="text-left py-2 pl-2 font-semibold">{t.about.matrizFilial.tableHeaders[0]}</th>
+							<th class="text-left py-2 font-semibold">{t.about.matrizFilial.tableHeaders[1]}</th>
+							<th class="text-left py-2 font-semibold">{t.about.matrizFilial.tableHeaders[2]}</th>
+						</tr>
+						{t.about.matrizFilial.rows.map(row => `
+						<tr>
+							<td class="py-3 pl-2 text-[#555555] dark:text-[#b0b0b0]">{row.feature}</td>
+							<td class="py-3 text-[#555555] dark:text-[#b0b0b0] font-mono">{row.matriz}</td>
+							<td class="py-3 text-[#555555] dark:text-[#b0b0b0] font-mono">{row.filial}</td>
+						</tr>
+						`).join('')}
+					</table>
+				</div>
+
+				<h3>{t.about.matrizFilial.exampleTitle}</h3>
+				<p class="mt-4" set:html={t.about.matrizFilial.exampleDesc} />
+				<ul class="list-disc pl-6 mt-2 space-y-1">
+					{t.about.matrizFilial.exampleItems.map(item => `<li>${item}</li>`).join('')}
+				</ul>
+				<p class="mt-2" set:html={t.about.matrizFilial.exampleNote} />
+			</div>
+		</article>
+
+		<!-- FAQ Section -->
+		<article id="faq" class="mb-12">
+			<h2 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 border-b border-[#e0e0e0] dark:border-[#303050] pb-4">
+				{t.about.faq.title}
+			</h2>
+
+			<div class="space-y-6">
+				{t.about.faq.q1 && `
+				<div class="bg-white dark:bg-[#16213e] rounded-lg border border-[#e0e0e0] dark:border-[#303050] p-6">
+					<h3 class="text-lg font-semibold text-[#333333] dark:text-[#e0e0e0] mb-3">{t.about.faq.q1}</h3>
+					<p class="text-[#555555] dark:text-[#b0b0b0]">{t.about.faq.a1}</p>
+				</div>
+				`}
+				{t.about.faq.q2 && `
+				<div class="bg-white dark:bg-[#16213e] rounded-lg border border-[#e0e0e0] dark:border-[#303050] p-6">
+					<h3 class="text-lg font-semibold text-[#333333] dark:text-[#e0e0e0] mb-3">{t.about.faq.q2}</h3>
+					<p class="text-[#555555] dark:text-[#b0b0b0]">{t.about.faq.a2}</p>
+				</div>
+				`}
+				{t.about.faq.q3 && `
+				<div class="bg-white dark:bg-[#16213e] rounded-lg border border-[#e0e0e0] dark:border-[#303050] p-6">
+					<h3 class="text-lg font-semibold text-[#333333] dark:text-[#e0e0e0] mb-3">{t.about.faq.q3}</h3>
+					<p class="text-[#555555] dark:text-[#b0b0b0]">{t.about.faq.a3}</p>
+				</div>
+				`}
+				{t.about.faq.q4 && `
+				<div class="bg-white dark:bg-[#16213e] rounded-lg border border-[#e0e0e0] dark:border-[#303050] p-6">
+					<h3 class="text-lg font-semibold text-[#333333] dark:text-[#e0e0e0] mb-3">{t.about.faq.q4}</h3>
+					<p class="text-[#555555] dark:text-[#b0b0b0]">{t.about.faq.a4}</p>
+				</div>
+				`}
+				{t.about.faq.q5 && `
+				<div class="bg-white dark:bg-[#16213e] rounded-lg border border-[#e0e0e0] dark:border-[#303050] p-6">
+					<h3 class="text-lg font-semibold text-[#333333] dark:text-[#e0e0e0] mb-3">{t.about.faq.q5}</h3>
+					<p class="text-[#555555] dark:text-[#b0b0b0]">{t.about.faq.a5}</p>
+				</div>
+				`}
+			</div>
+		</article>
+	</div>
+</Layout>

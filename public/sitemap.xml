@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://freegeradordecpf.com/pt/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://freegeradordecpf.com/pt/" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://freegeradordecpf.com/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://freegeradordecpf.com/pt/" />
+  </url>
+  <url>
+    <loc>https://freegeradordecpf.com/pt/about/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://freegeradordecpf.com/pt/about/" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://freegeradordecpf.com/en/about/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://freegeradordecpf.com/pt/about/" />
+  </url>
+  <url>
+    <loc>https://freegeradordecpf.com/pt/algorithm/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://freegeradordecpf.com/pt/algorithm/" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://freegeradordecpf.com/en/algorithm/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://freegeradordecpf.com/pt/algorithm/" />
+  </url>
+  <url>
+    <loc>https://freegeradordecpf.com/pt/faq/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://freegeradordecpf.com/pt/faq/" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://freegeradordecpf.com/en/faq/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://freegeradordecpf.com/pt/faq/" />
+  </url>
+  <url>
+    <loc>https://freegeradordecpf.com/pt/matriz-filial/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://freegeradordecpf.com/pt/matriz-filial/" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://freegeradordecpf.com/en/matriz-filial/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://freegeradordecpf.com/pt/matriz-filial/" />
+  </url>
+  <url>
+    <loc>https://freegeradordecpf.com/en/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://freegeradordecpf.com/pt/" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://freegeradordecpf.com/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://freegeradordecpf.com/pt/" />
+  </url>
+  <url>
+    <loc>https://freegeradordecpf.com/en/about/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://freegeradordecpf.com/pt/about/" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://freegeradordecpf.com/en/about/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://freegeradordecpf.com/pt/about/" />
+  </url>
+  <url>
+    <loc>https://freegeradordecpf.com/en/algorithm/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://freegeradordecpf.com/pt/algorithm/" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://freegeradordecpf.com/en/algorithm/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://freegeradordecpf.com/pt/algorithm/" />
+  </url>
+  <url>
+    <loc>https://freegeradordecpf.com/en/faq/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://freegeradordecpf.com/pt/faq/" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://freegeradordecpf.com/en/faq/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://freegeradordecpf.com/pt/faq/" />
+  </url>
+  <url>
+    <loc>https://freegeradordecpf.com/en/matriz-filial/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://freegeradordecpf.com/pt/matriz-filial/" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://freegeradordecpf.com/en/matriz-filial/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://freegeradordecpf.com/pt/matriz-filial/" />
+  </url>
+</urlset>

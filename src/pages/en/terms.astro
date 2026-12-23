@@ -1,0 +1,242 @@
+---
+// Terms of Use Page - English
+import Layout from '../../layouts/Layout.astro';
+import { getTranslation } from '../../i18n/index.ts';
+import AdContainer from '../../components/AdContainer.astro';
+import Disclaimer from '../../components/Disclaimer.astro';
+import '../../styles/globals.css';
+
+const t = getTranslation('en');
+const locale = 'en';
+
+const title = t.terms.title;
+const description = t.terms.description;
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Terms of Use - GeradorCPF.com",
+  "description": "Terms of use of GeradorCPF.com. Rules for using the CPF/CNPJ generator and validator.",
+  "url": "https://freegeradordecpf.com/en/terms",
+  "inLanguage": "en-US",
+  "publisher": {
+    "@type": "Organization",
+    "name": "GeradorCPF.com"
+  }
+};
+---
+
+<Layout
+  locale={locale}
+  title={title}
+  description={description}
+  structuredData={structuredData}
+  ogImage="/og-image.png"
+  canonicalUrl="https://freegeradordecpf.com/en/terms"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Ad Container - Leaderboard (Top) -->
+    <div class="mb-8">
+      <AdContainer size="leaderboard" locale={locale} />
+    </div>
+
+    <!-- Hero Section -->
+    <section class="text-center mb-12">
+      <h1 class="text-4xl md:text-5xl font-bold text-[#1a56a8] dark:text-[#1a56a8] mb-4">
+        {t.terms.heroTitle}
+      </h1>
+      <p class="text-lg text-[#555555] dark:text-[#b0b0b0] max-w-2xl mx-auto">
+        {t.terms.heroSubtitle}
+      </p>
+      <p class="text-sm text-[#888888] dark:text-[#606060] mt-4">
+        {t.terms.lastUpdated}
+      </p>
+    </section>
+
+    <!-- Terms Content -->
+    <div class="space-y-8">
+      <!-- Acceptance -->
+      <section>
+        <h2 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+          {t.terms.sections.acceptance.title}
+        </h2>
+        <div class="bg-white dark:bg-[#16213e] rounded-xl border border-[#e0e0e0] dark:border-[#303050] p-6 md:p-8">
+          <p set:html={t.terms.sections.acceptance.content} />
+        </div>
+      </section>
+
+      <!-- Purpose -->
+      <section>
+        <h2 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          {t.terms.sections.purpose.title}
+        </h2>
+        <div class="bg-white dark:bg-[#16213e] rounded-xl border border-[#e0e0e0] dark:border-[#303050] p-6 md:p-8">
+          <p set:html={t.terms.sections.purpose.content} />
+          <ul class="list-disc pl-6 mt-4 space-y-3">
+            {t.terms.sections.purpose.items.map(item => (
+              <li class="text-[#555555] dark:text-[#b0b0b0]" set:html={item} />
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <!-- License -->
+      <section>
+        <h2 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          {t.terms.sections.license.title}
+        </h2>
+        <div class="bg-white dark:bg-[#16213e] rounded-xl border border-[#e0e0e0] dark:border-[#303050] p-6 md:p-8">
+          <p set:html={t.terms.sections.license.content} />
+        </div>
+      </section>
+
+      <!-- Restrictions -->
+      <section>
+        <h2 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#c0392b]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          {t.terms.sections.restrictions.title}
+        </h2>
+        <div class="bg-white dark:bg-[#16213e] rounded-xl border border-[#e0e0e0] dark:border-[#303050] p-6 md:p-8">
+          <p set:html={t.terms.sections.restrictions.content} />
+          <ul class="list-disc pl-6 mt-4 space-y-3">
+            {t.terms.sections.restrictions.items.map(item => (
+              <li class="text-[#555555] dark:text-[#b0b0b0]" set:html={item} />
+            ))}
+          </ul>
+          {t.terms.sections.restrictions.warning && (
+            <div class="mt-4 p-4 bg-[#fff3f3] dark:bg-[#3a1a1a] border border-[#c0392b] dark:border-[#c0392b] rounded-lg">
+              <p class="text-[#c0392b] dark:text-[#c0392b] font-medium" set:html={t.terms.sections.restrictions.warning} />
+            </div>
+          )}
+        </div>
+      </section>
+
+      <!-- Disclaimer -->
+      <section>
+        <h2 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          {t.terms.sections.disclaimer.title}
+        </h2>
+        <div class="bg-white dark:bg-[#16213e] rounded-xl border border-[#e0e0e0] dark:border-[#303050] p-6 md:p-8">
+          <p set:html={t.terms.sections.disclaimer.content} />
+        </div>
+      </section>
+
+      <!-- Liability -->
+      <section>
+        <h2 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          {t.terms.sections.liability.title}
+        </h2>
+        <div class="bg-white dark:bg-[#16213e] rounded-xl border border-[#e0e0e0] dark:border-[#303050] p-6 md:p-8">
+          <p set:html={t.terms.sections.liability.content} />
+        </div>
+      </section>
+
+      <!-- IP -->
+      <section>
+        <h2 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          {t.terms.sections.intellectualProperty.title}
+        </h2>
+        <div class="bg-white dark:bg-[#16213e] rounded-xl border border-[#e0e0e0] dark:border-[#303050] p-6 md:p-8">
+          <p set:html={t.terms.sections.intellectualProperty.content} />
+        </div>
+      </section>
+
+      <!-- Links -->
+      <section>
+        <h2 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+          </svg>
+          {t.terms.sections.links.title}
+        </h2>
+        <div class="bg-white dark:bg-[#16213e] rounded-xl border border-[#e0e0e0] dark:border-[#303050] p-6 md:p-8">
+          <p set:html={t.terms.sections.links.content} />
+        </div>
+      </section>
+
+      <!-- Termination -->
+      <section>
+        <h2 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+          {t.terms.sections.termination.title}
+        </h2>
+        <div class="bg-white dark:bg-[#16213e] rounded-xl border border-[#e0e0e0] dark:border-[#303050] p-6 md:p-8">
+          <p set:html={t.terms.sections.termination.content} />
+        </div>
+      </section>
+
+      <!-- Governing Law -->
+      <section>
+        <h2 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          {t.terms.sections.governingLaw.title}
+        </h2>
+        <div class="bg-white dark:bg-[#16213e] rounded-xl border border-[#e0e0e0] dark:border-[#303050] p-6 md:p-8">
+          <p set:html={t.terms.sections.governingLaw.content} />
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section>
+        <h2 class="text-2xl font-bold text-[#333333] dark:text-[#e0e0e0] mb-6 flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#1a56a8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+          </svg>
+          {t.terms.sections.contact.title}
+        </h2>
+        <div class="bg-white dark:bg-[#16213e] rounded-xl border border-[#e0e0e0] dark:border-[#303050] p-6 md:p-8">
+          <p set:html={t.terms.sections.contact.content} />
+        </div>
+      </section>
+    </div>
+
+    <!-- Disclaimer -->
+    <Disclaimer locale={locale} />
+
+    <!-- Ad Container - Billboard (Before Footer) -->
+    <div class="mb-8 mt-12">
+      <AdContainer size="billboard" locale={locale} />
+    </div>
+  </div>
+
+  <style>
+    section {
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</Layout>

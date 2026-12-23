@@ -1,0 +1,421 @@
+---
+// ValidatorCard Component - CPF/CNPJ Validator with real-time feedback
+// Client-side only component with i18n support
+import { getTranslation } from '../i18n/index.ts';
+import '../styles/globals.css';
+
+const { defaultType = 'cpf', locale = 'pt' } = Astro.props;
+const t = getTranslation(locale);
+---
+
+<div client:load class="bg-white dark:bg-[#16213e] rounded-xl border border-[#e0e0e0] dark:border-[#303050] shadow-lg overflow-hidden" data-locale={locale}>
+	<!-- Header -->
+	<div class="bg-[#1a56a8] dark:bg-[#134080] px-6 py-4">
+		<h2 id="validator-header" class="text-white font-bold text-xl">{t.validator.cpf.label}</h2>
+		<p id="validator-subtitle" class="text-[#d0d0e0] text-sm mt-1">
+			{t.validator.cpf.validateInRealTime}
+		</p>
+	</div>
+
+	<!-- Options -->
+	<div class="p-6 space-y-6">
+		<!-- Type Selector -->
+		<div class="flex gap-4">
+			<button
+				type="button"
+				id="btn-validator-cpf"
+				onclick="toggleValidatorType('cpf')"
+				class="flex-1 py-3 px-4 rounded-lg font-medium bg-[#1a56a8] dark:bg-[#134080] text-white shadow-md transition-all"
+			>
+				{t.validator.cpf.label}
+			</button>
+			<button
+				type="button"
+				id="btn-validator-cnpj"
+				onclick="toggleValidatorType('cnpj')"
+				class="flex-1 py-3 px-4 rounded-lg font-medium bg-[#f5f5f5] dark:bg-[#2a2a4a] text-[#555555] dark:text-[#b0b0b0] hover:bg-[#e0e0e0] dark:hover:bg-[#3a3a5a] transition-all"
+			>
+				{t.validator.cnpj.label}
+			</button>
+		</div>
+
+		<!-- Input Field -->
+		<div>
+			<label class="block text-sm font-medium text-[#555555] dark:text-[#b0b0b0] mb-2">
+				{t.validator.inputLabel}
+			</label>
+			<div class="flex gap-2">
+				<div class="relative flex-1">
+					<input
+						type="text"
+						id="validate-input"
+						placeholder={defaultType === 'cpf' ? '000.000.000-00' : '00.000.000/0001-00'}
+						oninput="handleValidationInput(this.value)"
+						onkeydown="if(event.key === 'Enter') validateCurrentInput()"
+						class="w-full px-4 py-3 rounded-lg border border-[#e0e0e0] dark:border-[#303050] bg-white dark:bg-[#1a213e] text-[#333333] dark:text-[#e0e0e0] placeholder-[#aaaaaa] focus:border-[#1a56a8] dark:focus:border-[#1a56a8] focus:ring-2 focus:ring-[#1a56a8]/20 transition-all font-mono text-lg"
+						autocomplete="off"
+					/>
+					<button
+						type="button"
+						id="clear-validate-btn"
+						onclick="clearValidationInput()"
+						class="absolute right-3 top-1/2 -translate-y-1/2 text-[#888888] dark:text-[#606060] hover:text-[#c0392b] transition-colors hidden"
+					>
+						<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+						</svg>
+					</button>
+				</div>
+				<button
+					type="button"
+					onclick="copyValidationResult()"
+					class="px-4 py-3 rounded-lg bg-[#f5f5f5] dark:bg-[#2a2a4a] border border-[#e0e0e0] dark:border-[#303050] hover:bg-[#e0e0e0] dark:hover:bg-[#3a3a5a] transition-colors text-[#1a56a8] dark:text-[#1a56a8]"
+					title={t.validator.copyBtn}
+				>
+					<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+					</svg>
+				</button>
+			</div>
+			<!-- Reset button - visible after validation -->
+			<button
+				type="button"
+				id="reset-validate-btn"
+				onclick="resetValidation()"
+				class="mt-3 w-full py-2.5 px-4 rounded-lg bg-[#f5f5f5] dark:bg-[#2a2a4a] border border-[#e0e0e0] dark:border-[#303050] text-[#555555] dark:text-[#b0b0b0] hover:bg-[#e0e0e0] dark:hover:bg-[#3a3a5a] font-medium transition-colors hidden"
+			>
+				{t.validator.clearBtn}
+			</button>
+		</div>
+	</div>
+
+	<!-- Validation Result -->
+	<div id="validation-result" class="px-6 py-4 border-t border-[#e0e0e0] dark:border-[#303050] hidden">
+		<div class="flex items-start gap-3">
+			<div id="validation-icon" class="flex-shrink-0 mt-1">
+				<!-- Icon will be set dynamically -->
+			</div>
+			<div>
+				<h3 id="validation-title" class="font-bold text-[#333333] dark:text-[#e0e0e0] mb-1">
+					{t.validator.cpf.label}
+				</h3>
+				<p id="validation-message" class="text-[#555555] dark:text-[#b0b0b0] text-sm">
+					{t.validator.resultPlaceholder}
+				</p>
+				<p id="validation-details" class="text-[#555555] dark:text-[#b0b0b0] text-sm mt-1 hidden"></p>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script is:inline>
+	// Client-side state
+	let currentValidatorType = 'cpf';
+	let lastValidatedValue = '';
+	let validatorCurrentLocale = 'pt';
+
+	// Initialize locale from DOM - called once at startup
+	// Find the validator card component by looking for the specific ID elements
+	const initValidatorLocale = () => {
+		const validatorCard = document.getElementById('validate-input')?.closest('[data-locale]');
+		if (validatorCard) {
+			validatorCurrentLocale = validatorCard.getAttribute('data-locale') || 'pt';
+		}
+	};
+	// Run initLocale immediately to capture the correct locale
+	initValidatorLocale();
+
+	// Get localized strings from window - unique name to avoid conflicts with other components
+	function validatorGetT() {
+		if (window.i18nTranslations) {
+			const directAccess = window.i18nTranslations[validatorCurrentLocale];
+			if (directAccess) {
+				return directAccess;
+			}
+			return window.i18nTranslations.pt;
+		}
+		return window.i18nTranslations?.pt;
+	}
+
+	// Toggle validator type
+	window.toggleValidatorType = (type) => {
+		currentValidatorType = type;
+
+		const t = validatorGetT();
+
+		// Update header title and subtitle
+		const validatorHeader = document.getElementById('validator-header');
+		const validatorSubtitle = document.getElementById('validator-subtitle');
+		if (validatorHeader && t) {
+			validatorHeader.textContent = type === 'cpf' ? t.validator.cpf.label : t.validator.cnpj.label;
+		}
+		if (validatorSubtitle && t) {
+			validatorSubtitle.textContent = type === 'cpf' ? t.validator.cpf.validateInRealTime : t.validator.cnpj.validateInRealTime;
+		}
+
+		// Update result title
+		const validatorTitle = document.getElementById('validation-title');
+		if (validatorTitle && t) {
+			validatorTitle.textContent = type === 'cpf' ? t.validator.cpf.label : t.validator.cnpj.label;
+		}
+
+		const input = document.getElementById('validate-input');
+		if (input && t) {
+			input.placeholder = type === 'cpf' ? t.validator.cpf.placeholder : t.validator.cnpj.placeholder;
+		}
+
+		// Update type selector button styles
+		const btnCpfToggle = document.getElementById('btn-validator-cpf');
+		const btnCnpjToggle = document.getElementById('btn-validator-cnpj');
+		if (btnCpfToggle && btnCnpjToggle) {
+			if (type === 'cpf') {
+				btnCpfToggle.className = 'flex-1 py-3 px-4 rounded-lg font-medium bg-[#1a56a8] dark:bg-[#134080] text-white shadow-md transition-all';
+				btnCnpjToggle.className = 'flex-1 py-3 px-4 rounded-lg font-medium bg-[#f5f5f5] dark:bg-[#2a2a4a] text-[#555555] dark:text-[#b0b0b0] hover:bg-[#e0e0e0] dark:hover:bg-[#3a3a5a] transition-all';
+			} else {
+				btnCpfToggle.className = 'flex-1 py-3 px-4 rounded-lg font-medium bg-[#f5f5f5] dark:bg-[#2a2a4a] text-[#555555] dark:text-[#b0b0b0] hover:bg-[#e0e0e0] dark:hover:bg-[#3a3a5a] transition-all';
+				btnCnpjToggle.className = 'flex-1 py-3 px-4 rounded-lg font-medium bg-[#1a56a8] dark:bg-[#134080] text-white shadow-md transition-all';
+			}
+		}
+	};
+
+	// Handle input for validation
+	window.handleValidationInput = (value) => {
+		lastValidatedValue = value;
+
+		// Show clear button if there's input
+		const clearBtn = document.getElementById('clear-validate-btn');
+		if (clearBtn) {
+			clearBtn.className = value ? 'absolute right-3 top-1/2 -translate-y-1/2 text-[#888888] dark:text-[#606060] hover:text-[#c0392b] transition-colors' : 'hidden';
+		}
+	};
+
+	// Clear validation input (internal - clears input and result)
+	function clearValidationInternal() {
+		const input = document.getElementById('validate-input');
+		if (input) {
+			input.value = '';
+			lastValidatedValue = '';
+		}
+		const result = document.getElementById('validation-result');
+		if (result) result.classList.add('hidden');
+
+		// Hide reset button
+		const resetBtn = document.getElementById('reset-validate-btn');
+		if (resetBtn) resetBtn.classList.add('hidden');
+
+		// Show clear button if there's input
+		const clearBtn = document.getElementById('clear-validate-btn');
+		if (clearBtn && input && input.value) {
+			clearBtn.className = 'absolute right-3 top-1/2 -translate-y-1/2 text-[#888888] dark:text-[#606060] hover:text-[#c0392b] transition-colors';
+		} else if (clearBtn) {
+			clearBtn.classList.add('hidden');
+		}
+	}
+
+	// Clear validation input (called from clear button)
+	window.clearValidationInput = () => {
+		clearValidationInternal();
+	};
+
+	// Reset validation (called from reset button after validation)
+	window.resetValidation = () => {
+		clearValidationInternal();
+	};
+
+	// Validate current input
+	window.validateCurrentInput = () => {
+		if (!lastValidatedValue.trim()) return;
+		validateInput(lastValidatedValue);
+	};
+
+	// Validate function
+	function validateInput(value) {
+		const result = document.getElementById('validation-result');
+		const title = document.getElementById('validation-title');
+		const message = document.getElementById('validation-message');
+		const details = document.getElementById('validation-details');
+
+		if (!result || !title || !message || !details) return;
+
+		const cleaned = value.replace(/\D/g, '');
+		const expectedLength = currentValidatorType === 'cpf' ? 11 : 14;
+		const t = validatorGetT();
+
+		if (cleaned.length !== expectedLength) {
+			result.className = 'bg-[#fef2f2] dark:bg-[#2e1a1a] border-[#c0392b] dark:border-[#5c1e1e] px-6 py-4 border-t border-[#e0e0e0] dark:border-[#303050]';
+			title.textContent = t ? (currentValidatorType === 'cpf' ? t.validator.cpf.invalidTitle : t.validator.cnpj.invalidTitle) : (currentValidatorType === 'cpf' ? 'CPF Inválido' : 'CNPJ Inválido');
+			message.textContent = t?.validator.wrongLength || 'O número não tem o tamanho correto.';
+			details.className = 'hidden';
+			return;
+		}
+
+		const isValid = currentValidatorType === 'cpf' ? validateCPF(cleaned) : validateCNPJ(cleaned);
+
+		if (isValid) {
+			result.className = 'bg-[#f0fdf4] dark:bg-[#0f2e1a] border-[#27ae60] dark:border-[#1e5c39] px-6 py-4 border-t';
+			title.textContent = t ? (currentValidatorType === 'cpf' ? t.validator.cpf.validTitle : t.validator.cnpj.validTitle) : (currentValidatorType === 'cpf' ? 'CPF Válido' : 'CNPJ Válido');
+			message.textContent = t?.validator.mathematicallyValid || 'Este número é matematicamente válido.';
+			details.className = 'text-[#555555] dark:text-[#b0b0b0] text-sm mt-1';
+
+			if (currentValidatorType === 'cpf') {
+				details.textContent = t ? `${t.validator.stateLabel}: ${getUF(cleaned[8])}` : `Estado: ${getUF(cleaned[8])}`;
+			} else {
+				const isFilial = cleaned.substring(8, 12) !== '0001';
+				details.textContent = t ? `${t.validator.typeLabel}: ${isFilial ? t.generator.cnpj.filial : t.generator.cnpj.matriz}` : `${isFilial ? 'Tipo: Filial' : 'Tipo: Matriz'}`;
+			}
+		} else {
+			result.className = 'bg-[#fef2f2] dark:bg-[#2e1a1a] border-[#c0392b] dark:border-[#5c1e1e] px-6 py-4 border-t';
+			title.textContent = t ? (currentValidatorType === 'cpf' ? t.validator.cpf.invalidTitle : t.validator.cnpj.invalidTitle) : (currentValidatorType === 'cpf' ? 'CPF Inválido' : 'CNPJ Inválido');
+			message.textContent = t?.validator.notValid || 'O número não passou na validação matemática.';
+			details.className = 'hidden';
+		}
+
+		// Analytics tracking
+		if (window.trackValidate) {
+			window.trackValidate(currentValidatorType, isValid);
+		}
+
+		// Show reset button after validation
+		const resetBtn = document.getElementById('reset-validate-btn');
+		if (resetBtn) {
+			resetBtn.classList.remove('hidden');
+		}
+	}
+
+	// Copy validation result
+	window.copyValidationResult = async () => {
+		if (!lastValidatedValue) return;
+
+		const t = validatorGetT();
+		try {
+			await navigator.clipboard.writeText(lastValidatedValue);
+			showToast(t?.validator?.copied || 'Copiado!', 'success');
+			// Analytics tracking
+			if (window.trackCopy) {
+				window.trackCopy(currentValidatorType, true);
+			}
+		} catch (err) {
+			showToast(t?.validator?.copyError || 'Erro ao copiar', 'error');
+			if (window.trackCopy) {
+				window.trackCopy(currentValidatorType, false);
+			}
+		}
+	};
+
+	// CPF Validation
+	function validateCPF(cpf) {
+		if (cpf.length !== 11) return false;
+		if (/^(\d)\1{10}$/.test(cpf)) return false;
+
+		const firstDigit = calculateFirstDigitCPF(cpf);
+		const secondDigit = calculateSecondDigitCPF(cpf);
+
+		const expected = String(firstDigit) + String(secondDigit);
+		const actual = cpf.substring(9, 11);
+
+		return expected === actual;
+	}
+
+	function calculateFirstDigitCPF(digits) {
+		let sum = 0;
+		for (let i = 0; i < 9; i++) {
+			sum += parseInt(digits[i]) * (10 - i);
+		}
+		const remainder = sum % 11;
+		return remainder < 2 ? 0 : 11 - remainder;
+	}
+
+	function calculateSecondDigitCPF(digits) {
+		let sum = 0;
+		for (let i = 0; i < 10; i++) {
+			sum += parseInt(digits[i]) * (11 - i);
+		}
+		const remainder = sum % 11;
+		return remainder < 2 ? 0 : 11 - remainder;
+	}
+
+	// CNPJ Validation
+	function validateCNPJ(cnpj) {
+		if (cnpj.length !== 14) return false;
+		if (/^(\d)\1{13}$/.test(cnpj)) return false;
+
+		const firstDigit = calculateFirstDigitCNPJ(cnpj);
+		const secondDigit = calculateSecondDigitCNPJ(cnpj);
+
+		const expected = String(firstDigit) + String(secondDigit);
+		const actual = cnpj.substring(12, 14);
+
+		return expected === actual;
+	}
+
+	function calculateFirstDigitCNPJ(digits) {
+		const pesos = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
+		let sum = 0;
+		for (let i = 0; i < 12; i++) {
+			sum += parseInt(digits[i]) * pesos[i];
+		}
+		const remainder = sum % 11;
+		return remainder < 2 ? 0 : 11 - remainder;
+	}
+
+	function calculateSecondDigitCNPJ(digits) {
+		const pesos = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
+		let sum = 0;
+		for (let i = 0; i < 13; i++) {
+			sum += parseInt(digits[i]) * pesos[i];
+		}
+		const remainder = sum % 11;
+		return remainder < 2 ? 0 : 11 - remainder;
+	}
+
+	// Get UF code
+	function getUF(code) {
+		const ufMap = {
+			'0': 'RS - Rio Grande do Sul',
+			'1': 'DF - Distrito Federal',
+			'2': 'SP - São Paulo',
+			'3': 'MG - Minas Gerais',
+			'4': 'RJ - Rio de Janeiro',
+			'5': 'ES - Espírito Santo',
+			'6': 'PR - Paraná',
+			'7': 'SC - Santa Catarina',
+			'8': 'GO - Goiás',
+			'9': 'MT - Mato Grosso',
+		};
+		return ufMap[code] || 'Desconhecido';
+	}
+
+	// Simple toast function
+	window.showToast = (message, type) => {
+		const container = document.getElementById('toast-container');
+		if (!container) return;
+
+		const toast = document.createElement('div');
+		toast.className = `toast ${type}`;
+		toast.innerHTML = `
+			<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-${type === 'success' ? 'success' : 'error'}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+				<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="${type === 'success' ? 'M5 13l4 4L19 7' : 'M6 18L18 6M6 6l12 12'}" />
+			</svg>
+			<span class="font-medium">${message}</span>
+		`;
+
+		container.appendChild(toast);
+
+		// Auto remove after 3 seconds
+		setTimeout(() => {
+			toast.classList.add('toast-exit');
+			setTimeout(() => toast.remove(), 300);
+		}, 3000);
+	};
+
+	// Initialize
+	validateInput('');
+
+	// Set initial active button state (CPF is default)
+	const btnCpfInit = document.getElementById('btn-validator-cpf');
+	const btnCnpjInit = document.getElementById('btn-validator-cnpj');
+	if (btnCpfInit && btnCnpjInit) {
+		btnCpfInit.className = 'flex-1 py-3 px-4 rounded-lg font-medium bg-[#1a56a8] dark:bg-[#134080] text-white shadow-md transition-all';
+		btnCnpjInit.className = 'flex-1 py-3 px-4 rounded-lg font-medium bg-[#f5f5f5] dark:bg-[#2a2a4a] text-[#555555] dark:text-[#b0b0b0] hover:bg-[#e0e0e0] dark:hover:bg-[#3a3a5a] transition-all';
+	}
+</script>
