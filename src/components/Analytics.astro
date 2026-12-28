@@ -1,6 +1,6 @@
 ---
-// Analytics Component - Supports Google Analytics (GA4) and Google Search Console
-// Configure via environment variables: PUBLIC_GA_ID, PUBLIC_GSC_VERIFICATION
+// Analytics Component - Supports Google Analytics (GA4), Google Tag Manager (GTM) and Google Search Console
+// Configure via environment variables: PUBLIC_GA_ID, PUBLIC_GTM_ID, PUBLIC_GSC_VERIFICATION
 
 interface Props {
   locale: 'pt' | 'en';
@@ -10,11 +10,26 @@ const { locale } = Astro.props;
 
 // These should be set in your deployment environment
 const GA_ID = import.meta.env.PUBLIC_GA_ID || '';
+const GTM_ID = import.meta.env.PUBLIC_GTM_ID || 'GTM-PQ6MH4FJ';
 const GSC_VERIFICATION = import.meta.env.PUBLIC_GSC_VERIFICATION || '';
 
 // Only include analytics in production
 const isProduction = import.meta.env.PROD;
 ---
+
+<!-- Google Tag Manager (GTM) -->
+{isProduction && GTM_ID && (
+  <>
+    <script async src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // GTM containers don't always need a 'config' call here if managed inside GTM,
+      // but we'll keep the initialization as provided by the user.
+    </script>
+  </>
+)}
 
 <!-- Google Search Console Verification -->
 {isProduction && GSC_VERIFICATION && (
